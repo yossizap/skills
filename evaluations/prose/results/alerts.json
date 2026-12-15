@@ -1,0 +1,116 @@
+{
+  "1": [
+    "Check whether the sentence needs 'thoughtfully returns'. Prefer the concrete action or result.",
+    "Check whether the sentence needs 'a seamless experience'. Prefer the concrete action or result."
+  ],
+  "2": [
+    "Check whether the sentence needs 'a robust solution for'. Prefer the concrete action or result."
+  ],
+  "3": [],
+  "4": [],
+  "5": [
+    "Check whether the sentence needs 'carefully crafted'. Prefer the concrete action or result."
+  ],
+  "6": [
+    "Check whether the sentence needs 'empowers operators to'. Prefer the concrete action or result."
+  ],
+  "7": [],
+  "8": [
+    "Check whether the sentence needs 'a powerful and highly scalable'. Prefer the concrete action or result."
+  ],
+  "9": [],
+  "10": [
+    "Check whether the sentence needs 'delivering a delightful'. Prefer the concrete action or result."
+  ],
+  "11": [
+    "Check whether the sentence needs 'a seamless workflow'. Prefer the concrete action or result."
+  ],
+  "12": [
+    "Check whether the sentence needs 'a simple yet powerful'. Prefer the concrete action or result."
+  ],
+  "13": [],
+  "14": [],
+  "15": [],
+  "16": [],
+  "17": [],
+  "18": [],
+  "19": [],
+  "20": [],
+  "21": [
+    "Start with the behavior or return value. Check whether 'This function is responsible for' can be dropped.",
+    "Check whether the sentence needs 'thoughtfully checking'. Prefer the concrete action or result."
+  ],
+  "22": [
+    "Start with the behavior or return value. Check whether 'This function is responsible for' can be dropped."
+  ],
+  "23": [
+    "Start with the behavior or return value. Check whether 'This function is responsible for' can be dropped."
+  ],
+  "24": [
+    "Start with the behavior or return value. Check whether 'This function is responsible for' can be dropped."
+  ],
+  "25": [
+    "Check whether the sentence needs 'a seamless way to'. Prefer the concrete action or result."
+  ],
+  "26": [
+    "Start with the behavior or return value. Check whether 'this method is responsible for' can be dropped."
+  ],
+  "27": [],
+  "28": [],
+  "29": [],
+  "30": [],
+  "31": [
+    "Name the change directly with a concrete verb instead of 'implemented changes to'."
+  ],
+  "32": [
+    "Name the change directly with a concrete verb instead of 'various improvements to'."
+  ],
+  "33": [
+    "Name the change directly with a concrete verb instead of 'implemented changes to'."
+  ],
+  "34": [
+    "Name the change directly with a concrete verb instead of 'various improvements to'."
+  ],
+  "35": [
+    "Check whether the sentence needs 'thoughtfully update'. Prefer the concrete action or result."
+  ],
+  "36": [
+    "Name the change directly with a concrete verb instead of 'implemented changes to'."
+  ],
+  "37": [],
+  "38": [],
+  "39": [],
+  "40": [],
+  "41": [
+    "'build' is repeated!"
+  ],
+  "42": [
+    "Use 'TypeScript' for 'Typescript' in prose unless it is a literal name."
+  ],
+  "43": [
+    "Consider 'to' for 'in order to' if it preserves the meaning."
+  ],
+  "44": [],
+  "45": [],
+  "46": [],
+  "47": [
+    "'sends' is repeated!"
+  ],
+  "48": [],
+  "49": [
+    "'the' is repeated!"
+  ],
+  "50": [
+    "Start with the behavior or return value. Check whether 'This function is used to' can be dropped."
+  ],
+  "51": [],
+  "52": [],
+  "53": [],
+  "54": [],
+  "55": [],
+  "56": [],
+  "57": [],
+  "58": [],
+  "59": [],
+  "60": []
+}

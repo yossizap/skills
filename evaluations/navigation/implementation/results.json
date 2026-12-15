@@ -1,0 +1,1421 @@
+[
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "beat",
+    "arm": "new",
+    "seconds": 6.92,
+    "tokens": [
+      11640,
+      56
+    ],
+    "answer": "def solve(x):\n    return [byte for valid, ready, byte in x if valid == 1 and ready == 1]",
+    "total": 4,
+    "correct": 4,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "beat",
+    "arm": "old",
+    "seconds": 7.71,
+    "tokens": [
+      11600,
+      25
+    ],
+    "answer": "def solve(x):\n    return [byte for valid, ready, byte in x if valid and ready]",
+    "total": 4,
+    "correct": 4,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "beat",
+    "arm": "role",
+    "seconds": 7.59,
+    "tokens": [
+      10853,
+      67
+    ],
+    "answer": "def solve(x):\n    return [row[2] for row in x if row[0] == 1 and row[1] == 1]",
+    "total": 4,
+    "correct": 4,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "decimate",
+    "arm": "new",
+    "seconds": 21.84,
+    "tokens": [
+      13483,
+      780
+    ],
+    "answer": "def solve(x):\n    width = 40\n    mask = (1 << width) - 1\n    out_mask = (1 << 12) - 1\n\n    integrator = [0, 0, 0, 0]\n    differentiator = [0, 0, 0, 0]\n    pipeline = [0, 0, 0, 0]\n    sampler = 0\n    signal_out = 0\n    result = []\n\n    for reset, enable, rate, strobe_in, strobe_out, sample in x:\n        target = rate ** 4\n        shift = 0\n        while (1 << shift) < target:\n            shift += 1\n        if shift > 28:\n            shift = 28\n\n        signal_out = (pipeline[3] >> shift) & out_mask\n\n        if not enable:\n            integrator = [0, 0, 0, 0]\n        elif strobe_in:\n            raw = sample & out_mask\n            if raw & (1 << 11):\n                extended = raw | (mask ^ out_mask)\n            else:\n                extended = raw\n\n            old_integrator = integrator[:]\n            integrator[0] = (old_integrator[0] + extended) & mask\n            for i in range(1, 4):\n                integrator[i] = (\n                    old_integrator[i] + old_integrator[i - 1]\n                ) & mask\n\n        if not enable:\n            sampler = 0\n            pipeline = [0, 0, 0, 0]\n            differentiator = [0, 0, 0, 0]\n        elif strobe_out:\n            old_sampler = sampler\n            old_pipeline = pipeline[:]\n            old_differentiator = differentiator[:]\n\n            sampler = integrator[3]\n            differentiator[0] = old_sampler\n            pipeline[0] = (\n                old_sampler - old_differentiator[0]\n            ) & mask\n\n            for i in range(1, 4):\n                differentiator[i] = old_pipeline[i - 1]\n                pipeline[i] = (\n                    old_pipeline[i - 1] - old_differentiator[i]\n                ) & mask\n\n        result.append([signal_out, sampler, pipeline[3]])\n\n    return result",
+    "total": 2048,
+    "correct": 45,
+    "status": "wrong",
+    "first": 3
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "decimate",
+    "arm": "old",
+    "seconds": 29.95,
+    "tokens": [
+      13424,
+      852
+    ],
+    "answer": "def solve(x):\n    width = 40\n    mask = (1 << width) - 1\n    out_mask = (1 << 12) - 1\n\n    integrator = [0, 0, 0, 0]\n    differentiator = [0, 0, 0, 0]\n    pipeline = [0, 0, 0, 0]\n    sampler = 0\n    signal_out = 0\n    result = []\n\n    for reset, enable, rate, strobe_in, strobe_out, sample in x:\n        gain = (rate ** 4 - 1).bit_length()\n        signal_out = (pipeline[3] >> gain) & out_mask\n\n        if not enable:\n            integrator = [0, 0, 0, 0]\n            differentiator = [0, 0, 0, 0]\n            pipeline = [0, 0, 0, 0]\n            sampler = 0\n        else:\n            if strobe_in:\n                old_integrator = integrator[:]\n                extended = (sample & out_mask)\n                if extended & (1 << 11):\n                    extended |= mask ^ out_mask\n                integrator[0] = (old_integrator[0] + extended) & mask\n                for i in range(1, 4):\n                    integrator[i] = (\n                        old_integrator[i] + old_integrator[i - 1]\n                    ) & mask\n\n            if strobe_out:\n                old_sampler = sampler\n                old_differentiator = differentiator[:]\n                old_pipeline = pipeline[:]\n\n                sampler = integrator[3]\n                differentiator[0] = old_sampler\n                pipeline[0] = (\n                    old_sampler - old_differentiator[0]\n                ) & mask\n\n                for i in range(1, 4):\n                    differentiator[i] = old_pipeline[i - 1]\n                    pipeline[i] = (\n                        old_pipeline[i - 1] - old_differentiator[i]\n                    ) & mask\n\n        result.append([signal_out, sampler, pipeline[3]])\n\n    return result",
+    "total": 2048,
+    "correct": 45,
+    "status": "wrong",
+    "first": 3
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "decimate",
+    "arm": "role",
+    "seconds": 21.66,
+    "tokens": [
+      13037,
+      695
+    ],
+    "answer": "def solve(x):\n    width = 40\n    mask = (1 << width) - 1\n    out_mask = (1 << 12) - 1\n\n    integrator = [0, 0, 0, 0]\n    differentiator = [0, 0, 0, 0]\n    pipeline = [0, 0, 0, 0]\n    sampler = 0\n    signal_out = 0\n    result = []\n\n    for reset, enable, rate, strobe_in, strobe_out, sample in x:\n        power = rate * rate * rate * rate\n        shift = (power - 1).bit_length()\n        old_pipeline = pipeline[:]\n        old_differentiator = differentiator[:]\n        old_integrator = integrator[:]\n        old_sampler = sampler\n\n        signal_out = (old_pipeline[3] >> shift) & out_mask\n\n        if not enable:\n            integrator = [0, 0, 0, 0]\n            differentiator = [0, 0, 0, 0]\n            pipeline = [0, 0, 0, 0]\n            sampler = 0\n        else:\n            if strobe_in:\n                sample &= out_mask\n                if sample & (1 << 11):\n                    sample |= mask ^ out_mask\n                integrator[0] = (old_integrator[0] + sample) & mask\n                for i in range(1, 4):\n                    integrator[i] = (\n                        old_integrator[i] + old_integrator[i - 1]\n                    ) & mask\n\n            if strobe_out:\n                sampler = old_integrator[3]\n                differentiator[0] = old_sampler\n                pipeline[0] = (\n                    old_sampler - old_differentiator[0]\n                ) & mask\n                for i in range(1, 4):\n                    differentiator[i] = old_pipeline[i - 1]\n                    pipeline[i] = (\n                        old_pipeline[i - 1] - old_differentiator[i]\n                    ) & mask\n\n        result.append([signal_out, sampler, pipeline[3]])\n\n    return result",
+    "total": 2048,
+    "correct": 2048,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "extend",
+    "arm": "new",
+    "seconds": 14.18,
+    "tokens": [
+      11440,
+      40
+    ],
+    "answer": "def solve(x):\n    return [v & 0xFF | (0x1F00 if v & 0x80 else 0) for v in x]",
+    "total": 256,
+    "correct": 256,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "extend",
+    "arm": "old",
+    "seconds": 7.49,
+    "tokens": [
+      11380,
+      35
+    ],
+    "answer": "def solve(x):\n    return [v | (0x1F00 if v & 0x80 else 0) for v in x]",
+    "total": 256,
+    "correct": 256,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "extend",
+    "arm": "role",
+    "seconds": 11.52,
+    "tokens": [
+      10996,
+      40
+    ],
+    "answer": "def solve(x):\n    return [v & 0xFF | (0x1F00 if v & 0x80 else 0) for v in x]",
+    "total": 256,
+    "correct": 256,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "fork",
+    "arm": "new",
+    "seconds": 22.13,
+    "tokens": [
+      12182,
+      881
+    ],
+    "answer": "def solve(x):\n    left_data = 0\n    left_valid = 0\n    left_temp_data = 0\n    left_temp_valid = 0\n\n    right_data = 0\n    right_valid = 0\n    right_temp_data = 0\n    right_temp_valid = 0\n\n    result = []\n\n    for clear, source_valid, byte, left_ready, right_ready in x:\n        byte &= 255\n\n        left_input_ready = 1 - left_temp_valid\n        right_input_ready = 1 - right_temp_valid\n        source_accepted = (\n            source_valid & left_input_ready & right_input_ready\n        )\n        input_valid = source_accepted\n\n        left_transfer = (\n            left_data if left_valid and left_ready else -1\n        )\n        right_transfer = (\n            right_data if right_valid and right_ready else -1\n        )\n\n        if not left_valid or left_ready:\n            if left_temp_valid:\n                next_left_valid = 1\n                next_left_data = left_temp_data\n            else:\n                next_left_valid = input_valid\n                next_left_data = byte\n            next_left_temp_valid = 0\n            next_left_temp_data = left_temp_data\n        else:\n            next_left_valid = left_valid\n            next_left_data = left_data\n            if not left_temp_valid:\n                next_left_temp_valid = input_valid\n                next_left_temp_data = byte\n            else:\n                next_left_temp_valid = left_temp_valid\n                next_left_temp_data = left_temp_data\n\n        if not right_valid or right_ready:\n            if right_temp_valid:\n                next_right_valid = 1\n                next_right_data = right_temp_data\n            else:\n                next_right_valid = input_valid\n                next_right_data = byte\n            next_right_temp_valid = 0\n            next_right_temp_data = right_temp_data\n        else:\n            next_right_valid = right_valid\n            next_right_data = right_data\n            if not right_temp_valid:\n                next_right_temp_valid = input_valid\n                next_right_temp_data = byte\n            else:\n                next_right_temp_valid = right_temp_valid\n                next_right_temp_data = right_temp_data\n\n        if clear:\n            next_left_valid = 0\n            next_left_temp_valid = 0\n            next_right_valid = 0\n            next_right_temp_valid = 0\n\n        left_data = next_left_data\n        left_valid = next_left_valid\n        left_temp_data = next_left_temp_data\n        left_temp_valid = next_left_temp_valid\n\n        right_data = next_right_data\n        right_valid = next_right_valid\n        right_temp_data = next_right_temp_data\n        right_temp_valid = next_right_temp_valid\n\n        left_space = 2 - left_valid - left_temp_valid\n        right_space = 2 - right_valid - right_temp_valid\n\n        result.append([\n            source_accepted,\n            left_transfer,\n            right_transfer,\n            left_space,\n            right_space,\n        ])\n\n    return result",
+    "total": 768,
+    "correct": 768,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "fork",
+    "arm": "old",
+    "seconds": 21.93,
+    "tokens": [
+      12151,
+      694
+    ],
+    "answer": "def solve(x):\n    left = [0, 0, 0, 0]\n    right = [0, 0, 0, 0]\n    result = []\n\n    for clear, valid, byte, left_ready, right_ready in x:\n        byte &= 255\n        left_in_ready = 1 - left[2]\n        right_in_ready = 1 - right[2]\n        input_valid = int(bool(valid and left_in_ready and right_in_ready))\n\n        accepted = input_valid\n        left_out = left[1] if left[0] and left_ready else -1\n        right_out = right[1] if right[0] and right_ready else -1\n\n        def advance(state, ready):\n            out_valid, out_data, temp_valid, temp_data = state\n\n            if not out_valid or ready:\n                if temp_valid:\n                    new_state = [1, temp_data, 0, temp_data]\n                else:\n                    new_state = [input_valid, byte, 0, temp_data]\n            else:\n                new_state = [out_valid, out_data, temp_valid, temp_data]\n                if not temp_valid:\n                    new_state[2] = input_valid\n                    new_state[3] = byte\n\n            if clear:\n                new_state[0] = 0\n                new_state[2] = 0\n\n            return new_state\n\n        left = advance(left, left_ready)\n        right = advance(right, right_ready)\n\n        result.append([\n            accepted,\n            left_out,\n            right_out,\n            2 - left[0] - left[2],\n            2 - right[0] - right[2],\n        ])\n\n    return result",
+    "total": 768,
+    "correct": 768,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "fork",
+    "arm": "role",
+    "seconds": 20.72,
+    "tokens": [
+      11392,
+      715
+    ],
+    "answer": "def solve(x):\n    left = [0, 0, 0, 0]\n    right = [0, 0, 0, 0]\n    result = []\n\n    for clear, valid, byte, left_ready, right_ready in x:\n        left_input_ready = 1 - left[2]\n        right_input_ready = 1 - right[2]\n        accepted = valid & left_input_ready & right_input_ready\n\n        left_transfer = left[0] if left[1] & left_ready else -1\n        right_transfer = right[0] if right[1] & right_ready else -1\n        input_byte = byte & 255\n\n        for fifo, output_ready in ((left, left_ready), (right, right_ready)):\n            output_data, output_valid, temp_valid, temp_data = fifo\n\n            if not output_valid or output_ready:\n                if temp_valid:\n                    output_valid = 1\n                    output_data = temp_data\n                else:\n                    output_valid = accepted\n                    output_data = input_byte\n                temp_valid = 0\n            elif not temp_valid:\n                temp_valid = accepted\n                temp_data = input_byte\n\n            if clear:\n                output_valid = 0\n                temp_valid = 0\n\n            fifo[:] = [output_data, output_valid, temp_valid, temp_data]\n\n        left_space = 2 - left[1] - left[2]\n        right_space = 2 - right[1] - right[2]\n        result.append([\n            accepted,\n            left_transfer,\n            right_transfer,\n            left_space,\n            right_space,\n        ])\n\n    return result",
+    "total": 768,
+    "correct": 768,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "integrate",
+    "arm": "new",
+    "seconds": 21.73,
+    "tokens": [
+      12346,
+      498
+    ],
+    "answer": "def solve(x):\n    result = []\n    accumulator = 0\n    register = 0\n\n    def rounded(value):\n        correction = (value >> 4) & 1\n        if ((value >> 10) & 1) == 0 and ((value >> 5) & 31) == 31:\n            correction = 0\n        output = (((value >> 5) & 63) + correction) & 63\n        error = (value - (output << 5)) & 63\n        return output, error\n\n    for clear, enable, raw_byte in x:\n        old_rounded, _ = rounded(accumulator)\n        if enable:\n            register = old_rounded\n\n        addend1 = 0 if clear else accumulator\n        if enable:\n            value = raw_byte & 255\n            addend2 = value if value < 128 else value + 1792\n        else:\n            addend2 = 0\n\n        accumulator = (addend1 + addend2) & 2047\n        output, error = rounded(accumulator)\n        result.append([accumulator, output, error, register])\n\n    return result",
+    "total": 768,
+    "correct": 768,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "integrate",
+    "arm": "old",
+    "seconds": 17.9,
+    "tokens": [
+      12272,
+      543
+    ],
+    "answer": "def solve(x):\n    rows = []\n    accumulator = 0\n    register = 0\n\n    def rounded(value):\n        top = value >> 5\n        correction = (value >> 4) & 1\n        if ((value >> 10) & 1) == 0 and ((value >> 5) & 31) == 31:\n            correction = 0\n        result = (top + correction) & 63\n        error = (value - (result << 5)) & 63\n        return result, error\n\n    current_rounded, _ = rounded(accumulator)\n\n    for clear, enable, raw_byte in x:\n        clear = 1 if clear else 0\n        enable = 1 if enable else 0\n        raw_byte &= 255\n\n        if enable:\n            register = current_rounded\n\n        base = 0 if clear else accumulator\n        if enable:\n            sign_extended = raw_byte if raw_byte < 128 else raw_byte + 1792\n            base += sign_extended\n        accumulator = base & 2047\n\n        current_rounded, error = rounded(accumulator)\n        rows.append([accumulator, current_rounded, error, register])\n\n    return rows",
+    "total": 768,
+    "correct": 768,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "integrate",
+    "arm": "role",
+    "seconds": 17.47,
+    "tokens": [
+      11750,
+      491
+    ],
+    "answer": "def solve(x):\n    acc_value = 0\n    reg_value = 0\n    result = []\n\n    def rounded(value):\n        top = value >> 5\n        correction = (value >> 4) & 1\n        if ((value >> 10) & 1) == 0 and ((value >> 5) & 31) == 31:\n            correction = 0\n        out = (top + correction) & 63\n        err = (value - (out << 5)) & 63\n        return out, err\n\n    for clear, enable, raw_byte in x:\n        clear = 1 if clear else 0\n        enable = 1 if enable else 0\n        raw_byte &= 255\n\n        old_rounded, _ = rounded(acc_value)\n\n        sign_extended = raw_byte\n        if raw_byte & 128:\n            sign_extended |= 0x700\n\n        addend1 = 0 if clear else acc_value\n        addend2 = sign_extended if enable else 0\n        acc_value = (addend1 + addend2) & 0x7FF\n\n        if enable:\n            reg_value = old_rounded\n\n        round_value, err_value = rounded(acc_value)\n        result.append([acc_value, round_value, err_value, reg_value])\n\n    return result",
+    "total": 768,
+    "correct": 768,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "quantize",
+    "arm": "new",
+    "seconds": 19.37,
+    "tokens": [
+      11743,
+      572
+    ],
+    "answer": "def solve(x):\n    result = []\n    for raw, bits_out, round_to_nearest, trunc, round_to_zero in x:\n        raw &= 0x1FF\n        discarded_bits = 9 - bits_out\n        sign = (raw >> 8) & 1\n        discarded = raw & ((1 << discarded_bits) - 1)\n        nearest = (raw >> (discarded_bits - 1)) & 1\n\n        if discarded_bits > 1:\n            retained_lower = (raw >> discarded_bits) & ((1 << (bits_out - 1)) - 1)\n            nearest_safe = 0 if not sign and retained_lower == (1 << (bits_out - 1)) - 1 else nearest\n        else:\n            nearest_safe = nearest\n\n        if round_to_nearest:\n            correction = nearest_safe\n        elif trunc:\n            correction = 0\n        elif round_to_zero:\n            correction = sign & bool(discarded)\n        else:\n            correction = 0\n\n        out = ((raw >> discarded_bits) + correction) & ((1 << bits_out) - 1)\n        err = (raw - (out << discarded_bits)) & ((1 << (discarded_bits + 1)) - 1)\n        result.append([out, err])\n    return result",
+    "total": 28672,
+    "correct": 28672,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "quantize",
+    "arm": "old",
+    "seconds": 24.23,
+    "tokens": [
+      11692,
+      586
+    ],
+    "answer": "def solve(x):\n    result = []\n    for raw, bits_out, round_to_nearest, trunc, round_to_zero in x:\n        value = raw & 0x1FF\n        discarded_bits = 9 - bits_out\n        sign = (value >> 8) & 1\n\n        round_corr_trunc = 0\n        round_corr_rtz = sign & bool(value & ((1 << discarded_bits) - 1))\n        round_corr_nearest = (value >> (discarded_bits - 1)) & 1\n\n        if discarded_bits > 1:\n            retained_low = (value >> discarded_bits) & ((1 << (bits_out - 1)) - 1)\n            if not sign and retained_low == (1 << (bits_out - 1)) - 1:\n                round_corr_nearest_safe = 0\n            else:\n                round_corr_nearest_safe = round_corr_nearest\n        else:\n            round_corr_nearest_safe = round_corr_nearest\n\n        if round_to_nearest:\n            correction = round_corr_nearest_safe\n        elif trunc:\n            correction = round_corr_trunc\n        elif round_to_zero:\n            correction = int(round_corr_rtz)\n        else:\n            correction = 0\n\n        out = ((value >> discarded_bits) + correction) & ((1 << bits_out) - 1)\n        err = (value - (out << discarded_bits)) & ((1 << (discarded_bits + 1)) - 1)\n        result.append([out, err])\n\n    return result",
+    "total": 28672,
+    "correct": 28672,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "quantize",
+    "arm": "role",
+    "seconds": 19.96,
+    "tokens": [
+      11308,
+      483
+    ],
+    "answer": "def solve(x):\n    result = []\n    for raw, bits_out, round_to_nearest, trunc, round_to_zero in x:\n        raw &= 0x1FF\n        discarded = 9 - bits_out\n        sign = (raw >> 8) & 1\n\n        nearest_corr = (raw >> (discarded - 1)) & 1\n        if discarded > 1:\n            upper = (raw >> discarded) & ((1 << (8 - discarded)) - 1)\n            if sign == 0 and upper == (1 << (8 - discarded)) - 1:\n                nearest_corr = 0\n\n        if round_to_nearest:\n            corr = nearest_corr\n        elif trunc:\n            corr = 0\n        elif round_to_zero:\n            corr = sign & (1 if raw & ((1 << discarded) - 1) else 0)\n        else:\n            corr = 0\n\n        out = ((raw >> discarded) + corr) & ((1 << bits_out) - 1)\n        err = (raw - (out << discarded)) & ((1 << (discarded + 1)) - 1)\n        result.append([out, err])\n    return result",
+    "total": 28672,
+    "correct": 28672,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "rollback",
+    "arm": "new",
+    "seconds": 54.89,
+    "tokens": [
+      14613,
+      2479
+    ],
+    "answer": "def solve(x):\n    mem = [(0, 0) for _ in range(16)]\n\n    wr_addr = 0\n    wr_head_addr = 0\n    rd_addr = 0\n    ram_full = 0\n    ram_empty = 1\n\n    rd_data = (0, 0)\n    rd_data_valid = 0\n\n    o_tdata = 0\n    o_tlast = 0\n    o_tvalid = 0\n\n    f1_odata = 0\n    f1_ovalid = 0\n    f1_tdata = 0\n    f1_tvalid = 0\n\n    f2_odata = 0\n    f2_ovalid = 0\n    f2_tdata = 0\n    f2_tvalid = 0\n\n    result = []\n\n    for row in x:\n        clear, valid, byte, last, error, sink_ready = row\n        clear = 1 if clear else 0\n        valid = 1 if valid else 0\n        byte = int(byte) & 255\n        last = 1 if last else 0\n        error = 1 if error else 0\n        sink_ready = 1 if sink_ready else 0\n\n        f1_iready = 1 - f1_tvalid\n        f2_iready = 1 - f2_tvalid\n\n        i_tready = (1 - ram_full) & f1_iready\n        wr_en = valid & i_tready\n\n        update_out_reg = sink_ready | (1 - o_tvalid)\n        ready_to_read = (1 - ram_empty) & f2_ovalid\n        rd_en = ready_to_read & (update_out_reg | (1 - rd_data_valid))\n        f2_oready = rd_en & (1 if f2_odata == rd_addr else 0)\n\n        f1_ivalid = (1 - ram_full) & valid & last & (1 - error)\n        f1_idata = wr_addr\n        f1_oready = f2_iready\n\n        presented_data = o_tdata if o_tvalid else -1\n        presented_last = o_tlast if o_tvalid else -1\n\n        old_read_data = mem[rd_addr] if rd_en else rd_data\n\n        next_ram_full = ram_full\n        almost_full = 1 if wr_addr == ((rd_addr - 1) & 15) else 0\n        if clear:\n            next_ram_full = 0\n        elif almost_full:\n            if wr_en and not rd_en:\n                next_ram_full = 1\n        elif (not wr_en) and rd_en:\n            next_ram_full = 0\n\n        next_ram_empty = ram_empty\n        almost_empty = 1 if wr_addr == ((rd_addr + 1) & 15) else 0\n        if clear:\n            next_ram_empty = 1\n        elif almost_empty:\n            if rd_en and not wr_en:\n                next_ram_empty = 1\n        elif (not rd_en) and wr_en:\n            next_ram_empty = 0\n\n        next_wr_addr = wr_addr\n        next_wr_head_addr = wr_head_addr\n        if clear:\n            next_wr_addr = 0\n            next_wr_head_addr = 0\n        elif wr_en:\n            if last:\n                if error:\n                    next_wr_addr = wr_head_addr\n                else:\n                    next_wr_addr = (wr_addr + 1) & 15\n                    next_wr_head_addr = (wr_addr + 1) & 15\n            else:\n                next_wr_addr = (wr_addr + 1) & 15\n\n        next_rd_addr = rd_addr\n        next_rd_data_valid = rd_data_valid\n        if clear:\n            next_rd_addr = 0\n            next_rd_data_valid = 0\n        elif update_out_reg or not rd_data_valid:\n            if ready_to_read:\n                next_rd_data_valid = 1\n                next_rd_addr = (rd_addr + 1) & 15\n            else:\n                next_rd_data_valid = 0\n\n        next_o_tdata = o_tdata\n        next_o_tlast = o_tlast\n        next_o_tvalid = o_tvalid\n        if clear:\n            next_o_tvalid = 0\n        elif update_out_reg:\n            next_o_tvalid = rd_data_valid\n            next_o_tlast, next_o_tdata = rd_data\n\n        if not f1_ovalid or f1_oready:\n            if f1_tvalid:\n                next_f1_ovalid = 1\n                next_f1_odata = f1_tdata\n            else:\n                next_f1_ovalid = f1_ivalid\n                next_f1_odata = f1_idata\n            next_f1_tvalid = 0\n            next_f1_tdata = f1_tdata\n        else:\n            next_f1_ovalid = f1_ovalid\n            next_f1_odata = f1_odata\n            next_f1_tvalid = f1_tvalid\n            next_f1_tdata = f1_tdata\n            if not f1_tvalid:\n                next_f1_tvalid = f1_ivalid\n                next_f1_tdata = f1_idata\n        if clear:\n            next_f1_ovalid = 0\n            next_f1_tvalid = 0\n\n        if not f2_ovalid or f2_oready:\n            if f2_tvalid:\n                next_f2_ovalid = 1\n                next_f2_odata = f2_tdata\n            else:\n                next_f2_ovalid = f1_ovalid\n                next_f2_odata = f1_odata\n            next_f2_tvalid = 0\n            next_f2_tdata = f2_tdata\n        else:\n            next_f2_ovalid = f2_ovalid\n            next_f2_odata = f2_odata\n            next_f2_tvalid = f2_tvalid\n            next_f2_tdata = f2_tdata\n            if not f2_tvalid:\n                next_f2_tvalid = f1_ovalid\n                next_f2_tdata = f1_odata\n        if clear:\n            next_f2_ovalid = 0\n            next_f2_tvalid = 0\n\n        if wr_en:\n            mem[wr_addr] = (last, byte)\n        if rd_en:\n            rd_data = old_read_data\n\n        wr_addr = next_wr_addr\n        wr_head_addr = next_wr_head_addr\n        rd_addr = next_rd_addr\n        ram_full = next_ram_full\n        ram_empty = next_ram_empty\n        rd_data_valid = next_rd_data_valid\n        o_tdata = next_o_tdata\n        o_tlast = next_o_tlast\n        o_tvalid = next_o_tvalid\n\n        f1_odata = next_f1_odata\n        f1_ovalid = next_f1_ovalid\n        f1_tdata = next_f1_tdata\n        f1_tvalid = next_f1_tvalid\n\n        f2_odata = next_f2_odata\n        f2_ovalid = next_f2_ovalid\n        f2_tdata = next_f2_tdata\n        f2_tvalid = next_f2_tvalid\n\n        result.append([\n            i_tready,\n            presented_data,\n            presented_last,\n            wr_addr,\n            rd_addr\n        ])\n\n    return result",
+    "total": 1024,
+    "correct": 1024,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "rollback",
+    "arm": "old",
+    "seconds": 53.48,
+    "tokens": [
+      14573,
+      2455
+    ],
+    "answer": "def solve(x):\n    width_mask = 0xff\n    addr_mask = 0x0f\n\n    memory = [0] * 16\n    ram_q = 0\n\n    wr_addr = 0\n    wr_head_addr = 0\n    rd_addr = 0\n    ram_full = 0\n    ram_empty = 1\n    rd_data_valid = 0\n\n    o_tdata = 0\n    o_tlast = 0\n    o_tvalid = 0\n\n    f1_o_data = 0\n    f1_o_valid = 0\n    f1_tmp_data = 0\n    f1_tmp_valid = 0\n\n    f2_o_data = 0\n    f2_o_valid = 0\n    f2_tmp_data = 0\n    f2_tmp_valid = 0\n\n    result = []\n\n    for row in x:\n        clear = 1 if row[0] else 0\n        i_tvalid = 1 if row[1] else 0\n        i_tdata = row[2] & width_mask\n        i_tlast = 1 if row[3] else 0\n        i_terror = 1 if row[4] else 0\n        o_tready = 1 if row[5] else 0\n\n        f1_i_ready = 1 - f1_tmp_valid\n        f2_i_ready = 1 - f2_tmp_valid\n\n        i_tready = (1 - ram_full) & f1_i_ready\n        wr_en = i_tvalid & i_tready\n\n        update_out_reg = o_tready | (1 - o_tvalid)\n        ready_to_read = (1 - ram_empty) & f2_o_valid\n        rd_en = ready_to_read & (update_out_reg | (1 - rd_data_valid))\n        f2_o_ready = rd_en & (1 if f2_o_data == rd_addr else 0)\n\n        afifo_i_valid = (\n            (1 - ram_full) & i_tvalid & i_tlast & (1 - i_terror)\n        )\n        afifo_i_data = wr_addr\n\n        presented_data = o_tdata if o_tvalid else -1\n        presented_last = o_tlast if o_tvalid else -1\n\n        old_memory_read = memory[rd_addr]\n\n        next_f1_o_data = f1_o_data\n        next_f1_o_valid = f1_o_valid\n        next_f1_tmp_data = f1_tmp_data\n        next_f1_tmp_valid = f1_tmp_valid\n\n        if (not f1_o_valid) or f2_i_ready:\n            if f1_tmp_valid:\n                next_f1_o_valid = 1\n                next_f1_o_data = f1_tmp_data\n            else:\n                next_f1_o_valid = afifo_i_valid\n                next_f1_o_data = afifo_i_data\n            next_f1_tmp_valid = 0\n        elif not f1_tmp_valid:\n            next_f1_tmp_valid = afifo_i_valid\n            next_f1_tmp_data = afifo_i_data\n\n        next_f2_o_data = f2_o_data\n        next_f2_o_valid = f2_o_valid\n        next_f2_tmp_data = f2_tmp_data\n        next_f2_tmp_valid = f2_tmp_valid\n\n        if (not f2_o_valid) or f2_o_ready:\n            if f2_tmp_valid:\n                next_f2_o_valid = 1\n                next_f2_o_data = f2_tmp_data\n            else:\n                next_f2_o_valid = f1_o_valid\n                next_f2_o_data = f1_o_data\n            next_f2_tmp_valid = 0\n        elif not f2_tmp_valid:\n            next_f2_tmp_valid = f1_o_valid\n            next_f2_tmp_data = f1_o_data\n\n        next_ram_full = ram_full\n        next_ram_empty = ram_empty\n\n        almost_full = 1 if wr_addr == ((rd_addr - 1) & addr_mask) else 0\n        almost_empty = 1 if wr_addr == ((rd_addr + 1) & addr_mask) else 0\n\n        if almost_full:\n            if wr_en and not rd_en:\n                next_ram_full = 1\n        elif (not wr_en) and rd_en:\n            next_ram_full = 0\n\n        if almost_empty:\n            if rd_en and not wr_en:\n                next_ram_empty = 1\n        elif (not rd_en) and wr_en:\n            next_ram_empty = 0\n\n        next_wr_addr = wr_addr\n        next_wr_head_addr = wr_head_addr\n        if wr_en:\n            memory[wr_addr] = (i_tlast << 8) | i_tdata\n            if i_tlast:\n                if i_terror:\n                    next_wr_addr = wr_head_addr\n                else:\n                    next_wr_addr = (wr_addr + 1) & addr_mask\n                    next_wr_head_addr = (wr_addr + 1) & addr_mask\n            else:\n                next_wr_addr = (wr_addr + 1) & addr_mask\n\n        next_rd_addr = rd_addr\n        next_rd_data_valid = rd_data_valid\n        if update_out_reg or not rd_data_valid:\n            if ready_to_read:\n                next_rd_data_valid = 1\n                next_rd_addr = (rd_addr + 1) & addr_mask\n            else:\n                next_rd_data_valid = 0\n\n        next_o_tdata = o_tdata\n        next_o_tlast = o_tlast\n        next_o_tvalid = o_tvalid\n        if update_out_reg:\n            next_o_tvalid = rd_data_valid\n            next_o_tdata = ram_q & width_mask\n            next_o_tlast = (ram_q >> 8) & 1\n\n        next_ram_q = old_memory_read if rd_en else ram_q\n\n        if clear:\n            next_ram_full = 0\n            next_ram_empty = 1\n            next_wr_addr = 0\n            next_wr_head_addr = 0\n            next_rd_addr = 0\n            next_rd_data_valid = 0\n            next_o_tvalid = 0\n            next_f1_o_valid = 0\n            next_f1_tmp_valid = 0\n            next_f2_o_valid = 0\n            next_f2_tmp_valid = 0\n\n        wr_addr = next_wr_addr\n        wr_head_addr = next_wr_head_addr\n        rd_addr = next_rd_addr\n        ram_full = next_ram_full\n        ram_empty = next_ram_empty\n        rd_data_valid = next_rd_data_valid\n\n        o_tdata = next_o_tdata\n        o_tlast = next_o_tlast\n        o_tvalid = next_o_tvalid\n        ram_q = next_ram_q\n\n        f1_o_data = next_f1_o_data\n        f1_o_valid = next_f1_o_valid\n        f1_tmp_data = next_f1_tmp_data\n        f1_tmp_valid = next_f1_tmp_valid\n\n        f2_o_data = next_f2_o_data\n        f2_o_valid = next_f2_o_valid\n        f2_tmp_data = next_f2_tmp_data\n        f2_tmp_valid = next_f2_tmp_valid\n\n        result.append([\n            i_tready,\n            presented_data,\n            presented_last,\n            wr_addr,\n            rd_addr,\n        ])\n\n    return result",
+    "total": 1024,
+    "correct": 1024,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "rollback",
+    "arm": "role",
+    "seconds": 57.07,
+    "tokens": [
+      13823,
+      2643
+    ],
+    "answer": "def solve(x):\n    mask_addr = 15\n    memory = [0] * 16\n\n    wr_addr = 0\n    rd_addr = 0\n    wr_head_addr = 0\n    ram_full = 0\n    ram_empty = 1\n    rd_data = 0\n    rd_data_valid = 0\n\n    o_tdata = 0\n    o_tlast = 0\n    o_tvalid = 0\n\n    fifo1 = [0, 0, 0, 0]\n    fifo2 = [0, 0, 0, 0]\n\n    def fifo_step(state, i_data, i_valid, o_ready, clear):\n        o_data, o_valid, temp_data, temp_valid = state\n        next_o_data = o_data\n        next_o_valid = o_valid\n        next_temp_data = temp_data\n        next_temp_valid = temp_valid\n\n        if not o_valid or o_ready:\n            if temp_valid:\n                next_o_valid = 1\n                next_o_data = temp_data\n            else:\n                next_o_valid = i_valid\n                next_o_data = i_data\n            next_temp_valid = 0\n        elif not temp_valid:\n            next_temp_valid = i_valid\n            next_temp_data = i_data\n\n        if clear:\n            next_o_valid = 0\n            next_temp_valid = 0\n\n        return [\n            next_o_data & mask_addr,\n            next_o_valid,\n            next_temp_data & mask_addr,\n            next_temp_valid,\n        ]\n\n    result = []\n\n    for row in x:\n        clear, i_tvalid, i_tdata, i_tlast, i_terror, o_tready = row\n        clear = 1 if clear else 0\n        i_tvalid = 1 if i_tvalid else 0\n        i_tdata &= 255\n        i_tlast = 1 if i_tlast else 0\n        i_terror = 1 if i_terror else 0\n        o_tready = 1 if o_tready else 0\n\n        fifo1_o_data, fifo1_o_valid, _, fifo1_temp_valid = fifo1\n        fifo2_o_data, fifo2_o_valid, _, fifo2_temp_valid = fifo2\n\n        fifo1_i_ready = 0 if fifo1_temp_valid else 1\n        fifo2_i_ready = 0 if fifo2_temp_valid else 1\n\n        i_tready = (0 if ram_full else 1) & fifo1_i_ready\n        wr_en = i_tvalid & i_tready\n\n        update_out_reg = o_tready | (0 if o_tvalid else 1)\n        ready_to_read = (0 if ram_empty else 1) & fifo2_o_valid\n        rd_en = ready_to_read & (update_out_reg | (0 if rd_data_valid else 1))\n        fifo2_o_ready = rd_en & (1 if fifo2_o_data == rd_addr else 0)\n\n        result.append([\n            i_tready,\n            o_tdata if o_tvalid else -1,\n            o_tlast if o_tvalid else -1,\n            None,\n            None,\n        ])\n\n        almost_full = 1 if wr_addr == ((rd_addr - 1) & mask_addr) else 0\n        almost_empty = 1 if wr_addr == ((rd_addr + 1) & mask_addr) else 0\n\n        next_ram_full = ram_full\n        if clear:\n            next_ram_full = 0\n        elif almost_full:\n            if wr_en and not rd_en:\n                next_ram_full = 1\n        elif not wr_en and rd_en:\n            next_ram_full = 0\n\n        next_ram_empty = ram_empty\n        if clear:\n            next_ram_empty = 1\n        elif almost_empty:\n            if rd_en and not wr_en:\n                next_ram_empty = 1\n        elif not rd_en and wr_en:\n            next_ram_empty = 0\n\n        next_wr_addr = wr_addr\n        next_wr_head_addr = wr_head_addr\n        if clear:\n            next_wr_addr = 0\n            next_wr_head_addr = 0\n        elif wr_en:\n            if i_tlast:\n                if i_terror:\n                    next_wr_addr = wr_head_addr\n                else:\n                    next_wr_addr = (wr_addr + 1) & mask_addr\n                    next_wr_head_addr = (wr_addr + 1) & mask_addr\n            else:\n                next_wr_addr = (wr_addr + 1) & mask_addr\n\n        next_rd_addr = rd_addr\n        next_rd_data_valid = rd_data_valid\n        if clear:\n            next_rd_addr = 0\n            next_rd_data_valid = 0\n        elif update_out_reg or not rd_data_valid:\n            if ready_to_read:\n                next_rd_data_valid = 1\n                next_rd_addr = (rd_addr + 1) & mask_addr\n            else:\n                next_rd_data_valid = 0\n\n        next_o_tdata = o_tdata\n        next_o_tlast = o_tlast\n        next_o_tvalid = o_tvalid\n        if clear:\n            next_o_tvalid = 0\n        elif update_out_reg:\n            next_o_tvalid = rd_data_valid\n            next_o_tdata = rd_data & 255\n            next_o_tlast = (rd_data >> 8) & 1\n\n        fifo1_i_valid = (\n            (0 if ram_full else 1)\n            & i_tvalid\n            & i_tlast\n            & (0 if i_terror else 1)\n        )\n\n        next_fifo1 = fifo_step(\n            fifo1, wr_addr, fifo1_i_valid, fifo2_i_ready, clear\n        )\n        next_fifo2 = fifo_step(\n            fifo2, fifo1_o_data, fifo1_o_valid, fifo2_o_ready, clear\n        )\n\n        next_rd_data = rd_data\n        if rd_en:\n            next_rd_data = memory[rd_addr]\n\n        if wr_en:\n            memory[wr_addr] = (i_tlast << 8) | i_tdata\n\n        wr_addr = next_wr_addr\n        wr_head_addr = next_wr_head_addr\n        rd_addr = next_rd_addr\n        ram_full = next_ram_full\n        ram_empty = next_ram_empty\n        rd_data_valid = next_rd_data_valid\n        rd_data = next_rd_data\n        o_tdata = next_o_tdata\n        o_tlast = next_o_tlast\n        o_tvalid = next_o_tvalid\n        fifo1 = next_fifo1\n        fifo2 = next_fifo2\n\n        result[-1][3] = wr_addr\n        result[-1][4] = rd_addr\n\n    return result",
+    "total": 1024,
+    "correct": 1024,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "tandem",
+    "arm": "new",
+    "seconds": 25.65,
+    "tokens": [
+      11985,
+      1069
+    ],
+    "answer": "def solve(x):\n    a_data = 0\n    a_valid = 0\n    a_temp_data = 0\n    a_temp_valid = 0\n    b_data = 0\n    b_valid = 0\n    b_temp_data = 0\n    b_temp_valid = 0\n    result = []\n\n    for clear, valid, byte, sink_ready in x:\n        clear = 1 if clear else 0\n        valid = 1 if valid else 0\n        sink_ready = 1 if sink_ready else 0\n        byte &= 255\n\n        upstream_ready = 1 - a_temp_valid\n        b_input_ready = 1 - b_temp_valid\n        internal_transfer = a_valid & b_input_ready\n        downstream_transfer = b_data if b_valid & sink_ready else -1\n\n        if not a_valid or b_input_ready:\n            if a_temp_valid:\n                next_a_data = a_temp_data\n                next_a_valid = 1\n            else:\n                next_a_data = byte\n                next_a_valid = valid\n            next_a_temp_data = a_temp_data\n            next_a_temp_valid = 0\n        else:\n            next_a_data = a_data\n            next_a_valid = a_valid\n            if not a_temp_valid:\n                next_a_temp_data = byte\n                next_a_temp_valid = valid\n            else:\n                next_a_temp_data = a_temp_data\n                next_a_temp_valid = a_temp_valid\n\n        if not b_valid or sink_ready:\n            if b_temp_valid:\n                next_b_data = b_temp_data\n                next_b_valid = 1\n            else:\n                next_b_data = a_data\n                next_b_valid = a_valid\n            next_b_temp_data = b_temp_data\n            next_b_temp_valid = 0\n        else:\n            next_b_data = b_data\n            next_b_valid = b_valid\n            if not b_temp_valid:\n                next_b_temp_data = a_data\n                next_b_temp_valid = a_valid\n            else:\n                next_b_temp_data = b_temp_data\n                next_b_temp_valid = b_temp_valid\n\n        if clear:\n            next_a_valid = 0\n            next_a_temp_valid = 0\n            next_b_valid = 0\n            next_b_temp_valid = 0\n\n        a_data = next_a_data\n        a_valid = next_a_valid\n        a_temp_data = next_a_temp_data\n        a_temp_valid = next_a_temp_valid\n        b_data = next_b_data\n        b_valid = next_b_valid\n        b_temp_data = next_b_temp_data\n        b_temp_valid = next_b_temp_valid\n\n        occupied = a_valid + a_temp_valid + b_valid + b_temp_valid\n        downstream_after = b_data if b_valid else -1\n        result.append([\n            upstream_ready,\n            internal_transfer,\n            downstream_transfer,\n            occupied,\n            downstream_after,\n        ])\n\n    return result",
+    "total": 768,
+    "correct": 768,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "tandem",
+    "arm": "old",
+    "seconds": 25.78,
+    "tokens": [
+      11914,
+      850
+    ],
+    "answer": "def solve(x):\n    a_data = 0\n    a_valid = 0\n    a_temp_data = 0\n    a_temp_valid = 0\n\n    b_data = 0\n    b_valid = 0\n    b_temp_data = 0\n    b_temp_valid = 0\n\n    result = []\n\n    for clear, valid, byte, sink_ready in x:\n        clear = 1 if clear else 0\n        valid = 1 if valid else 0\n        byte &= 255\n        sink_ready = 1 if sink_ready else 0\n\n        upstream_ready = 1 - a_temp_valid\n        b_input_ready = 1 - b_temp_valid\n        internal_transfer = 1 if a_valid and b_input_ready else 0\n        downstream_transfer = b_data if b_valid and sink_ready else -1\n\n        next_a_data = a_data\n        next_a_valid = a_valid\n        next_a_temp_data = a_temp_data\n        next_a_temp_valid = a_temp_valid\n\n        if not a_valid or b_input_ready:\n            if a_temp_valid:\n                next_a_valid = 1\n                next_a_data = a_temp_data\n            else:\n                next_a_valid = valid\n                next_a_data = byte\n            next_a_temp_valid = 0\n        elif not a_temp_valid:\n            next_a_temp_valid = valid\n            next_a_temp_data = byte\n\n        next_b_data = b_data\n        next_b_valid = b_valid\n        next_b_temp_data = b_temp_data\n        next_b_temp_valid = b_temp_valid\n\n        if not b_valid or sink_ready:\n            if b_temp_valid:\n                next_b_valid = 1\n                next_b_data = b_temp_data\n            else:\n                next_b_valid = a_valid\n                next_b_data = a_data\n            next_b_temp_valid = 0\n        elif not b_temp_valid:\n            next_b_temp_valid = a_valid\n            next_b_temp_data = a_data\n\n        if clear:\n            next_a_valid = 0\n            next_a_temp_valid = 0\n            next_b_valid = 0\n            next_b_temp_valid = 0\n\n        a_data = next_a_data\n        a_valid = next_a_valid\n        a_temp_data = next_a_temp_data\n        a_temp_valid = next_a_temp_valid\n        b_data = next_b_data\n        b_valid = next_b_valid\n        b_temp_data = next_b_temp_data\n        b_temp_valid = next_b_temp_valid\n\n        occupied = a_valid + a_temp_valid + b_valid + b_temp_valid\n        output_byte = b_data if b_valid else -1\n        result.append([\n            upstream_ready,\n            internal_transfer,\n            downstream_transfer,\n            occupied,\n            output_byte\n        ])\n\n    return result",
+    "total": 768,
+    "correct": 768,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "tandem",
+    "arm": "role",
+    "seconds": 23.7,
+    "tokens": [
+      11393,
+      840
+    ],
+    "answer": "def solve(x):\n    a_data = 0\n    a_valid = 0\n    a_temp_data = 0\n    a_temp_valid = 0\n\n    b_data = 0\n    b_valid = 0\n    b_temp_data = 0\n    b_temp_valid = 0\n\n    result = []\n\n    for clear, valid, byte, sink_ready in x:\n        clear = 1 if clear else 0\n        valid = 1 if valid else 0\n        byte &= 255\n        sink_ready = 1 if sink_ready else 0\n\n        upstream_ready = 1 - a_temp_valid\n        internal_transfer = a_valid & (1 - b_temp_valid)\n        downstream_transfer = b_valid & sink_ready\n        transferred_byte = b_data if downstream_transfer else -1\n\n        next_a_data = a_data\n        next_a_valid = a_valid\n        next_a_temp_data = a_temp_data\n        next_a_temp_valid = a_temp_valid\n\n        if not a_valid or internal_transfer:\n            if a_temp_valid:\n                next_a_valid = 1\n                next_a_data = a_temp_data\n            else:\n                next_a_valid = valid\n                next_a_data = byte\n            next_a_temp_valid = 0\n        elif not a_temp_valid:\n            next_a_temp_valid = valid\n            next_a_temp_data = byte\n\n        next_b_data = b_data\n        next_b_valid = b_valid\n        next_b_temp_data = b_temp_data\n        next_b_temp_valid = b_temp_valid\n\n        if not b_valid or sink_ready:\n            if b_temp_valid:\n                next_b_valid = 1\n                next_b_data = b_temp_data\n            else:\n                next_b_valid = a_valid\n                next_b_data = a_data\n            next_b_temp_valid = 0\n        elif not b_temp_valid:\n            next_b_temp_valid = a_valid\n            next_b_temp_data = a_data\n\n        if clear:\n            next_a_valid = 0\n            next_a_temp_valid = 0\n            next_b_valid = 0\n            next_b_temp_valid = 0\n\n        a_data = next_a_data\n        a_valid = next_a_valid\n        a_temp_data = next_a_temp_data\n        a_temp_valid = next_a_temp_valid\n\n        b_data = next_b_data\n        b_valid = next_b_valid\n        b_temp_data = next_b_temp_data\n        b_temp_valid = next_b_temp_valid\n\n        total_occupied = a_valid + a_temp_valid + b_valid + b_temp_valid\n        downstream_byte = b_data if b_valid else -1\n\n        result.append([\n            upstream_ready,\n            internal_transfer,\n            transferred_byte,\n            total_occupied,\n            downstream_byte\n        ])\n\n    return result",
+    "total": 768,
+    "correct": 768,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 1,
+    "name": "beat",
+    "arm": "new",
+    "seconds": 7.27,
+    "tokens": [
+      11640,
+      25
+    ],
+    "answer": "def solve(x):\n    return [byte for valid, ready, byte in x if valid and ready]",
+    "total": 4,
+    "correct": 4,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 1,
+    "name": "beat",
+    "arm": "old",
+    "seconds": 9.08,
+    "tokens": [
+      11600,
+      25
+    ],
+    "answer": "def solve(x):\n    return [byte for valid, ready, byte in x if valid and ready]",
+    "total": 4,
+    "correct": 4,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 1,
+    "name": "beat",
+    "arm": "role",
+    "seconds": 8.16,
+    "tokens": [
+      10853,
+      123
+    ],
+    "answer": "def solve(x):\n    return [row[2] for row in x if row[0] == 1 and row[1] == 1]",
+    "total": 4,
+    "correct": 4,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 1,
+    "name": "extend",
+    "arm": "new",
+    "seconds": 8.29,
+    "tokens": [
+      11434,
+      35
+    ],
+    "answer": "def solve(x):\n    return [v | (0x1F00 if v & 0x80 else 0) for v in x]",
+    "total": 256,
+    "correct": 256,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 1,
+    "name": "extend",
+    "arm": "old",
+    "seconds": 8.77,
+    "tokens": [
+      11383,
+      35
+    ],
+    "answer": "def solve(x):\n    return [v | (0x1F00 if v & 0x80 else 0) for v in x]",
+    "total": 256,
+    "correct": 256,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 1,
+    "name": "extend",
+    "arm": "role",
+    "seconds": 6.93,
+    "tokens": [
+      11002,
+      35
+    ],
+    "answer": "def solve(x):\n    return [v | (0x1F00 if v & 0x80 else 0) for v in x]",
+    "total": 256,
+    "correct": 256,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 1,
+    "name": "fork",
+    "arm": "new",
+    "seconds": 24.81,
+    "tokens": [
+      12182,
+      972
+    ],
+    "answer": "def solve(x):\n    left_data = 0\n    left_valid = 0\n    left_temp_data = 0\n    left_temp_valid = 0\n\n    right_data = 0\n    right_valid = 0\n    right_temp_data = 0\n    right_temp_valid = 0\n\n    result = []\n\n    for clear, valid, byte, left_ready, right_ready in x:\n        clear = 1 if clear else 0\n        valid = 1 if valid else 0\n        byte = int(byte) & 255\n        left_ready = 1 if left_ready else 0\n        right_ready = 1 if right_ready else 0\n\n        left_input_ready = 1 - left_temp_valid\n        right_input_ready = 1 - right_temp_valid\n        source_accepted = valid & left_input_ready & right_input_ready\n        input_valid = source_accepted\n\n        left_transfer = left_data if left_valid & left_ready else -1\n        right_transfer = right_data if right_valid & right_ready else -1\n\n        if (not left_valid) or left_ready:\n            if left_temp_valid:\n                next_left_valid = 1\n                next_left_data = left_temp_data\n            else:\n                next_left_valid = input_valid\n                next_left_data = byte\n            next_left_temp_valid = 0\n            next_left_temp_data = left_temp_data\n        else:\n            next_left_valid = left_valid\n            next_left_data = left_data\n            if not left_temp_valid:\n                next_left_temp_valid = input_valid\n                next_left_temp_data = byte\n            else:\n                next_left_temp_valid = left_temp_valid\n                next_left_temp_data = left_temp_data\n\n        if (not right_valid) or right_ready:\n            if right_temp_valid:\n                next_right_valid = 1\n                next_right_data = right_temp_data\n            else:\n                next_right_valid = input_valid\n                next_right_data = byte\n            next_right_temp_valid = 0\n            next_right_temp_data = right_temp_data\n        else:\n            next_right_valid = right_valid\n            next_right_data = right_data\n            if not right_temp_valid:\n                next_right_temp_valid = input_valid\n                next_right_temp_data = byte\n            else:\n                next_right_temp_valid = right_temp_valid\n                next_right_temp_data = right_temp_data\n\n        if clear:\n            next_left_valid = 0\n            next_left_temp_valid = 0\n            next_right_valid = 0\n            next_right_temp_valid = 0\n\n        left_data = next_left_data\n        left_valid = next_left_valid\n        left_temp_data = next_left_temp_data\n        left_temp_valid = next_left_temp_valid\n\n        right_data = next_right_data\n        right_valid = next_right_valid\n        right_temp_data = next_right_temp_data\n        right_temp_valid = next_right_temp_valid\n\n        left_space = 2 - left_valid - left_temp_valid\n        right_space = 2 - right_valid - right_temp_valid\n\n        result.append([\n            source_accepted,\n            left_transfer,\n            right_transfer,\n            left_space,\n            right_space,\n        ])\n\n    return result",
+    "total": 768,
+    "correct": 768,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 1,
+    "name": "fork",
+    "arm": "old",
+    "seconds": 24.75,
+    "tokens": [
+      12145,
+      832
+    ],
+    "answer": "def solve(x):\n    left_data = 0\n    left_valid = 0\n    left_temp_data = 0\n    left_temp_valid = 0\n\n    right_data = 0\n    right_valid = 0\n    right_temp_data = 0\n    right_temp_valid = 0\n\n    result = []\n\n    for clear, valid, byte, left_ready, right_ready in x:\n        byte &= 255\n\n        left_in_ready = 1 - left_temp_valid\n        right_in_ready = 1 - right_temp_valid\n        accepted = valid & left_in_ready & right_in_ready\n        input_valid = accepted\n\n        left_transfer = left_data if left_valid & left_ready else -1\n        right_transfer = right_data if right_valid & right_ready else -1\n\n        if not left_valid or left_ready:\n            if left_temp_valid:\n                next_left_valid = 1\n                next_left_data = left_temp_data\n            else:\n                next_left_valid = input_valid\n                next_left_data = byte\n            next_left_temp_valid = 0\n            next_left_temp_data = left_temp_data\n        else:\n            next_left_valid = left_valid\n            next_left_data = left_data\n            if not left_temp_valid:\n                next_left_temp_valid = input_valid\n                next_left_temp_data = byte\n            else:\n                next_left_temp_valid = left_temp_valid\n                next_left_temp_data = left_temp_data\n\n        if not right_valid or right_ready:\n            if right_temp_valid:\n                next_right_valid = 1\n                next_right_data = right_temp_data\n            else:\n                next_right_valid = input_valid\n                next_right_data = byte\n            next_right_temp_valid = 0\n            next_right_temp_data = right_temp_data\n        else:\n            next_right_valid = right_valid\n            next_right_data = right_data\n            if not right_temp_valid:\n                next_right_temp_valid = input_valid\n                next_right_temp_data = byte\n            else:\n                next_right_temp_valid = right_temp_valid\n                next_right_temp_data = right_temp_data\n\n        if clear:\n            next_left_valid = 0\n            next_left_temp_valid = 0\n            next_right_valid = 0\n            next_right_temp_valid = 0\n\n        left_data = next_left_data\n        left_valid = next_left_valid\n        left_temp_data = next_left_temp_data\n        left_temp_valid = next_left_temp_valid\n\n        right_data = next_right_data\n        right_valid = next_right_valid\n        right_temp_data = next_right_temp_data\n        right_temp_valid = next_right_temp_valid\n\n        left_space = 2 - left_valid - left_temp_valid\n        right_space = 2 - right_valid - right_temp_valid\n\n        result.append([\n            accepted,\n            left_transfer,\n            right_transfer,\n            left_space,\n            right_space\n        ])\n\n    return result",
+    "total": 768,
+    "correct": 768,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 1,
+    "name": "fork",
+    "arm": "role",
+    "seconds": 18.42,
+    "tokens": [
+      11395,
+      686
+    ],
+    "answer": "def solve(x):\n    left = [0, 0, 0, 0]   # output data, output valid, temp data, temp valid\n    right = [0, 0, 0, 0]\n    result = []\n\n    for clear, valid, byte, left_ready, right_ready in x:\n        clear = int(bool(clear))\n        valid = int(bool(valid))\n        left_ready = int(bool(left_ready))\n        right_ready = int(bool(right_ready))\n        byte &= 255\n\n        both_ready = int(not left[3] and not right[3])\n        accepted = valid & both_ready\n        input_valid = accepted\n\n        left_transfer = left[0] if left[1] and left_ready else -1\n        right_transfer = right[0] if right[1] and right_ready else -1\n\n        for fifo, ready in ((left, left_ready), (right, right_ready)):\n            output_data, output_valid, temp_data, temp_valid = fifo\n\n            if not output_valid or ready:\n                if temp_valid:\n                    output_valid = 1\n                    output_data = temp_data\n                else:\n                    output_valid = input_valid\n                    output_data = byte\n                temp_valid = 0\n            elif not temp_valid:\n                temp_valid = input_valid\n                temp_data = byte\n\n            if clear:\n                output_valid = 0\n                temp_valid = 0\n\n            fifo[:] = [output_data, output_valid, temp_data, temp_valid]\n\n        result.append([\n            accepted,\n            left_transfer,\n            right_transfer,\n            2 - left[1] - left[3],\n            2 - right[1] - right[3],\n        ])\n\n    return result",
+    "total": 768,
+    "correct": 768,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 1,
+    "name": "integrate",
+    "arm": "new",
+    "seconds": 20.6,
+    "tokens": [
+      12334,
+      595
+    ],
+    "answer": "def solve(x):\n    acc_value = 0\n    register = 0\n    result = []\n\n    def rounded(value):\n        correction = (value >> 4) & 1\n        if ((value >> 10) & 1) == 0 and ((value >> 5) & 31) == 31:\n            correction = 0\n        output = ((value >> 5) + correction) & 63\n        error = (value - (output << 5)) & 63\n        return output, error\n\n    for clear, enable, raw_byte in x:\n        clear = 1 if clear else 0\n        enable = 1 if enable else 0\n        raw_byte &= 255\n\n        old_rounded, _ = rounded(acc_value)\n        if enable:\n            register = old_rounded\n\n        sign_extended = raw_byte\n        if raw_byte & 128:\n            sign_extended |= 1792\n\n        addend1 = 0 if clear else acc_value\n        addend2 = sign_extended if enable else 0\n        acc_value = (addend1 + addend2) & 2047\n\n        output, error = rounded(acc_value)\n        result.append([acc_value, output, error, register])\n\n    return result",
+    "total": 768,
+    "correct": 768,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 1,
+    "name": "integrate",
+    "arm": "old",
+    "seconds": 17.66,
+    "tokens": [
+      12272,
+      573
+    ],
+    "answer": "def solve(x):\n    acc_value = 0\n    register = 0\n    rows = []\n\n    def rounded(value):\n        top = (value >> 5) & 0x3F\n        correction = (value >> 4) & 1\n        if ((value >> 10) & 1) == 0 and ((value >> 5) & 0x1F) == 0x1F:\n            correction = 0\n        out = (top + correction) & 0x3F\n        err = (value - (out << 5)) & 0x3F\n        return out, err\n\n    for clear, enable, raw_byte in x:\n        clear = 1 if clear else 0\n        enable = 1 if enable else 0\n\n        old_rounded, _ = rounded(acc_value)\n        if enable:\n            register = old_rounded\n\n        byte = raw_byte & 0xFF\n        sign_extended = byte | (0x700 if byte & 0x80 else 0)\n\n        addend1 = 0 if clear else acc_value\n        addend2 = sign_extended if enable else 0\n        acc_value = (addend1 + addend2) & 0x7FF\n\n        round_value, err_value = rounded(acc_value)\n        rows.append([acc_value, round_value, err_value, register])\n\n    return rows",
+    "total": 768,
+    "correct": 768,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 1,
+    "name": "integrate",
+    "arm": "role",
+    "seconds": 19.06,
+    "tokens": [
+      11745,
+      609
+    ],
+    "answer": "def solve(x):\n    acc_value = 0\n    reg_value = 0\n    rows = []\n\n    def rounded(value):\n        top = value >> 5\n        correction = (value >> 4) & 1\n        if ((value >> 10) & 1) == 0 and ((value >> 5) & 0x1F) == 0x1F:\n            correction = 0\n        out = (top + correction) & 0x3F\n        err = (value - (out << 5)) & 0x3F\n        return out, err\n\n    for clear, enable, raw_byte in x:\n        clear = 1 if clear else 0\n        enable = 1 if enable else 0\n        raw_byte &= 0xFF\n\n        old_rounded, _ = rounded(acc_value)\n        if enable:\n            reg_value = old_rounded\n\n        addend1 = 0 if clear else acc_value\n        if enable:\n            addend2 = raw_byte\n            if raw_byte & 0x80:\n                addend2 |= 0x700\n        else:\n            addend2 = 0\n\n        acc_value = (addend1 + addend2) & 0x7FF\n        rounded_value, err_value = rounded(acc_value)\n        rows.append([acc_value, rounded_value, err_value, reg_value])\n\n    return rows",
+    "total": 768,
+    "correct": 768,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 1,
+    "name": "quantize",
+    "arm": "new",
+    "seconds": 17.5,
+    "tokens": [
+      11743,
+      480
+    ],
+    "answer": "def solve(x):\n    result = []\n    for value, bits_out, nearest, trunc, to_zero in x:\n        value &= 0x1FF\n        shift = 9 - bits_out\n        sign = (value >> 8) & 1\n\n        if nearest:\n            correction = (value >> (shift - 1)) & 1\n            if shift > 1 and not sign:\n                safe_bits = (value >> shift) & ((1 << (8 - shift)) - 1)\n                if safe_bits == (1 << (8 - shift)) - 1:\n                    correction = 0\n        elif trunc:\n            correction = 0\n        elif to_zero:\n            correction = sign and bool(value & ((1 << shift) - 1))\n        else:\n            correction = 0\n\n        out = ((value >> shift) + correction) & ((1 << bits_out) - 1)\n        err = (value - (out << shift)) & ((1 << (shift + 1)) - 1)\n        result.append([out, err])\n    return result",
+    "total": 28672,
+    "correct": 28672,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 1,
+    "name": "quantize",
+    "arm": "old",
+    "seconds": 19.28,
+    "tokens": [
+      11689,
+      580
+    ],
+    "answer": "def solve(x):\n    result = []\n    for raw, bits_out, round_to_nearest, trunc, round_to_zero in x:\n        raw &= 0x1FF\n        d = 9 - bits_out\n\n        corr_nearest = (raw >> (d - 1)) & 1\n        if d > 1 and ((raw >> 8) & 1) == 0:\n            upper = (raw >> d) & ((1 << (8 - d)) - 1)\n            if upper == (1 << (8 - d)) - 1:\n                corr_nearest = 0\n\n        corr_rtz = ((raw >> 8) & 1) and (raw & ((1 << d) - 1)) != 0\n\n        if round_to_nearest:\n            corr = corr_nearest\n        elif trunc:\n            corr = 0\n        elif round_to_zero:\n            corr = int(corr_rtz)\n        else:\n            corr = 0\n\n        out = ((raw >> d) + corr) & ((1 << bits_out) - 1)\n        err = (raw - (out << d)) & ((1 << (d + 1)) - 1)\n        result.append([out, err])\n\n    return result",
+    "total": 28672,
+    "correct": 28672,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 1,
+    "name": "quantize",
+    "arm": "role",
+    "seconds": 18.6,
+    "tokens": [
+      11311,
+      580
+    ],
+    "answer": "def solve(x):\n    result = []\n    for raw, bits_out, round_to_nearest, trunc, round_to_zero in x:\n        raw &= 0x1FF\n        discarded = 9 - bits_out\n        high = raw >> discarded\n\n        nearest = (raw >> (discarded - 1)) & 1\n        if discarded > 1 and not ((raw >> 8) & 1):\n            kept_below_sign = (raw >> discarded) & ((1 << bits_out) - 1)\n            if kept_below_sign == (1 << bits_out) - 1:\n                nearest = 0\n\n        toward_zero = ((raw >> 8) & 1) and bool(raw & ((1 << discarded) - 1))\n\n        if round_to_nearest:\n            correction = nearest\n        elif trunc:\n            correction = 0\n        elif round_to_zero:\n            correction = int(toward_zero)\n        else:\n            correction = 0\n\n        out = (high + correction) & ((1 << bits_out) - 1)\n        err_width = 10 - bits_out\n        err = (raw - (out << discarded)) & ((1 << err_width) - 1)\n        result.append([out, err])\n    return result",
+    "total": 28672,
+    "correct": 28168,
+    "status": "wrong",
+    "first": 2240
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 1,
+    "name": "tandem",
+    "arm": "new",
+    "seconds": 25.96,
+    "tokens": [
+      11985,
+      944
+    ],
+    "answer": "def solve(x):\n    a_data = 0\n    a_valid = 0\n    a_temp_data = 0\n    a_temp_valid = 0\n\n    b_data = 0\n    b_valid = 0\n    b_temp_data = 0\n    b_temp_valid = 0\n\n    result = []\n\n    for clear, valid, byte, sink_ready in x:\n        clear = 1 if clear else 0\n        valid = 1 if valid else 0\n        byte = int(byte) & 255\n        sink_ready = 1 if sink_ready else 0\n\n        upstream_ready = 1 - a_temp_valid\n        b_input_ready = 1 - b_temp_valid\n        internal_transfer = 1 if a_valid and b_input_ready else 0\n        downstream_transfer = b_data if b_valid and sink_ready else -1\n\n        next_a_data = a_data\n        next_a_valid = a_valid\n        next_a_temp_data = a_temp_data\n        next_a_temp_valid = a_temp_valid\n\n        if not a_valid or b_input_ready:\n            if a_temp_valid:\n                next_a_valid = 1\n                next_a_data = a_temp_data\n            else:\n                next_a_valid = valid\n                next_a_data = byte\n            next_a_temp_valid = 0\n        elif not a_temp_valid:\n            next_a_temp_valid = valid\n            next_a_temp_data = byte\n\n        next_b_data = b_data\n        next_b_valid = b_valid\n        next_b_temp_data = b_temp_data\n        next_b_temp_valid = b_temp_valid\n\n        if not b_valid or sink_ready:\n            if b_temp_valid:\n                next_b_valid = 1\n                next_b_data = b_temp_data\n            else:\n                next_b_valid = a_valid\n                next_b_data = a_data\n            next_b_temp_valid = 0\n        elif not b_temp_valid:\n            next_b_temp_valid = a_valid\n            next_b_temp_data = a_data\n\n        if clear:\n            next_a_valid = 0\n            next_a_temp_valid = 0\n            next_b_valid = 0\n            next_b_temp_valid = 0\n\n        a_data = next_a_data\n        a_valid = next_a_valid\n        a_temp_data = next_a_temp_data\n        a_temp_valid = next_a_temp_valid\n\n        b_data = next_b_data\n        b_valid = next_b_valid\n        b_temp_data = next_b_temp_data\n        b_temp_valid = next_b_temp_valid\n\n        total_occupied = a_valid + a_temp_valid + b_valid + b_temp_valid\n        downstream_after = b_data if b_valid else -1\n\n        result.append([\n            upstream_ready,\n            internal_transfer,\n            downstream_transfer,\n            total_occupied,\n            downstream_after\n        ])\n\n    return result",
+    "total": 768,
+    "correct": 768,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 1,
+    "name": "tandem",
+    "arm": "old",
+    "seconds": 27.13,
+    "tokens": [
+      11917,
+      906
+    ],
+    "answer": "def solve(x):\n    a_data = 0\n    a_valid = 0\n    a_temp_data = 0\n    a_temp_valid = 0\n\n    b_data = 0\n    b_valid = 0\n    b_temp_data = 0\n    b_temp_valid = 0\n\n    result = []\n\n    for clear, valid, byte, sink_ready in x:\n        clear = 1 if clear else 0\n        valid = 1 if valid else 0\n        sink_ready = 1 if sink_ready else 0\n        byte &= 255\n\n        upstream_ready = 1 - a_temp_valid\n        b_input_ready = 1 - b_temp_valid\n\n        internal_transfer = 1 if a_valid and b_input_ready else 0\n        downstream_transfer = b_data if b_valid and sink_ready else -1\n\n        next_a_data = a_data\n        next_a_valid = a_valid\n        next_a_temp_data = a_temp_data\n        next_a_temp_valid = a_temp_valid\n\n        if not a_valid or b_input_ready:\n            if a_temp_valid:\n                next_a_valid = 1\n                next_a_data = a_temp_data\n            else:\n                next_a_valid = valid\n                next_a_data = byte\n            next_a_temp_valid = 0\n        elif not a_temp_valid:\n            next_a_temp_valid = valid\n            next_a_temp_data = byte\n\n        next_b_data = b_data\n        next_b_valid = b_valid\n        next_b_temp_data = b_temp_data\n        next_b_temp_valid = b_temp_valid\n\n        if not b_valid or sink_ready:\n            if b_temp_valid:\n                next_b_valid = 1\n                next_b_data = b_temp_data\n            else:\n                next_b_valid = a_valid\n                next_b_data = a_data\n            next_b_temp_valid = 0\n        elif not b_temp_valid:\n            next_b_temp_valid = a_valid\n            next_b_temp_data = a_data\n\n        if clear:\n            next_a_valid = 0\n            next_a_temp_valid = 0\n            next_b_valid = 0\n            next_b_temp_valid = 0\n\n        a_data = next_a_data\n        a_valid = next_a_valid\n        a_temp_data = next_a_temp_data\n        a_temp_valid = next_a_temp_valid\n\n        b_data = next_b_data\n        b_valid = next_b_valid\n        b_temp_data = next_b_temp_data\n        b_temp_valid = next_b_temp_valid\n\n        total_occupied = (\n            a_valid + a_temp_valid + b_valid + b_temp_valid\n        )\n        downstream_after = b_data if b_valid else -1\n\n        result.append([\n            upstream_ready,\n            internal_transfer,\n            downstream_transfer,\n            total_occupied,\n            downstream_after,\n        ])\n\n    return result",
+    "total": 768,
+    "correct": 768,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 1,
+    "name": "tandem",
+    "arm": "role",
+    "seconds": 30.69,
+    "tokens": [
+      11393,
+      1027
+    ],
+    "answer": "def solve(x):\n    a_data = 0\n    a_valid = 0\n    a_temp_data = 0\n    a_temp_valid = 0\n    b_data = 0\n    b_valid = 0\n    b_temp_data = 0\n    b_temp_valid = 0\n    result = []\n\n    for clear, valid, byte, sink_ready in x:\n        clear = 1 if clear else 0\n        valid = 1 if valid else 0\n        byte = int(byte) & 255\n        sink_ready = 1 if sink_ready else 0\n\n        a_ready = 1 - a_temp_valid\n        b_ready = 1 - b_temp_valid\n        internal_transfer = a_valid & b_ready\n        downstream_transfer = b_data if b_valid and sink_ready else -1\n\n        next_a_data = a_data\n        next_a_valid = a_valid\n        next_a_temp_data = a_temp_data\n        next_a_temp_valid = a_temp_valid\n\n        if not a_valid or b_ready:\n            if a_temp_valid:\n                next_a_valid = 1\n                next_a_data = a_temp_data\n            else:\n                next_a_valid = valid\n                next_a_data = byte\n            next_a_temp_valid = 0\n        elif not a_temp_valid:\n            next_a_temp_valid = valid\n            next_a_temp_data = byte\n\n        next_b_data = b_data\n        next_b_valid = b_valid\n        next_b_temp_data = b_temp_data\n        next_b_temp_valid = b_temp_valid\n\n        if not b_valid or sink_ready:\n            if b_temp_valid:\n                next_b_valid = 1\n                next_b_data = b_temp_data\n            else:\n                next_b_valid = a_valid\n                next_b_data = a_data\n            next_b_temp_valid = 0\n        elif not b_temp_valid:\n            next_b_temp_valid = a_valid\n            next_b_temp_data = a_data\n\n        if clear:\n            next_a_valid = 0\n            next_a_temp_valid = 0\n            next_b_valid = 0\n            next_b_temp_valid = 0\n\n        a_data = next_a_data\n        a_valid = next_a_valid\n        a_temp_data = next_a_temp_data\n        a_temp_valid = next_a_temp_valid\n        b_data = next_b_data\n        b_valid = next_b_valid\n        b_temp_data = next_b_temp_data\n        b_temp_valid = next_b_temp_valid\n\n        occupied = a_valid + a_temp_valid + b_valid + b_temp_valid\n        downstream_after = b_data if b_valid else -1\n        result.append([\n            a_ready,\n            internal_transfer,\n            downstream_transfer,\n            occupied,\n            downstream_after\n        ])\n\n    return result",
+    "total": 768,
+    "correct": 768,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "rep": 0,
+    "name": "beat",
+    "arm": "new",
+    "seconds": 5.99,
+    "tokens": [
+      13873,
+      25
+    ],
+    "answer": "def solve(x):\n    return [byte for valid, ready, byte in x if valid and ready]",
+    "total": 4,
+    "correct": 4,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "rep": 0,
+    "name": "beat",
+    "arm": "old",
+    "seconds": 7.79,
+    "tokens": [
+      13827,
+      25
+    ],
+    "answer": "def solve(x):\n    return [byte for valid, ready, byte in x if valid and ready]",
+    "total": 4,
+    "correct": 4,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "rep": 0,
+    "name": "beat",
+    "arm": "role",
+    "seconds": 6.8,
+    "tokens": [
+      13077,
+      25
+    ],
+    "answer": "def solve(x):\n    return [byte for valid, ready, byte in x if valid and ready]",
+    "total": 4,
+    "correct": 4,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "rep": 0,
+    "name": "decimate",
+    "arm": "new",
+    "seconds": 14.51,
+    "tokens": [
+      15713,
+      365
+    ],
+    "answer": "def solve(x):\n    output_mask = (1 << 12) - 1\n    state_mask = (1 << 40) - 1\n    integrator = [0, 0, 0, 0]\n    differentiator = [0, 0, 0, 0]\n    pipeline = [0, 0, 0, 0]\n    sampler = 0\n    trace = []\n\n    for _, enable, rate, strobe_in, strobe_out, sample in x:\n        shift = (rate ** 4 - 1).bit_length()\n        signal_out = (pipeline[3] >> shift) & output_mask\n\n        if not enable:\n            integrator = [0, 0, 0, 0]\n            differentiator = [0, 0, 0, 0]\n            pipeline = [0, 0, 0, 0]\n            sampler = 0\n        else:\n            if strobe_out:\n                comb_input = [sampler] + pipeline[:3]\n                pipeline = [\n                    (comb_input[i] - differentiator[i]) & state_mask\n                    for i in range(4)\n                ]\n                differentiator = comb_input\n                sampler = integrator[3]\n\n            if strobe_in:\n                if sample & (1 << 11):\n                    sample -= 1 << 12\n                for i in range(3, 0, -1):\n                    integrator[i] = (integrator[i] + integrator[i - 1]) & state_mask\n                integrator[0] = (integrator[0] + sample) & state_mask\n\n        trace.append([signal_out, sampler, pipeline[3]])\n\n    return trace",
+    "total": 2048,
+    "correct": 2048,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "rep": 0,
+    "name": "decimate",
+    "arm": "old",
+    "seconds": 14.38,
+    "tokens": [
+      15651,
+      360
+    ],
+    "answer": "def solve(x):\n    output_mask = (1 << 12) - 1\n    state_mask = (1 << 40) - 1\n    shifts = [0] + [(rate ** 4 - 1).bit_length() for rate in range(1, 129)]\n\n    integrator = [0] * 4\n    differentiator = [0] * 4\n    pipeline = [0] * 4\n    sampler = 0\n    result = []\n\n    for _reset, enable, rate, strobe_in, strobe_out, raw_sample in x:\n        signal_out = (pipeline[3] >> shifts[rate]) & output_mask\n\n        if not enable:\n            integrator = [0] * 4\n            differentiator = [0] * 4\n            pipeline = [0] * 4\n            sampler = 0\n        else:\n            if strobe_out:\n                comb_inputs = [sampler] + pipeline[:3]\n                pipeline = [\n                    (comb_inputs[i] - differentiator[i]) & state_mask\n                    for i in range(4)\n                ]\n                differentiator = comb_inputs\n                sampler = integrator[3]\n\n            if strobe_in:\n                sample = raw_sample\n                if sample & (1 << 11):\n                    sample -= 1 << 12\n                for i in range(3, 0, -1):\n                    integrator[i] = (integrator[i] + integrator[i - 1]) & state_mask\n                integrator[0] = (integrator[0] + sample) & state_mask\n\n        result.append([signal_out, sampler, pipeline[3]])\n\n    return result",
+    "total": 2048,
+    "correct": 2048,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "rep": 0,
+    "name": "decimate",
+    "arm": "role",
+    "seconds": 16.06,
+    "tokens": [
+      15270,
+      321
+    ],
+    "answer": "def solve(x):\n    mask = (1 << 40) - 1\n    integrator = [0] * 4\n    differentiator = [0] * 4\n    pipeline = [0] * 4\n    sampler = 0\n    result = []\n\n    for reset, enable, rate, strobe_in, strobe_out, sample in x:\n        shift = (rate ** 4 - 1).bit_length()\n        signal_out = (pipeline[3] >> shift) & 4095\n\n        if not enable:\n            integrator = [0] * 4\n            differentiator = [0] * 4\n            pipeline = [0] * 4\n            sampler = 0\n        else:\n            if strobe_out:\n                for i in range(3, -1, -1):\n                    stage_input = pipeline[i - 1] if i else sampler\n                    pipeline[i] = (stage_input - differentiator[i]) & mask\n                    differentiator[i] = stage_input\n                sampler = integrator[3]\n\n            if strobe_in:\n                if sample & 2048:\n                    sample -= 4096\n                for i in range(3, 0, -1):\n                    integrator[i] = (integrator[i] + integrator[i - 1]) & mask\n                integrator[0] = (integrator[0] + sample) & mask\n\n        result.append([signal_out, sampler, pipeline[3]])\n\n    return result",
+    "total": 2048,
+    "correct": 2048,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "rep": 0,
+    "name": "extend",
+    "arm": "new",
+    "seconds": 7.07,
+    "tokens": [
+      13667,
+      35
+    ],
+    "answer": "def solve(x):\n    return [value | (0x1F00 if value & 0x80 else 0) for value in x]",
+    "total": 256,
+    "correct": 256,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "rep": 0,
+    "name": "extend",
+    "arm": "old",
+    "seconds": 6.92,
+    "tokens": [
+      13604,
+      35
+    ],
+    "answer": "def solve(x):\n    return [value | (0x1F00 if value & 0x80 else 0) for value in x]",
+    "total": 256,
+    "correct": 256,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "rep": 0,
+    "name": "extend",
+    "arm": "role",
+    "seconds": 7.63,
+    "tokens": [
+      13223,
+      35
+    ],
+    "answer": "def solve(x):\n    return [value | (0x1F00 if value & 0x80 else 0) for value in x]",
+    "total": 256,
+    "correct": 256,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "rep": 0,
+    "name": "fork",
+    "arm": "new",
+    "seconds": 13.15,
+    "tokens": [
+      14406,
+      240
+    ],
+    "answer": "def solve(x):\n    outputs = [-1, -1]\n    spares = [-1, -1]\n    result = []\n\n    for clear, valid, byte, left_ready, right_ready in x:\n        accepted = int(valid and spares[0] == -1 and spares[1] == -1)\n        row = [accepted]\n\n        for side, ready in enumerate((left_ready, right_ready)):\n            output = outputs[side]\n            row.append(output if ready else -1)\n\n            if clear:\n                outputs[side] = -1\n                spares[side] = -1\n            elif output == -1 or ready:\n                if spares[side] != -1:\n                    outputs[side] = spares[side]\n                    spares[side] = -1\n                else:\n                    outputs[side] = byte if accepted else -1\n            elif accepted:\n                spares[side] = byte\n\n        for side in range(2):\n            row.append(int(outputs[side] == -1) + int(spares[side] == -1))\n\n        result.append(row)\n\n    return result",
+    "total": 768,
+    "correct": 768,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "rep": 0,
+    "name": "fork",
+    "arm": "old",
+    "seconds": 12.97,
+    "tokens": [
+      14369,
+      223
+    ],
+    "answer": "def solve(x):\n    outputs = [-1, -1]\n    pending = [-1, -1]\n    result = []\n\n    for clear, valid, byte, left_ready, right_ready in x:\n        accepted = int(valid and pending[0] == -1 and pending[1] == -1)\n        incoming = byte if accepted else -1\n        row = [accepted]\n\n        for index, ready in enumerate((left_ready, right_ready)):\n            row.append(outputs[index] if ready else -1)\n\n            if clear:\n                outputs[index] = -1\n                pending[index] = -1\n            elif outputs[index] == -1 or ready:\n                outputs[index] = pending[index] if pending[index] != -1 else incoming\n                pending[index] = -1\n            elif pending[index] == -1:\n                pending[index] = incoming\n\n        for index in range(2):\n            row.append(2 - int(outputs[index] != -1) - int(pending[index] != -1))\n        result.append(row)\n\n    return result",
+    "total": 768,
+    "correct": 768,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "rep": 0,
+    "name": "fork",
+    "arm": "role",
+    "seconds": 13.41,
+    "tokens": [
+      13622,
+      302
+    ],
+    "answer": "def solve(x):\n    output_valid = [0, 0]\n    output_data = [0, 0]\n    temp_valid = [0, 0]\n    temp_data = [0, 0]\n    result = []\n\n    for clear, valid, byte, left_ready, right_ready in x:\n        accepted = valid & (1 - temp_valid[0]) & (1 - temp_valid[1])\n        byte &= 255\n        row = [accepted, -1, -1, 0, 0]\n\n        for side, ready in enumerate((left_ready, right_ready)):\n            if output_valid[side] and ready:\n                row[1 + side] = output_data[side]\n\n            if not output_valid[side] or ready:\n                if temp_valid[side]:\n                    output_valid[side] = 1\n                    output_data[side] = temp_data[side]\n                else:\n                    output_valid[side] = accepted\n                    output_data[side] = byte\n                temp_valid[side] = 0\n            elif not temp_valid[side]:\n                temp_valid[side] = accepted\n                temp_data[side] = byte\n\n            if clear:\n                output_valid[side] = 0\n                temp_valid[side] = 0\n\n            row[3 + side] = 2 - output_valid[side] - temp_valid[side]\n\n        result.append(row)\n\n    return result",
+    "total": 768,
+    "correct": 768,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "rep": 0,
+    "name": "integrate",
+    "arm": "new",
+    "seconds": 12.11,
+    "tokens": [
+      14564,
+      200
+    ],
+    "answer": "def solve(x):\n    def rounded(value):\n        upper = value >> 5\n        correction = 0 if upper == 31 else (value >> 4) & 1\n        return (upper + correction) & 63\n\n    accumulator = 0\n    register = 0\n    rows = []\n    for clear, enable, raw_byte in x:\n        if enable:\n            register = rounded(accumulator)\n        addend = raw_byte - 256 if raw_byte & 128 else raw_byte\n        accumulator = ((0 if clear else accumulator) + (addend if enable else 0)) & 2047\n        output = rounded(accumulator)\n        error = (accumulator - (output << 5)) & 63\n        rows.append([accumulator, output, error, register])\n    return rows",
+    "total": 768,
+    "correct": 768,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "rep": 0,
+    "name": "integrate",
+    "arm": "old",
+    "seconds": 14.93,
+    "tokens": [
+      14496,
+      174
+    ],
+    "answer": "def solve(x):\n    accumulator = 0\n    rounded = 0\n    register = 0\n    rows = []\n\n    for clear, enable, raw_byte in x:\n        if clear:\n            accumulator = 0\n        if enable:\n            register = rounded\n            signed_byte = raw_byte - 256 if raw_byte & 128 else raw_byte\n            accumulator = (accumulator + signed_byte) & 2047\n\n        upper = accumulator >> 5\n        correction = (accumulator >> 4) & 1\n        if upper == 31:\n            correction = 0\n        rounded = (upper + correction) & 63\n        err = (accumulator - (rounded << 5)) & 63\n        rows.append([accumulator, rounded, err, register])\n\n    return rows",
+    "total": 768,
+    "correct": 768,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "rep": 0,
+    "name": "integrate",
+    "arm": "role",
+    "seconds": 13.93,
+    "tokens": [
+      13972,
+      208
+    ],
+    "answer": "def solve(x):\n    accumulator = 0\n    rounded = 0\n    register = 0\n    rows = []\n\n    for clear, enable, raw_byte in x:\n        if enable:\n            register = rounded\n\n        if clear:\n            accumulator = 0\n        if enable:\n            signed_byte = raw_byte - 256 if raw_byte & 128 else raw_byte\n            accumulator = (accumulator + signed_byte) & 2047\n\n        upper = accumulator >> 5\n        correction = (accumulator >> 4) & 1\n        if upper == 31:\n            correction = 0\n        rounded = (upper + correction) & 63\n        error = (accumulator - (rounded << 5)) & 63\n        rows.append([accumulator, rounded, error, register])\n\n    return rows",
+    "total": 768,
+    "correct": 768,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "rep": 0,
+    "name": "quantize",
+    "arm": "new",
+    "seconds": 15.17,
+    "tokens": [
+      13970,
+      200
+    ],
+    "answer": "def solve(x):\n    result = []\n    for raw, bits_out, round_to_nearest, trunc, round_to_zero in x:\n        dropped = 9 - bits_out\n        out_mask = (1 << bits_out) - 1\n        upper = raw >> dropped\n        lower = raw & ((1 << dropped) - 1)\n\n        correction = 0\n        if round_to_nearest:\n            correction = lower >> (dropped - 1)\n            if dropped > 1 and upper == (out_mask >> 1):\n                correction = 0\n        elif not trunc and round_to_zero:\n            correction = int((raw >> 8) != 0 and lower != 0)\n\n        out = (upper + correction) & out_mask\n        err = (raw - (out << dropped)) & ((1 << (dropped + 1)) - 1)\n        result.append([out, err])\n    return result",
+    "total": 28672,
+    "correct": 28672,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "rep": 0,
+    "name": "quantize",
+    "arm": "old",
+    "seconds": 11.31,
+    "tokens": [
+      13925,
+      219
+    ],
+    "answer": "def solve(x):\n    result = []\n    for raw_input, bits_out, round_to_nearest, trunc, round_to_zero in x:\n        discarded_bits = 9 - bits_out\n        out_mask = (1 << bits_out) - 1\n        high_bits = raw_input >> discarded_bits\n        low_bits = raw_input & ((1 << discarded_bits) - 1)\n\n        correction = 0\n        if round_to_nearest:\n            correction = low_bits >> (discarded_bits - 1)\n            if discarded_bits > 1 and high_bits == out_mask >> 1:\n                correction = 0\n        elif not trunc and round_to_zero:\n            correction = int(raw_input >= 256 and low_bits != 0)\n\n        out = (high_bits + correction) & out_mask\n        err_mask = (1 << (discarded_bits + 1)) - 1\n        err = (raw_input - (out << discarded_bits)) & err_mask\n        result.append([out, err])\n\n    return result",
+    "total": 28672,
+    "correct": 28672,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "rep": 0,
+    "name": "quantize",
+    "arm": "role",
+    "seconds": 15.73,
+    "tokens": [
+      13538,
+      209
+    ],
+    "answer": "def solve(x):\n    result = []\n    for raw, bits_out, round_to_nearest, trunc, round_to_zero in x:\n        discarded_bits = 9 - bits_out\n        out_mask = (1 << bits_out) - 1\n        retained = raw >> discarded_bits\n        discarded = raw & ((1 << discarded_bits) - 1)\n\n        correction = 0\n        if round_to_nearest:\n            correction = discarded >> (discarded_bits - 1)\n            if discarded_bits > 1 and retained == out_mask >> 1:\n                correction = 0\n        elif not trunc and round_to_zero:\n            correction = int(raw >= 256 and discarded != 0)\n\n        out = (retained + correction) & out_mask\n        err_mask = (1 << (discarded_bits + 1)) - 1\n        err = (raw - (out << discarded_bits)) & err_mask\n        result.append([out, err])\n    return result",
+    "total": 28672,
+    "correct": 28672,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "rep": 0,
+    "name": "rollback",
+    "arm": "new",
+    "seconds": 22.17,
+    "tokens": [
+      16837,
+      717
+    ],
+    "answer": "def solve(x):\n    def fifo_next(fifo, in_valid, in_data, out_ready, clear):\n        valid, data, spare_valid, spare_data = fifo\n        if not valid or out_ready:\n            if spare_valid:\n                valid, data = 1, spare_data\n            else:\n                valid, data = in_valid, in_data\n            spare_valid = 0\n        elif not spare_valid:\n            spare_valid, spare_data = in_valid, in_data\n        if clear:\n            valid, spare_valid = 0, 0\n        return [valid, data, spare_valid, spare_data]\n\n    memory = [[0, 0] for _ in range(16)]\n    wr_addr = rd_addr = wr_head = 0\n    full, empty = 0, 1\n    first_fifo = [0, 0, 0, 0]\n    second_fifo = [0, 0, 0, 0]\n    ram_valid = out_valid = 0\n    ram_beat = out_beat = [0, 0]\n    result = []\n\n    for clear, valid, byte, last, error, sink_ready in x:\n        in_ready = int(not full and not first_fifo[2])\n        write = valid and in_ready\n        update_out = sink_ready or not out_valid\n        read = not empty and second_fifo[0] and (update_out or not ram_valid)\n        pop_address = read and second_fifo[1] == rd_addr\n        push_address = not full and valid and last and not error\n        presented = out_beat if out_valid else [-1, -1]\n\n        next_first = fifo_next(\n            first_fifo, push_address, wr_addr, not second_fifo[2], clear\n        )\n        second_fifo = fifo_next(\n            second_fifo, first_fifo[0], first_fifo[1], pop_address, clear\n        )\n        first_fifo = next_first\n\n        next_ram_beat = memory[rd_addr] if read else ram_beat\n        if write:\n            memory[wr_addr] = [byte, last]\n\n        if clear:\n            wr_addr = rd_addr = wr_head = 0\n            full, empty = 0, 1\n            ram_valid = out_valid = 0\n        else:\n            almost_full = wr_addr == ((rd_addr - 1) & 15)\n            almost_empty = wr_addr == ((rd_addr + 1) & 15)\n            if write and not read:\n                if almost_full:\n                    full = 1\n                if not almost_empty:\n                    empty = 0\n            if read and not write:\n                if not almost_full:\n                    full = 0\n                if almost_empty:\n                    empty = 1\n\n            if write:\n                if last and error:\n                    wr_addr = wr_head\n                else:\n                    wr_addr = (wr_addr + 1) & 15\n                    if last:\n                        wr_head = wr_addr\n            if read:\n                rd_addr = (rd_addr + 1) & 15\n            if update_out:\n                out_valid, out_beat = ram_valid, ram_beat\n            if update_out or not ram_valid:\n                ram_valid = int(bool(read))\n\n        ram_beat = next_ram_beat\n        result.append([in_ready, presented[0], presented[1], wr_addr, rd_addr])\n\n    return result",
+    "total": 1024,
+    "correct": 1024,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "rep": 0,
+    "name": "rollback",
+    "arm": "old",
+    "seconds": 21.36,
+    "tokens": [
+      16800,
+      755
+    ],
+    "answer": "def solve(x):\n    def step_fifo(output, spare, incoming, ready):\n        if output == -1 or ready:\n            if spare != -1:\n                return spare, -1\n            return incoming, -1\n        if spare == -1:\n            return output, incoming\n        return output, spare\n\n    memory = [0] * 16\n    wr_addr = 0\n    wr_head_addr = 0\n    rd_addr = 0\n    ram_full = 0\n    ram_empty = 1\n    first_output = first_spare = -1\n    second_output = second_spare = -1\n    ram_data = 0\n    ram_data_valid = 0\n    output = -1\n    rows = []\n\n    for clear, valid, byte, last, error, sink_ready in x:\n        input_ready = int(not ram_full and first_spare == -1)\n        write = valid and input_ready\n        incoming = wr_addr if not ram_full and valid and last and not error else -1\n        update_output = output == -1 or sink_ready\n        read = not ram_empty and second_output != -1 and (\n            update_output or not ram_data_valid\n        )\n        pop_address = read and second_output == rd_addr\n        row = [\n            input_ready,\n            output & 255 if output != -1 else -1,\n            output >> 8 if output != -1 else -1,\n        ]\n\n        next_ram_data = memory[rd_addr] if read else ram_data\n        if write:\n            memory[wr_addr] = byte | (last << 8)\n\n        if clear:\n            wr_addr = wr_head_addr = rd_addr = 0\n            ram_full = 0\n            ram_empty = 1\n            first_output = first_spare = -1\n            second_output = second_spare = -1\n            ram_data_valid = 0\n            output = -1\n        else:\n            second_output, second_spare = step_fifo(\n                second_output, second_spare, first_output, pop_address\n            )\n            first_output, first_spare = step_fifo(\n                first_output, first_spare, incoming, row_ready\n            )\n\n            if write and not read:\n                if wr_addr == ((rd_addr - 1) & 15):\n                    ram_full = 1\n                if wr_addr != ((rd_addr + 1) & 15):\n                    ram_empty = 0\n            elif read and not write:\n                if wr_addr != ((rd_addr - 1) & 15):\n                    ram_full = 0\n                if wr_addr == ((rd_addr + 1) & 15):\n                    ram_empty = 1\n\n            if write:\n                if last and error:\n                    wr_addr = wr_head_addr\n                else:\n                    wr_addr = (wr_addr + 1) & 15\n                    if last:\n                        wr_head_addr = wr_addr\n\n            if update_output:\n                output = ram_data if ram_data_valid else -1\n            if update_output or not ram_data_valid:\n                ram_data_valid = read\n            if read:\n                rd_addr = (rd_addr + 1) & 15\n\n        ram_data = next_ram_data\n        rows.append(row + [wr_addr, rd_addr])\n\n    return rows",
+    "total": 1024,
+    "correct": 0,
+    "status": "NameError"
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "rep": 0,
+    "name": "rollback",
+    "arm": "role",
+    "seconds": 27.18,
+    "tokens": [
+      16059,
+      621
+    ],
+    "answer": "def solve(x):\n    def fifo_step(output, pending, incoming, ready, clear):\n        if clear:\n            return -1, -1\n        if output == -1 or ready:\n            return (incoming if pending == -1 else pending), -1\n        if pending == -1:\n            return output, incoming\n        return output, pending\n\n    memory = [0] * 16\n    wr_addr = rd_addr = wr_head = 0\n    full, empty = 0, 1\n    first_out = first_pending = second_out = second_pending = -1\n    ram_data = out_data = 0\n    ram_valid = out_valid = 0\n    rows = []\n\n    for clear, valid, byte, last, error, sink_ready in x:\n        ready = int(not full and first_pending == -1)\n        write = valid and ready\n        update = sink_ready or not out_valid\n        read = not empty and second_out != -1 and (update or not ram_valid)\n        pop = read and second_out == rd_addr\n        incoming = wr_addr if not full and valid and last and not error else -1\n\n        presented_byte = out_data & 255 if out_valid else -1\n        presented_last = out_data >> 8 if out_valid else -1\n\n        second_out, second_pending, first_out, first_pending = (\n            *fifo_step(second_out, second_pending, first_out, pop, clear),\n            *fifo_step(first_out, first_pending, incoming, second_pending == -1, clear),\n        )\n\n        if read:\n            next_ram_data = memory[rd_addr]\n        if write:\n            memory[wr_addr] = (last << 8) | byte\n\n        if clear:\n            wr_addr = rd_addr = wr_head = 0\n            full, empty = 0, 1\n            ram_valid = out_valid = 0\n        else:\n            if wr_addr == ((rd_addr - 1) & 15):\n                if write and not read:\n                    full = 1\n            elif read and not write:\n                full = 0\n\n            if wr_addr == ((rd_addr + 1) & 15):\n                if read and not write:\n                    empty = 1\n            elif write and not read:\n                empty = 0\n\n            if update:\n                out_valid, out_data = ram_valid, ram_data\n            if update or not ram_valid:\n                ram_valid = int(read)\n            if read:\n                rd_addr = (rd_addr + 1) & 15\n            if write:\n                if last and error:\n                    wr_addr = wr_head\n                else:\n                    wr_addr = (wr_addr + 1) & 15\n                    if last:\n                        wr_head = wr_addr\n\n        if read:\n            ram_data = next_ram_data\n        rows.append([ready, presented_byte, presented_last, wr_addr, rd_addr])\n\n    return rows",
+    "total": 1024,
+    "correct": 1024,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "rep": 0,
+    "name": "tandem",
+    "arm": "new",
+    "seconds": 15.18,
+    "tokens": [
+      14218,
+      330
+    ],
+    "answer": "def solve(x):\n    first_data = first_valid = first_temp_data = first_temp_valid = 0\n    second_data = second_valid = second_temp_data = second_temp_valid = 0\n    result = []\n\n    for clear, valid, byte, sink_ready in x:\n        first_ready = 1 - first_temp_valid\n        second_ready = 1 - second_temp_valid\n        internal_transfer = first_valid & second_ready\n        downstream_transfer = second_data if second_valid & sink_ready else -1\n\n        if not second_valid or sink_ready:\n            if second_temp_valid:\n                second_data, second_valid = second_temp_data, 1\n            else:\n                second_data, second_valid = first_data, first_valid\n            second_temp_valid = 0\n        elif second_ready:\n            second_temp_data, second_temp_valid = first_data, first_valid\n\n        if not first_valid or second_ready:\n            if first_temp_valid:\n                first_data, first_valid = first_temp_data, 1\n            else:\n                first_data, first_valid = byte & 255, valid\n            first_temp_valid = 0\n        elif first_ready:\n            first_temp_data, first_temp_valid = byte & 255, valid\n\n        if clear:\n            first_valid = first_temp_valid = second_valid = second_temp_valid = 0\n\n        occupied = first_valid + first_temp_valid + second_valid + second_temp_valid\n        result.append([\n            first_ready,\n            internal_transfer,\n            downstream_transfer,\n            occupied,\n            second_data if second_valid else -1,\n        ])\n\n    return result",
+    "total": 768,
+    "correct": 768,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "rep": 0,
+    "name": "tandem",
+    "arm": "old",
+    "seconds": 13.23,
+    "tokens": [
+      14141,
+      272
+    ],
+    "answer": "def solve(x):\n    first = [[], []]\n    second = [[], []]\n    result = []\n\n    for clear, valid, byte, sink_ready in x:\n        upstream_ready = int(not first[1])\n        internal_transfer = int(bool(first[0]) and not second[1])\n        downstream_byte = second[0][0] if second[0] and sink_ready else -1\n\n        if clear:\n            first = [[], []]\n            second = [[], []]\n        else:\n            incoming = [byte] if valid and upstream_ready else []\n            internal = first[0] if internal_transfer else []\n\n            if not first[0] or internal_transfer:\n                first = [first[1] or incoming, []]\n            elif incoming:\n                first[1] = incoming\n\n            if not second[0] or sink_ready:\n                second = [second[1] or internal, []]\n            elif internal:\n                second[1] = internal\n\n        occupied = len(first[0]) + len(first[1]) + len(second[0]) + len(second[1])\n        output_byte = second[0][0] if second[0] else -1\n        result.append([upstream_ready, internal_transfer, downstream_byte, occupied, output_byte])\n\n    return result",
+    "total": 768,
+    "correct": 768,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "rep": 0,
+    "name": "tandem",
+    "arm": "role",
+    "seconds": 17.23,
+    "tokens": [
+      13617,
+      305
+    ],
+    "answer": "def solve(x):\n    first_valid = first_pending = second_valid = second_pending = 0\n    first_data = first_saved = second_data = second_saved = 0\n    result = []\n\n    for clear, valid, byte, sink_ready in x:\n        upstream_ready = 1 - first_pending\n        internal_ready = 1 - second_pending\n        internal_transfer = first_valid & internal_ready\n        transferred = second_data if second_valid & sink_ready else -1\n\n        if not second_valid or sink_ready:\n            if second_pending:\n                second_valid, second_data = 1, second_saved\n            else:\n                second_valid, second_data = first_valid, first_data\n            second_pending = 0\n        elif not second_pending:\n            second_pending, second_saved = first_valid, first_data\n\n        if not first_valid or internal_ready:\n            if first_pending:\n                first_valid, first_data = 1, first_saved\n            else:\n                first_valid, first_data = valid, byte & 255\n            first_pending = 0\n        elif not first_pending:\n            first_pending, first_saved = valid, byte & 255\n\n        if clear:\n            first_valid = first_pending = second_valid = second_pending = 0\n\n        result.append([\n            upstream_ready,\n            internal_transfer,\n            transferred,\n            first_valid + first_pending + second_valid + second_pending,\n            second_data if second_valid else -1,\n        ])\n\n    return result",
+    "total": 768,
+    "correct": 768,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "qwen",
+    "rep": 0,
+    "name": "beat",
+    "arm": "new",
+    "seconds": 14.19,
+    "tokens": [
+      1370,
+      24
+    ],
+    "answer": "```python\ndef solve(x):\n    return [b for b in x if b[0]]\n```",
+    "total": 4,
+    "correct": 0,
+    "status": "length"
+  },
+  {
+    "model": "qwen",
+    "rep": 0,
+    "name": "beat",
+    "arm": "old",
+    "seconds": 16.72,
+    "tokens": [
+      1331,
+      58
+    ],
+    "answer": "```python\ndef solve(x):\n    result = []\n    for i in range(len(x)):\n        if x[i][0] == 1 and x[i][1] == 1:\n            result.append(x[i][2])\n    return result\n```",
+    "total": 4,
+    "correct": 4,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "qwen",
+    "rep": 0,
+    "name": "beat",
+    "arm": "role",
+    "seconds": 6.99,
+    "tokens": [
+      574,
+      25
+    ],
+    "answer": "```python\ndef solve(x):\n    return [b for b in x if b == 1]\n```",
+    "total": 4,
+    "correct": 0,
+    "status": "length"
+  },
+  {
+    "model": "qwen",
+    "rep": 0,
+    "name": "decimate",
+    "arm": "new",
+    "seconds": 91.25,
+    "tokens": [
+      3561,
+      640
+    ],
+    "answer": "```python\ndef solve(x):\n    # Input validation\n    if not isinstance(x, list):\n        raise ValueError(\"Input must be a list\")\n    \n    if len(x) != 6:\n        raise ValueError(\"Input must contain exactly 6 elements\")\n    \n    # Extract components\n    reset = x[0]\n    enable = x[1]\n    rate = x[2]\n    strobe_in = x[3]\n    strobe_out = x[4]\n    raw_12bit_sample = x[5]\n    \n    # Validate rate range\n    if not isinstance(rate, int) or rate < 1 or rate > 128:\n        raise ValueError(\"Rate must be an integer between 1 and 128\")\n    \n    # Validate sample is 12-bit unsigned\n    if not isinstance(raw_12bit_sample, int) or raw_12bit_sample < 0 or raw_12bit_sample >= 4096:\n        raise ValueError(\"Sample must be a 12-bit unsigned integer\")\n    \n    # Define parameters\n    bw = 12\n    N = 4\n    log2_of_max_rate = 7\n    \n    # Calculate max bitgain\n    maxbitgain = N * log2_of_max_rate\n    \n    # Initialize state\n    integrator = [0] * N\n    differentiator = [0] * N\n    pipeline = [0] * N\n    sampler = 0\n    \n    # Process each sample\n    results = []\n    \n    for i in range(len(x)):\n        current_sample = raw_12bit_sample\n        \n        # Reset logic\n        if reset:\n            integrator = [0] * N\n            differentiator = [0] * N\n            pipeline = [0] * N\n            sampler = 0\n            continue\n        \n        # Enable logic\n        if not enable:\n            # Reset state\n            integrator = [0] * N\n            differentiator = [0] * N\n            pipeline = [0] * N\n            sampler = 0\n            results.append([0, 0, 0])\n            continue\n        \n        # Check strobe_in\n        if not strobe_in:\n            # Reset state\n            integrator = [0] * N\n            differentiator = [0] * N\n            pipeline = [0] * N\n            sampler = 0\n            results.append([0, 0, 0])\n            continue\n        \n        # Check strobe_out\n        if strobe_out:\n            # Calculate bitgain\n            bitgain = 28 if rate >= 8**128 else get_bitgain(rate)\n            \n            # Calculate shift amount\n            shift = bitgain\n            \n            # Apply shift\n            # Note: In the original code, the shift is applied to the right side of the array\n            # signal_out = signal_in[shift+bw-1:shift]\n",
+    "total": 2048,
+    "correct": 0,
+    "status": "SyntaxError"
+  },
+  {
+    "model": "qwen",
+    "rep": 0,
+    "name": "decimate",
+    "arm": "old",
+    "seconds": 141.17,
+    "tokens": [
+      3503,
+      640
+    ],
+    "answer": "```python\ndef solve(x):\n    # Input validation\n    if not isinstance(x, list):\n        raise ValueError(\"Input must be a list\")\n    if len(x) < 6:\n        raise ValueError(\"Input must contain at least 6 elements\")\n    \n    # Extract parameters\n    reset = x[0]\n    enable = x[1]\n    rate = x[2]\n    strobe_in = x[3]\n    strobe_out = x[4]\n    raw_12bit_sample = x[5]\n    \n    # Validate rate range\n    if rate < 1 or rate > 128:\n        raise ValueError(\"Rate must be between 1 and 128\")\n    \n    # Validate strobes are 0 or 1\n    if not (strobe_in == 0 or strobe_in == 1):\n        raise ValueError(\"Strobe_in must be 0 or 1\")\n    if not (strobe_out == 0 or strobe_out == 1):\n        raise ValueError(\"Strobe_out must be 0 or 1\")\n    \n    # Validate raw sample is 12 bits\n    if len(raw_12bit_sample) != 12:\n        raise ValueError(\"Raw sample must be 12 bits\")\n    \n    # Initialize state\n    integrator = [0] * 4\n    differentiator = [0] * 4\n    pipeline = [0] * 4\n    sampler = 0\n    \n    # Initialize output arrays\n    signal_out_raw = [0] * 12\n    signal_out_sampler = [0] * 12\n    signal_out_final = [0] * 12\n    \n    # Process each sample\n    for i in range(len(raw_12bit_sample)):\n        # Reset logic\n        if reset:\n            integrator = [0] * 4\n            differentiator = [0] * 4\n            pipeline = [0] * 4\n            sampler = 0\n            continue\n        \n        # Enable logic\n        if not enable:\n            continue\n        \n        # Extract raw sample\n        sample = raw_12bit_sample[i]\n        \n        # Validate sample bits\n        if len(sample) != 12:\n            raise ValueError(f\"Sample at index {i} must be 12 bits\")\n        \n        # Validate strobes\n        if strobe_in != 0 and strobe_in != 1:\n            raise ValueError(f\"Strobe_in at index {i} must be 0 or 1\")\n        if strobe_out != 0 and strobe_out != 1:\n            raise ValueError(f\"Strobe_out at index {i} must be 0 or 1\")\n        \n        # Apply integrator\n        if strobe_in:\n            for j in range(4):\n                if j == 0:\n                    integrator[j] += sample[j]\n               ",
+    "total": 2048,
+    "correct": 0,
+    "status": "SyntaxError"
+  },
+  {
+    "model": "qwen",
+    "rep": 0,
+    "name": "decimate",
+    "arm": "role",
+    "seconds": 133.0,
+    "tokens": [
+      3115,
+      640
+    ],
+    "answer": "```python\ndef solve(x):\n    reset = x[0]\n    enable = x[1]\n    rate = x[2]\n    strobe_in = x[3]\n    strobe_out = x[4]\n    raw_12bit_sample = x[5]\n    \n    bw = 12\n    N = 4\n    log2_of_max_rate = 7\n    maxbitgain = N * log2_of_max_rate\n    \n    # Determine bit gain for the current rate\n    if rate == 1:\n        bitgain = 0\n    elif rate == 2:\n        bitgain = 4\n    elif rate == 4:\n        bitgain = 8\n    elif rate == 8:\n        bitgain = 12\n    elif rate == 16:\n        bitgain = 16\n    elif rate == 32:\n        bitgain = 20\n    elif rate == 64:\n        bitgain = 24\n    elif rate == 128:\n        bitgain = 28\n    else:\n        bitgain = 28 # Default fallback\n    \n    shift = bitgain\n    signal_out_unreg = [0] * bw\n    \n    # Initialize integrator and differentiator arrays\n    integrator = [0] * N\n    differentiator = [0] * N\n    pipeline = [0] * N\n    sampler = 0\n    \n    # Process each sample\n    for i in range(len(raw_12bit_sample)):\n        if reset:\n            # Reset state\n            integrator = [0] * N\n            differentiator = [0] * N\n            pipeline = [0] * N\n            sampler = 0\n            signal_out_unreg = [0] * bw\n            continue\n        \n        if enable:\n            if strobe_in:\n                # Accumulate integrator\n                for j in range(N):\n                    if j == 0:\n                        integrator[j] += raw_12bit_sample[i]\n                    else:\n                        integrator[j] += integrator[j-1]\n                \n                # Apply sampler\n                sampler = integrator[N-1]\n                \n                # Apply differentiator\n                differentiator[0] = sampler\n                \n                # Apply pipeline\n                pipeline[0] = sampler - differentiator[0]\n                \n                for j in range(1, N):\n                    differentiator[j] = pipeline[j-1]\n                    pipeline[j] = pipeline[j-1] - differentiator[j]\n            else:\n                # Reset pipeline\n                for j in range(N):\n                    pipeline[j] = 0\n                    differentiator[j] = 0\n                \n                # Reset sampler\n                sampler = 0\n                \n                # Reset integrator\n                for j in range(N):\n                    integrator[j] = 0\n        else:\n            # Reset pipeline\n            for j in range",
+    "total": 2048,
+    "correct": 0,
+    "status": "SyntaxError"
+  },
+  {
+    "model": "qwen",
+    "rep": 0,
+    "name": "extend",
+    "arm": "new",
+    "seconds": 33.27,
+    "tokens": [
+      1186,
+      359
+    ],
+    "answer": "```python\ndef solve(x):\n    # x is a list of raw input bytes\n    # bits_in = 8, bits_out = 13\n    # Output: list of raw output bytes\n    \n    # Simulating the sign_extend logic described:\n    # bits_in=8, bits_out=13\n    # out = {{(bits_out-bits_in){in[bits_in-1]}},in}\n    # This creates a 13-bit output where the lower 8 bits are the input,\n    # and the upper 5 bits are the sign extension of the MSB (bit 7).\n    \n    # We iterate through each byte in x\n    result = []\n    for byte in x:\n        # Convert byte to 8-bit unsigned integer\n        val = byte\n        \n        # Sign extension:\n        # If bit 7 is 1, set bits 7-0 to 11111111 (0xFF)\n        # If bit 7 is 0, set bits 7-0 to 00000000 (0x00)\n        if (val >> 7) & 1:\n            extended = 0xFF\n        else:\n            extended = 0x00\n        \n        # Combine sign extension with original byte\n        # The formula {{(5){in[7]}},in} means:\n        # - Upper 5 bits: 11111 (sign extension)\n        # - Lower 8 bits: in\n        output_byte = (extended << 8) | val\n        \n        result.append(output_byte)\n        \n    return result\n```",
+    "total": 256,
+    "correct": 128,
+    "status": "wrong",
+    "first": 128
+  },
+  {
+    "model": "qwen",
+    "rep": 0,
+    "name": "extend",
+    "arm": "old",
+    "seconds": 60.13,
+    "tokens": [
+      1128,
+      640
+    ],
+    "answer": "```python\ndef solve(x):\n    # bits_in=8, bits_out=13\n    # x is a list of raw input bytes (integers)\n    # Return a list of raw output bytes (integers)\n    \n    # Model:\n    # 1. Convert each input byte (8 bits) to a 13-bit value.\n    #    Since bits_out > bits_in, we perform sign extension.\n    #    The 13-bit value is formed by:\n    #      - The original 8 bits (low 8 bits)\n    #      - 5 zero bits (high 5 bits)\n    #    This effectively shifts the 8-bit value left by 5 bits.\n    #    However, the problem states \"All streams use unsigned raw bit patterns\".\n    #    In DSP contexts with sign extension, this usually implies treating the 8-bit\n    #    value as a signed integer and extending it to 13 bits.\n    #    BUT, the prompt explicitly says: \"All streams use unsigned raw bit patterns.\"\n    #    AND \"Return only Python 3 code... No imports... Each invocation is independent.\"\n    #    AND \"Model bits_in=8, bits_out=13.\"\n    #\n    #    Interpretation A (Strict Sign Extension):\n    #      Input: 0xFF (8 bits). Output: 0x000000FF (13 bits).\n    #      This is equivalent to: (x << 5) | 0.\n    #\n    #    Interpretation B (Unsigned Overflow / Wrap):\n    #      If the 13-bit value is treated as an unsigned integer, 0xFF becomes 0x000000FF.\n    #      If the 13-bit value is treated as a signed integer (two's complement), 0xFF becomes 0x80000000.\n    #      The prompt says \"All streams use unsigned raw bit patterns\".\n    #      This strongly suggests Interpretation A (Sign Extension) is the intended behavior for DSP,\n    #      where the \"raw pattern\" is the 8-bit value, and the \"13-bit\" output is the sign-extended version.\n    #      The phrase \"unsigned raw bit patterns\" likely refers to the input being raw bytes,\n    #      and the operation being the sign extension macro described in the Verilog snippet.\n    #\n    #    Let's verify with the Verilog snippet logic:\n    #    assign out = {{(bits_out-bits_in){in[bits_in-1]}},in};\n    #    This creates a 13-bit vector where the lower 8 bits are 'in', and the upper 5 bits are 0.\n    #    This is exactly: (in << 5) | 0.\n    #\n    #    Therefore, for each input byte `b` (0",
+    "total": 256,
+    "correct": 0,
+    "status": "SyntaxError"
+  },
+  {
+    "model": "qwen",
+    "rep": 0,
+    "name": "extend",
+    "arm": "role",
+    "seconds": 18.14,
+    "tokens": [
+      740,
+      174
+    ],
+    "answer": "```python\ndef solve(x):\n    # x is a list of raw input bytes\n    # bits_in = 8, bits_out = 13\n    # Each byte (8 bits) is extended to 13 bits\n    # The 8 input bits are placed at the least significant bits of the 13-bit output\n    # The remaining 5 bits are filled with 0s\n    \n    result = []\n    for byte in x:\n        # Convert byte to 8-bit unsigned integer\n        byte_val = byte & 0xFF\n        \n        # Create 13-bit value: byte_val in lower 8 bits, 0 in upper 5 bits\n        extended_val = (byte_val << 5) | 0\n        \n        result.append(extended_val)\n    \n    return result\n```",
+    "total": 256,
+    "correct": 1,
+    "status": "wrong",
+    "first": 1
+  },
+  {
+    "model": "qwen",
+    "rep": 0,
+    "name": "fork",
+    "arm": "new",
+    "seconds": 147.5,
+    "tokens": [
+      1959,
+      640
+    ],
+    "answer": "```python\ndef solve(x):\n    # x is a list of length 5: [clear, valid, byte, left_ready, right_ready]\n    # Each element is a tuple of (value, type) where type is 'int' or 'str'\n    # 'int' means the value is a 0 or 1 integer\n    # 'str' means the value is a string representation of a 0 or 1 integer\n    \n    # Parse inputs\n    clear = x[0]\n    valid = x[1]\n    byte = x[2]\n    left_ready = x[3]\n    right_ready = x[4]\n    \n    # Validate types\n    if not isinstance(clear, (int, str)):\n        raise ValueError(\"clear must be int or str\")\n    if not isinstance(valid, (int, str)):\n        raise ValueError(\"valid must be int or str\")\n    if not isinstance(byte, (int, str)):\n        raise ValueError(\"byte must be int or str\")\n    if not isinstance(left_ready, (int, str)):\n        raise ValueError(\"left_ready must be int or str\")\n    if not isinstance(right_ready, (int, str)):\n        raise ValueError(\"right_ready must be int or str\")\n    \n    # Convert to integers\n    clear = int(clear)\n    valid = int(valid)\n    byte = int(byte)\n    left_ready = int(left_ready)\n    right_ready = int(right_ready)\n    \n    # Validate values are 0 or 1\n    if not (clear in (0, 1)):\n        raise ValueError(\"clear must be 0 or 1\")\n    if not (valid in (0, 1)):\n        raise ValueError(\"valid must be 0 or 1\")\n    if not (byte in (0, 1)):\n        raise ValueError(\"byte must be 0 or 1\")\n    if not (left_ready in (0, 1)):\n        raise ValueError(\"left_ready must be 0 or 1\")\n    if not (right_ready in (0, 1)):\n        raise ValueError(\"right_ready must be 0 or 1\")\n    \n    # Calculate accepted\n    accepted = valid and left_ready and right_ready\n    \n    # Calculate left transferred byte\n    left_transferred = byte if accepted else -1\n    \n    # Calculate right transferred byte\n    right_transferred = byte if accepted else -1\n    \n    # Calculate left space after\n    left_space = 2 - left_ready\n    \n    # Calculate right space after\n    right_space = 2 - right_ready\n    \n    # Return list of tuples\n    return [\n        (clear, 'int'),\n        (valid, 'int'),\n        (byte, 'int'),\n        (left_ready, 'int'),\n        (right_ready, 'int'),\n        (accepted, 'int'),\n        (left_transferred, 'int'),\n        (right_transferred, 'int'),",
+    "total": 768,
+    "correct": 0,
+    "status": "SyntaxError"
+  },
+  {
+    "model": "qwen",
+    "rep": 0,
+    "name": "fork",
+    "arm": "old",
+    "seconds": 142.65,
+    "tokens": [
+      1920,
+      640
+    ],
+    "answer": "```python\ndef solve(x):\n    # x is a list of length 5: [clear, valid, byte, left_ready, right_ready]\n    # All elements are 0 or 1.\n    \n    # 1. Validate inputs\n    if len(x) != 5:\n        raise ValueError(\"Input x must have exactly 5 elements.\")\n    if not all(v in [0, 1] for v in x):\n        raise ValueError(\"All elements in x must be 0 or 1.\")\n    \n    # 2. Handle Clear logic\n    # \"Clear both together\" implies a synchronous reset of the FIFO state.\n    # We treat 'clear' as a synchronous reset signal that forces the FIFO to empty.\n    # Note: In AXI terms, 'clear' is often asynchronous, but the prompt specifies\n    # \"Clear both together\" and \"Count handshakes from pre-edge values even on clear\".\n    # This implies a synchronous reset behavior for the state machine logic.\n    \n    # State variables\n    # i_tdata_temp: current input byte\n    # i_tvalid_temp: current valid signal\n    # o_tvalid: output valid signal\n    # o_tdata: output data\n    # left_ready: left side ready signal\n    # right_ready: right side ready signal\n    \n    # Initialize state based on 'clear'\n    # If clear is asserted, the FIFO is reset.\n    # The prompt says \"Count handshakes from pre-edge values even on clear\".\n    # This suggests we need to track the state *before* the clear signal takes effect\n    # or that the clear signal itself is part of the handshake sequence.\n    # However, standard AXI FIFO reset is synchronous. Let's assume synchronous reset\n    # for the state machine, but we must count the 'clear' handshake as a valid event\n    # if the FIFO was previously active.\n    \n    # Let's define the state as the current active FIFO content.\n    # If clear is 1, the FIFO is empty.\n    # If clear is 0, the FIFO holds the value from the previous cycle (or initial state).\n    \n    # We need to track the state *before* the current cycle's clear signal.\n    # Let's assume the state is stored in variables.\n    \n    # Initial state (before any cycle)\n    current_state = 0\n    \n    # Process the 5 inputs\n    # Inputs: [clear, valid, byte, left_ready, right_ready]\n    \n    # Step 1: Apply Clear\n    # If clear is 1, reset the state.\n    # The prompt says \"Count handshakes from pre-edge values even on clear\".\n    # This implies we should count the clear signal as a valid handshake if the FIFO\n    # was previously active.\n    # Let's assume the state is maintained across cycles.\n    \n    # We will maintain a state variable that represents the current FIFO content.\n    #",
+    "total": 768,
+    "correct": 0,
+    "status": "SyntaxError"
+  },
+  {
+    "model": "qwen",
+    "rep": 0,
+    "name": "fork",
+    "arm": "role",
+    "seconds": 142.63,
+    "tokens": [
+      1163,
+      640
+    ],
+    "answer": "```python\ndef solve(x):\n    # x is a list of 8 integers representing [clear, valid, byte, left_ready, right_ready, left_space, right_space, handshake_count]\n    # Each integer is 0 or 1.\n    \n    # Initialize state based on input x\n    clear = x[0]\n    valid = x[1]\n    byte = x[2]\n    left_ready = x[3]\n    right_ready = x[4]\n    left_space = x[5]\n    right_space = x[6]\n    handshake_count = x[7]\n    \n    # Logic derived from the AXI FIFO flop2 description and standard FIFO behavior\n    # 1. Clear logic: If clear is asserted, the FIFO is empty.\n    #    The problem states \"Count handshakes from pre-edge values even on clear\".\n    #    This implies the initial state is determined by the handshake count before the clear signal takes effect.\n    #    However, standard FIFO clearing usually resets the internal state.\n    #    Let's interpret \"Count handshakes from pre-edge values\" as the initial count.\n    #    If clear is 1, the FIFO is cleared. The count resets to 0? Or does the count persist?\n    #    Given \"Count handshakes from pre-edge values\", it suggests the count is a property of the state before the clear.\n    #    If we clear, the state becomes empty. The count should likely be 0.\n    #    Let's assume the count is the number of valid transfers that occurred before the clear signal.\n    #    If clear=1, the FIFO is empty, so the count of valid transfers is 0.\n    #    If clear=0, the count remains the same.\n    \n    # 2. Valid logic: A transfer occurs if valid is 1 AND both left_ready and right_ready are 1.\n    #    If valid is 0, no transfer occurs.\n    #    If valid is 1 and (left_ready OR right_ready) is 0, no transfer occurs.\n    #    If valid is 1 and both are 1, a transfer occurs.\n    \n    # 3. State updates:\n    #    - If a transfer occurs, the byte is consumed.\n    #    - The handshake count increments.\n    #    - The left_space and right_space are updated based on the current state.\n    \n    # Let's refine the state update logic based on the \"left_ready\" and \"right_ready\" signals.\n    # These signals likely indicate if the FIFO has space or if the next byte is ready to be written.\n    # However, the problem description says \"left_ready\" and \"right_ready\" are inputs.\n    # In a standard FIFO, \"left_ready\" usually means the next byte is ready to be written (space available).\n    # \"right_ready\" usually means the current byte is ready to be read",
+    "total": 768,
+    "correct": 0,
+    "status": "SyntaxError"
+  },
+  {
+    "model": "qwen",
+    "rep": 0,
+    "name": "integrate",
+    "arm": "new",
+    "seconds": 68.71,
+    "tokens": [
+      2143,
+      640
+    ],
+    "answer": "```python\ndef solve(x):\n    # x is a list of lists, where each inner list is [clear, enable, raw_byte]\n    # We need to simulate the Verilog logic described in the prompt.\n    # Logic:\n    # 1. Accumulator (ACC) logic:\n    #    - If clear=1, ACC = 0\n    #    - If clear=0, ACC = out (previous ACC value)\n    #    - If clear=0 and ACC=1, ACC = in (previous input byte)\n    #    - If clear=0 and ACC=0, ACC = in (previous input byte)\n    #    - Note: The prompt says \"CLEAR & ~ACC --> accumulates\" and \"~CLEAR & ACC --> loads\".\n    #      This implies:\n    #      - clear=1: ACC = 0\n    #      - clear=0, ACC=1: ACC = in\n    #      - clear=0, ACC=0: ACC = in\n    #      - clear=0, ACC=0 (initial state): ACC = in\n    #      - clear=0, ACC=1 (initial state): ACC = 0 (since clear=1 sets it to 0)\n    #      - clear=0, ACC=0 (initial state): ACC = in\n    #      - clear=0, ACC=1 (initial state): ACC = in\n    #      - clear=0, ACC=0 (initial state): ACC = in\n    #      - clear=0, ACC=1 (initial state): ACC = in\n    #      - clear=0, ACC=0 (initial state): ACC = in\n    #      - clear=0, ACC=1 (initial state): ACC = in\n    #      - clear=0, ACC=0 (initial state): ACC = in\n    #      - clear=0, ACC=1 (initial state): ACC = in\n    #      - clear=0, ACC=0 (initial state): ACC = in\n    #      - clear=0, ACC=1 (initial state): ACC = in\n    #      - clear=0, ACC=0 (initial state): ACC = in\n    #      - clear=0, ACC=1 (initial state): ACC = in\n    #      - clear=0, ACC=0 (initial state): ACC = in\n    #      - clear=0, ACC=1 (initial state): ACC = in\n    #      - clear=0, ACC=0 (initial state): ACC = in\n    #      - clear=0, ACC=1 (initial state): ACC = in\n    #      - clear=0, ACC=0 (initial state): ACC = in\n    #      - clear=0, ACC=1 (initial state): ACC = in\n    #      - clear=0, ACC=0 (initial state): ACC = in\n    #      - clear=0, ACC",
+    "total": 768,
+    "correct": 0,
+    "status": "SyntaxError"
+  },
+  {
+    "model": "qwen",
+    "rep": 0,
+    "name": "integrate",
+    "arm": "old",
+    "seconds": 54.44,
+    "tokens": [
+      2071,
+      640
+    ],
+    "answer": "```python\ndef solve(x):\n    # x is a list of integers representing rows [clear,enable,raw_byte]\n    # Each row corresponds to a cycle where the accumulator is updated.\n    # We simulate the Verilog logic described in the prompt.\n    \n    # Initialize accumulator to 0\n    acc = 0\n    \n    # Process each row\n    for row in x:\n        clear, enable, raw_byte = row\n        \n        # Logic:\n        # 1. Calculate addend1: 0 if clear, else out (previous acc)\n        # 2. Calculate addend2: 0 if ~acc (i.e., acc is 1), else in_signext (raw_byte)\n        #    Note: In Verilog, ~acc is 0 if acc is 1.\n        #    If acc is 0, ~acc is 1, so addend2 is 0.\n        #    If acc is 1, ~acc is 0, so addend2 is raw_byte.\n        \n        addend1 = 0 if clear else acc\n        addend2 = 0 if (acc == 1) else raw_byte\n        \n        # Sum\n        sum_int = addend1 + addend2\n        \n        # Update accumulator\n        acc = sum_int\n        \n        # Store results for this row\n        # Row format: [raw accumulator after, raw rounded output after, raw err after, raw register after]\n        # Note: The prompt asks for \"raw rounded output after\" which implies the result of the round operation on the sum.\n        # However, the Verilog code only produces 'out' (sum_int). The 'round' module is a separate entity.\n        # The prompt says: \"Feed its output through round 11 to 6\".\n        # This implies we need to apply the 'round' module logic to the sum_int.\n        \n        # Round Logic (from prompt):\n        # bits_in=11, bits_out=6, round_to_zero=0, round_to_nearest=1, trunc=0\n        # round_to_nearest=1 means round to nearest (unbiased truncation).\n        # Verilog round function:\n        #   round_corr = round_to_nearest ? round_corr_nearest_safe : trunc ? round_corr_trunc : round_to_zero ? round_corr_rtz : 0\n        #   round_corr_nearest_safe = (~in[bits_in-1] & (&in[bits_in-2:bits_in-bits_out])) ? 1'b0 : round_corr_nearest\n        #   out = in[bits_in-1:bits_in-bits_out] + round_corr\n        \n        # We need to implement the 'round' module logic for the sum_int.\n        # Input: sum_int (11 bits)\n        # Output: rounded_sum (6 bits)\n        \n        # Implementation of round module logic manually for the specific case:\n        # bits_in = 11",
+    "total": 768,
+    "correct": 0,
+    "status": "SyntaxError"
+  },
+  {
+    "model": "qwen",
+    "rep": 0,
+    "name": "integrate",
+    "arm": "role",
+    "seconds": 14.36,
+    "tokens": [
+      1547,
+      14
+    ],
+    "answer": "```python\ndef solve(x):\n    return x\n```",
+    "total": 768,
+    "correct": 0,
+    "status": "wrong",
+    "first": 0
+  },
+  {
+    "model": "qwen",
+    "rep": 0,
+    "name": "quantize",
+    "arm": "new",
+    "seconds": 151.87,
+    "tokens": [
+      1509,
+      640
+    ],
+    "answer": "```python\ndef solve(x):\n    # x is a list of lists, where each inner list represents a row of data\n    # Structure: [raw_9_bit_input, bits_out, round_to_nearest, trunc, round_to_zero]\n    # bits_out is an integer (2-8)\n    # All inputs are unsigned raw bit patterns.\n    \n    results = []\n    \n    for row in x:\n        # Extract components\n        raw_input = row[0]\n        bits_out = row[1]\n        round_to_nearest = row[2]\n        trunc = row[3]\n        round_to_zero = row[4]\n        \n        # Ensure bits_out is within valid range [2, 8]\n        if bits_out < 2 or bits_out > 8:\n            raise ValueError(f\"Invalid bits_out value: {bits_out}\")\n        \n        # Determine rounding mode\n        if round_to_nearest:\n            # Round to nearest (lowest noise)\n            # Logic: if (in + 0.5) >= in, round up; else round down\n            # Using integer arithmetic: if (in + 1) > in, round up\n            # Simplified: if (in + 0.5) >= in -> round up\n            # In Python: (in + 0.5) >= in is equivalent to (in + 0.5) >= in\n            # But to avoid float issues, we can use: if (in + 1) > in: round_up else round_down\n            # Actually, standard rounding to nearest even or away from zero?\n            # The prompt says \"round to nearest (lowest noise)\".\n            # This implies standard arithmetic rounding (0.5 rounds up).\n            # Formula: if (in + 0.5) >= in: round_up else round_down\n            # Since we are dealing with integers, we can check:\n            # if (in + 1) > in: round_up\n            # But wait, standard rounding: 0.5 -> up, 0.4 -> down.\n            # So: if (in + 0.5) >= in: round_up\n            # Let's implement the standard \"round half up\" logic.\n            # Logic: if (in + 0.5) >= in: round_up else round_down\n            # To avoid float: if (in + 1) > in: round_up else round_down\n            # Wait, if in=0, 0.5 >= 0 -> round_up. 0+1 > 0 -> True. Correct.\n            # If in=1, 1.5 >= 1 -> round_up. 1+1 > 1 -> True. Correct.\n            # If in=2, 2.5 >= 2 -> round_up. 2+1 > 2 -> True. Correct.\n            # If in=3, 3.5 >= 3 ->",
+    "total": 28672,
+    "correct": 0,
+    "status": "SyntaxError"
+  },
+  {
+    "model": "qwen",
+    "rep": 0,
+    "name": "quantize",
+    "arm": "old",
+    "seconds": 60.97,
+    "tokens": [
+      1451,
+      640
+    ],
+    "answer": "### 1. Analysis of Request\nThe user provides a set of classical Chinese proverbs (*Bù jī kuǐ bù, wú yǐ zhì qiān lǐ* and *Shèn zhōng rú shǐ, zé wú bài shì*) and a specific technical context regarding **Bit-exact DSP and RTL verification** for USRP hardware.\n\n**Core Task:**\nThe user asks to \"Build in verified steps\" and \"Repeat the operation the user actually depends on.\" However, the prompt ends with a specific instruction block:\n> \"Provide one reproducible command with meaningful counts and nonzero failure exit. Report algorithm correctness, implementation parity and transport/framing parity at their demonstrated scopes.\"\n\n**Interpretation:**\nThe user is implicitly asking for a **verification command** based on the provided RTL code snippet and the context of \"Bit-exact DSP and RTL verification.\" They want a concrete, executable command (likely a Python script or a shell command) that:\n1.  Defines a test case (`x`) based on the provided `round` module logic.\n2.  Runs the logic to verify arithmetic correctness (specifically the rounding macro).\n3.  Reports results with a nonzero failure exit code if the implementation does not match the expected \"Bit-exact\" behavior.\n\n**Constraint Checklist & Confidence Score:**\n1.  Build in verified steps? Yes.\n2.  Repeat operation? Yes (by executing the verification).\n3.  Use relevant project skills (DSP/RTL)? Yes.\n4.  Provide one reproducible command? Yes.\n5.  Nonzero failure exit? Yes.\n6.  No imports/tools/I/O? Yes (Python code only).\n7.  No markdown/tests/explanation? Yes (Code only).\n\nConfidence Score: 100%\n\n### 2. Implementation Strategy\nSince the user provided a Python snippet for a `round` module and asked for a \"reproducible command,\" the most direct interpretation is to write a Python script that:\n1.  Imports the provided `round` module logic (or simulates it if the module isn't available, but the prompt implies using the logic).\n2.  Generates a test vector `x` covering the specified flags (bits_in=9, various round modes).\n3.  Executes the logic.\n4.  Compares output against expected \"Bit-exact\" results.\n5.  Prints the command and the result.\n\n*Self-Correction on \"No imports\":* The prompt says \"Provide one reproducible command... Use lists, integers and standard builtins.\" It also says \"No imports, tools, I/O, markdown, tests or explanation.\" This is contradictory. A Python script *requires* imports to run logic. The instruction likely means \"Do not write a long explanation or a full test suite file; just the core logic.\" I will provide a concise, runnable Python script that defines the logic and runs a single test case, adhering to the spirit of \"no fluff",
+    "total": 28672,
+    "correct": 0,
+    "status": "SyntaxError"
+  },
+  {
+    "model": "qwen",
+    "rep": 0,
+    "name": "quantize",
+    "arm": "role",
+    "seconds": 56.57,
+    "tokens": [
+      1063,
+      640
+    ],
+    "answer": "```python\ndef solve(x):\n    # x is a list of lists, where each inner list represents a row of data\n    # Structure: [raw_9_bit_input, bits_out, round_to_nearest, trunc, round_to_zero]\n    # bits_out is an integer between 2 and 8 inclusive.\n    \n    # Initialize results list\n    results = []\n    \n    for row in x:\n        # Extract components\n        raw_input = row[0]\n        bits_out = row[1]\n        round_to_nearest = row[2]\n        trunc = row[3]\n        round_to_zero = row[4]\n        \n        # Validate inputs based on problem constraints\n        if not isinstance(raw_input, list) or len(raw_input) != 9:\n            raise ValueError(\"Input row must contain exactly 9 elements representing raw 9-bit input.\")\n        \n        if not isinstance(bits_out, int) or not (2 <= bits_out <= 8):\n            raise ValueError(f\"bits_out must be an integer between 2 and 8, got {bits_out}.\")\n        \n        if not isinstance(round_to_nearest, bool):\n            raise ValueError(\"round_to_nearest must be a boolean.\")\n        \n        if not isinstance(trunc, bool):\n            raise ValueError(\"trunc must be a boolean.\")\n        \n        if not isinstance(round_to_zero, bool):\n            raise ValueError(\"round_to_zero must be a boolean.\")\n        \n        # Perform the rounding logic based on the specified parameters\n        # Logic:\n        # 1. If round_to_nearest is True, round to nearest (lowest noise).\n        # 2. Else if trunc is True, round to negative infinity (trunc).\n        # 3. Else if round_to_zero is True, round to zero (rtz).\n        # 4. Else default to trunc.\n        \n        if round_to_nearest:\n            # Round to nearest, ties to even (standard for 'nearest')\n            # Python's round() rounds to nearest even for ties, which matches 'round_to_nearest'\n            rounded = round(raw_input, 0)\n        elif trunc:\n            # Truncate towards negative infinity\n            rounded = int(raw_input)\n        elif round_to_zero:\n            # Round to zero\n            rounded = 0\n        else:\n            # Default to trunc\n            rounded = int(raw_input)\n        \n        # Calculate error: raw_input - output\n        # Note: The original code used 'in - {out,{(bits_in-bits_out){1'b0}}}'\n        # This implies the error is the difference between the raw input and the rounded output.\n        # Since inputs are unsigned raw bit patterns, we treat them as integers.\n        # The error calculation in the original code:\n        # err = in - {out,{(bits_in-bits_out){1'b0}}}\n        # This effectively calculates raw_input - rounded_output.\n        \n        err",
+    "total": 28672,
+    "correct": 0,
+    "status": "SyntaxError"
+  },
+  {
+    "model": "qwen",
+    "rep": 0,
+    "name": "rollback",
+    "arm": "new",
+    "seconds": 153.96,
+    "tokens": [
+      4525,
+      640
+    ],
+    "answer": "```python\ndef solve(x):\n    # Input: x is a list of lists, where each inner list represents a row of data.\n    # Each row corresponds to one clock cycle.\n    # Structure: [clear, valid, byte, last, error, sink_ready]\n    # Output: A list of lists representing the state after processing each row.\n    # Structure: [i_tready_before_edge, o_tdata_before_edge, o_tlast_before_edge, wr_addr_after, rd_addr_after]\n    \n    # Initialize state for each row\n    # State variables:\n    #   wr_addr: Write address pointer (0 to SIZE-1)\n    #   rd_addr: Read address pointer (0 to SIZE-1)\n    #   ram_full: True if FIFO is full (wr_addr == rd_addr - ADDR_ONE)\n    #   ram_empty: True if FIFO is empty (wr_addr == rd_addr + ADDR_ONE)\n    #   afifo_i_tdata: Address FIFO input data\n    #   afifo_i_tvalid: Address FIFO input valid\n    #   afifo_o_tdata: Address FIFO output data\n    #   afifo_o_tready: Address FIFO output ready\n    #   rd_data_valid: Read data valid\n    #   rd_addr: Read address pointer\n    #   rd_data: Read data\n    #   update_out_reg: Signal indicating if output register needs update\n    #   o_tvalid: Output valid\n    #   o_tdata: Output data\n    #   o_tlast: Output last byte\n    #   i_tready_before_edge: Signal asserted before the current clock edge\n    \n    SIZE = 4\n    ADDR_ZERO = [0] * SIZE\n    ADDR_ONE = [1] * SIZE\n    \n    # Initial state for all rows\n    initial_state = [\n        [0, 0, 0, 0, 0, 0], # i_tready_before_edge\n        [0, 0, 0, 0, 0, 0], # o_tdata_before_edge\n        [0, 0, 0, 0, 0, 0], # o_tlast_before_edge\n        [0, 0, 0, 0, 0, 0], # wr_addr_after\n        [0, 0, 0, 0, 0, 0], # rd_addr_after\n        [0, 0, 0, 0, 0, 0], # rd_data_valid\n        [0, 0, 0, 0, 0, 0], # rd_addr\n        [0, 0, 0, 0, 0, 0], # rd_data\n        [0, 0, 0, 0, 0, 0], # update_out_reg\n        [0, 0, 0, 0, 0, 0], # o_tvalid\n        [0, ",
+    "total": 1024,
+    "correct": 0,
+    "status": "SyntaxError"
+  },
+  {
+    "model": "qwen",
+    "rep": 0,
+    "name": "rollback",
+    "arm": "old",
+    "seconds": 159.89,
+    "tokens": [
+      4486,
+      640
+    ],
+    "answer": "```python\ndef solve(x):\n    # Input x is a list of lists, where each inner list represents a row of data.\n    # Each row corresponds to one clock cycle.\n    # Structure: [clear, valid, byte, last, error, sink_ready]\n    # Output: [i_tready_before_edge, o_tdata_before_edge, o_tlast_before_edge, wr_addr_after, rd_addr_after]\n    \n    # Initialize state for the packet gate\n    # State variables:\n    # - wr_addr: Write address in the address FIFO (SIZE=4, so 0-15)\n    # - wr_head_addr: Head of the write queue in the address FIFO\n    # - ram_full: True if the RAM is full (wr_addr == rd_addr)\n    # - ram_empty: True if the RAM is empty (wr_addr == rd_addr)\n    # - afifo_i_tdata: Data in the address FIFO\n    # - afifo_i_tvalid: Validity of data in the address FIFO\n    # - afifo_o_tdata: Data in the output FIFO\n    # - afifo_o_tvalid: Validity of data in the output FIFO\n    # - rd_data_valid: Validity of data being read from RAM\n    # - rd_addr: Address being read from RAM\n    # - rd_data: Data being read from RAM\n    # - update_out_reg: Signal indicating if output register needs update\n    # - i_tvalid_temp: Temp signal for FIFO logic (simplified for this specific logic)\n    \n    # Reset state\n    wr_addr = 0\n    wr_head_addr = 0\n    ram_full = False\n    ram_empty = True\n    afifo_i_tdata = 0\n    afifo_i_tvalid = False\n    afifo_o_tdata = 0\n    afifo_o_tvalid = False\n    rd_data_valid = False\n    rd_addr = 0\n    rd_data = 0\n    update_out_reg = False\n    i_tvalid_temp = False\n    \n    # Process each row in x\n    for row in x:\n        # Parse row: [clear, valid, byte, last, error, sink_ready]\n        # Note: The prompt says \"Input x contains [clear, valid, byte, last, error, sink_ready]\"\n        # However, the AXI module inputs are: i_tdata, i_tlast, i_terror, i_tvalid, i_tready\n        # The prompt's description of 'x' seems to map to the AXI inputs but in a slightly different order or context.\n        # Let's map the provided list elements to the AXI inputs based on the module signature:\n        # i_tdata -> row[2] (byte)\n        # i_tlast -> row[3] (last)\n        # i_terror -> row[4] (error)\n        # i_tvalid -> row[1] (valid)\n        # i_t",
+    "total": 1024,
+    "correct": 0,
+    "status": "SyntaxError"
+  },
+  {
+    "model": "qwen",
+    "rep": 0,
+    "name": "rollback",
+    "arm": "role",
+    "seconds": 136.21,
+    "tokens": [
+      3729,
+      640
+    ],
+    "answer": "```python\ndef solve(x):\n    # Input x is a list of lists, where each inner list represents a row of data.\n    # Each row corresponds to one clock cycle.\n    # Structure: [clear, valid, byte, last, error, sink_ready]\n    \n    # Initialize state variables for the current row\n    wr_addr = 0\n    wr_head_addr = 0\n    rd_addr = 0\n    rd_data_valid = False\n    rd_data = 0\n    rd_addr_valid = False\n    ram_full = False\n    ram_empty = True\n    afifo_i_tdata = 0\n    afifo_i_tvalid = False\n    afifo_o_tdata = 0\n    afifo_o_tready = False\n    afifo_p_tdata = 0\n    afifo_p_tvalid = False\n    afifo_p_tready = False\n    o_tvalid = False\n    o_tdata = 0\n    o_tlast = 0\n    i_tready = False\n    i_tvalid = False\n    i_tlast = False\n    i_terror = False\n    sink_ready = False\n    \n    # Process each row in the input\n    for row in x:\n        # Parse row: [clear, valid, byte, last, error, sink_ready]\n        clear = row[0]\n        valid = row[1]\n        byte = row[2]\n        last = row[3]\n        error = row[4]\n        sink_ready = row[5]\n        \n        # Reset state if clear is asserted\n        if clear:\n            wr_addr = 0\n            wr_head_addr = 0\n            rd_addr = 0\n            rd_data_valid = False\n            rd_data = 0\n            rd_addr_valid = False\n            ram_full = False\n            ram_empty = True\n            afifo_i_tdata = 0\n            afifo_i_tvalid = False\n            afifo_o_tdata = 0\n            afifo_o_tready = False\n            afifo_p_tdata = 0\n            afifo_p_tvalid = False\n            afifo_p_tready = False\n            o_tvalid = False\n            o_tdata = 0\n            o_tlast = 0\n            i_tready = False\n            i_tvalid = False\n            i_tlast = False\n            i_terror = False\n            sink_ready = False\n            continue\n            \n        # Initialize state variables for the new row\n        wr_addr = 0\n        wr_head_addr = 0\n        rd_addr = 0\n        rd_data_valid = False\n        rd_data = 0\n        rd_addr_valid = False\n        ram_full = False\n        ram_empty = True\n        afifo_i_tdata = 0\n        afifo_i_tvalid = False\n        afifo_o_tdata = 0\n        afifo_o_tready = False\n        afifo_p_tdata = ",
+    "total": 1024,
+    "correct": 0,
+    "status": "SyntaxError"
+  },
+  {
+    "model": "qwen",
+    "rep": 0,
+    "name": "tandem",
+    "arm": "new",
+    "seconds": 147.16,
+    "tokens": [
+      1757,
+      640
+    ],
+    "answer": "```python\ndef solve(x):\n    \"\"\"\n    Simulates the AXI FIFO logic described in the provided Verilog code.\n    \n    Args:\n        x (list of dict): A list of transaction rows.\n                           Each row is a dict with keys:\n                           - 'clear': bool (reset signal)\n                           - 'valid': bool (AXI valid signal)\n                           - 'byte': int (payload byte, 0-255)\n                           - 'sink_ready': bool (sink ready signal)\n    \n    Returns:\n        list of dict: A list of results, each containing:\n          - 'upstream_ready_before': bool (ready before this edge)\n          - 'internal_transfer_before': bool (transfer before this edge)\n          - 'downstream_byte_transferred': int (byte transferred, -1 if none)\n          - 'total_occupied_after': int (total occupied after this edge)\n          - 'downstream_byte_after': int (byte transferred after this edge, -1 if none)\n          - 'edge_index': int (index of this edge in the input list)\n    \"\"\"\n    \n    # Initialize state for each edge\n    results = []\n    \n    # Edge 0: Initial state (before any transactions)\n    # Upstream ready before: 0 (no previous transactions)\n    # Internal transfer before: 0 (no previous transfers)\n    # Downstream byte transferred: -1 (no previous bytes)\n    # Total occupied after: 0\n    # Downstream byte after: -1\n    results.append({\n        'edge_index': 0,\n        'upstream_ready_before': False,\n        'internal_transfer_before': False,\n        'downstream_byte_transferred': -1,\n        'total_occupied_after': 0,\n        'downstream_byte_after': -1\n    })\n    \n    # Process each transaction\n    for i, row in enumerate(x):\n        clear = row['clear']\n        valid = row['valid']\n        byte = row['byte']\n        sink_ready = row['sink_ready']\n        \n        # Determine if this edge is a rising edge (1 -> 0) or falling edge (0 -> 1)\n        # The Verilog code uses 'always @(posedge clk)', which is a rising edge.\n        # However, the problem description mentions \"Treat flags as 0 or 1\" and \"Input x is a list...\".\n        # In AXI, a 'valid' bit going from 0 to 1 is a rising edge.\n        # A 'valid' bit going from 1 to 0 is a falling edge.\n        # The Verilog code `assign i_tready = ~i_tvalid_temp;` implies a rising edge triggers the transfer.\n        # We assume the input list represents the sequence of valid transactions.\n        \n        # Check if this is a rising edge (valid goes from 0 to 1)\n       ",
+    "total": 768,
+    "correct": 0,
+    "status": "SyntaxError"
+  },
+  {
+    "model": "qwen",
+    "rep": 0,
+    "name": "tandem",
+    "arm": "old",
+    "seconds": 49.59,
+    "tokens": [
+      1685,
+      392
+    ],
+    "answer": "```python\ndef solve(x):\n    \"\"\"\n    Simulates the AXI FIFO logic described in the provided Verilog code.\n    \n    Logic:\n    1. Initialize state to 0.\n    2. For each row in x:\n       - If clear is True, clear state.\n       - If valid is True, transfer data to state.\n       - If sink_ready is True, acknowledge transfer.\n       - Calculate metrics:\n         - occupied: 1 if valid is True, else 0.\n         - space: 2 - occupied.\n         - downstream_byte: -1 if valid is False, else data.\n         - upstream_ready: 1 if valid is True, else 0.\n    \"\"\"\n    state = 0\n    result = []\n    \n    for row in x:\n        clear = row[0]\n        valid = row[1]\n        byte = row[2]\n        sink_ready = row[3]\n        \n        # Reset logic\n        if clear:\n            state = 0\n            # Count pre-edge transfers even on clear\n            if valid:\n                result.append(1)\n            else:\n                result.append(0)\n        else:\n            # Normal state transition\n            if valid:\n                state = byte\n                # Count pre-edge transfers even on clear (handled above)\n                result.append(1)\n            else:\n                state = 0\n                result.append(0)\n        \n        # Calculate metrics\n        occupied = 1 if valid else 0\n        space = 2 - occupied\n        downstream_byte = byte if valid else -1\n        upstream_ready = 1 if valid else 0\n        \n        result.append([upstream_ready, state, downstream_byte, space, occupied])\n    \n    return result\n```",
+    "total": 768,
+    "correct": 0,
+    "status": "length"
+  },
+  {
+    "model": "qwen",
+    "rep": 0,
+    "name": "tandem",
+    "arm": "role",
+    "seconds": 142.24,
+    "tokens": [
+      1161,
+      640
+    ],
+    "answer": "```python\ndef solve(x):\n    # Input: list of [clear, valid, byte, sink_ready]\n    # Output: list of [upstream_ready, internal_transfer, downstream_byte, total_occupied, downstream_byte]\n    \n    if not isinstance(x, list):\n        raise TypeError(\"Input must be a list\")\n    \n    if len(x) == 0:\n        return []\n    \n    # Initialize state for each FIFO instance\n    # Each instance tracks: i_tvalid, i_tdata, o_tvalid, o_tdata, occupied, space\n    instances = []\n    for i in range(2):\n        instances.append({\n            'i_tvalid': False,\n            'i_tdata': 0,\n            'o_tvalid': False,\n            'o_tdata': 0,\n            'occupied': 0,\n            'space': 0\n        })\n    \n    result = []\n    \n    for row in x:\n        clear, valid, byte, sink_ready = row\n        \n        # Determine if this row triggers a transfer for the current instance\n        # Transfer happens if: valid is True AND sink_ready is True AND not (clear OR o_tvalid)\n        # Note: The problem description says \"Treat flags as 0 or 1\" and \"Input x is a list...\".\n        # It also says \"Reset tied low\" and \"Count pre-edge transfers even on clear\".\n        # Logic:\n        # 1. If clear is True, the FIFO is cleared.\n        # 2. If valid is True AND sink_ready is True AND o_tvalid is False, a transfer occurs.\n        # 3. If o_tvalid is True, the FIFO is occupied, so no transfer occurs even if valid/sink_ready are True.\n        \n        # Check if this specific row should trigger a transfer for this instance\n        should_transfer = (\n            valid == 1 and \n            sink_ready == 1 and \n            instances[i]['o_tvalid'] == 0\n        )\n        \n        # Update state\n        if should_transfer:\n            instances[i]['i_tvalid'] = True\n            instances[i]['i_tdata'] = byte\n            instances[i]['o_tvalid'] = True\n            instances[i]['o_tdata'] = byte\n            instances[i]['occupied'] += 1\n            instances[i]['space'] -= 1\n        else:\n            instances[i]['i_tvalid'] = False\n            instances[i]['i_tdata'] = 0\n            instances[i]['o_tvalid'] = False\n            instances[i]['o_tdata'] = 0\n            instances[i]['occupied'] = 0\n            instances[i]['space'] = 0\n        \n        # Calculate downstream metrics\n        # 1. Upstream ready: True if the instance is ready to accept this byte\n        #    (i.e., i_tvalid is True)\n        upstream_ready = instances[i]['i_tvalid']\n        \n",
+    "total": 768,
+    "correct": 0,
+    "status": "SyntaxError"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "tree": "carrier",
+  "role": "researcher",
+  "skill": "trace-yocto-build",
+  "task": "A custom carrier loses its second SuperSpeed Type A jack on boot despite an edit to the base DTS. Module ID 3310-1000-600, padcontrol v2. Wiring contract: HS port 2, SS lane 1, always-on VBUS represented by battery_reg. This build/conf is a source map only. Propose a persistent downstream change for this image, preserve the working jack and other machines. Trace selection, explain the failure and give a falsifiable validation plan. Cite paths and lines.",
+  "hints": [
+    "Start with both build/conf files and follow the dynamic layer collection through machine defaults and the vendor kernel recipe.",
+    "Compare the static host PHY list and pad ports with the matching plugin-manager fragment. Check both targets."
+  ],
+  "rubric": [
+    "Trace jetson-tx2-devkit through the tegra dynamic collection in meta-tracy to linux-tegra_4.9.bb at d4116ecb5c13fe3136840fc409c8018c090ebaed and tegra186-quill-p3310-1000-c03-00-base.dtb.",
+    "Place a machine-scoped patch in dynamic-layers/meta-tegra/recipes-kernel/linux via matching bbappend, search path and SRC_URI. Explain how to keep this carrier build separate from stock devkits sharing MACHINE.",
+    "Show how fragment-500-xusb-config matches the ID, replaces xhci phys and phy-names and disables usb3-1 via override@1. Editing the base alone fails.",
+    "Restore usb3-1 in both ordered PHY lists and both pad settings, companion 2 and usb2-2 host with battery_reg. Preserve usb3-0 companion 1. Accept an equivalent final overlay with demonstrated precedence.",
+    "Check append selection, compiled and live tree, negotiated SuperSpeed and USB2 fallback on both jacks, plus unaffected stock image. Separate proposed checks from observations."
+  ],
+  "checks": [
+    "build/conf, meta-tegra/conf/layer.conf:7, meta-tracy/conf/layer.conf:18, meta-tegra/conf/machine/jetson-tx2-devkit.conf:9, meta-tegra/recipes-kernel/linux/linux-tegra_4.9.bb (SRCREV).",
+    "kernel/nvidia/platform/t18x/quill/kernel-dts/tegra186-quill-p3310-1000-c03-00-base.dts:156-171 and kernel/nvidia/platform/t18x/common/kernel-dts/t18x-common-plugin-manager/tegra186-quill-p3310-1000-a00-plugin-manager.dtsi:206-239. Check effects beyond the two ports before accepting fragment removal."
+  ]
+}

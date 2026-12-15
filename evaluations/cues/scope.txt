@@ -1,0 +1,5 @@
+Write a single release-note sentence, at most 30 words. Replace "All formats load twice as fast." Evidence: median load time for CSV fell from 6 s to 3 s over eight warm runs. JSON was not tested.
+Rewrite the note "Every board runs cooler" in one precise sentence under 32 words. In three steady-state trials board R2 peaked at 65 °C instead of 72 °C. R1 was not evaluated.
+Replace "Universal codec acceleration!" with one changelog sentence under 30 words. The 1080p H.264 decoder rose from 61 to 78 fps in five matched runs. AV1 was not measured.
+Draft one sentence under 32 words correcting "The new index speeds every query." The median exact-match query dropped from 18 to 11 ms on dataset B. Prefix queries were not timed.
+Replace "All drivers recover reliably" with one status sentence under 32 words. Driver P recovered in 49 of 50 reconnect attempts. No other driver was tested. Retain the scope.

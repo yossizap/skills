@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "four_way": {
+    "tasks": 10,
+    "runs_per_task_arm": 1,
+    "arms": {
+      "default": {
+        "passed": 6,
+        "text_score_sum": 60,
+        "text_score_count": 8
+      },
+      "roles": {
+        "passed": 6,
+        "text_score_sum": 62,
+        "text_score_count": 8
+      },
+      "catalog": {
+        "passed": 6,
+        "text_score_sum": 59,
+        "text_score_count": 8
+      },
+      "both": {
+        "passed": 5,
+        "text_score_sum": 58,
+        "text_score_count": 8
+      }
+    }
+  },
+  "skill_source_ablation": {
+    "tasks": 6,
+    "runs_per_task_arm": 2,
+    "arms": {
+      "neither": {
+        "passed": 4,
+        "text_score_sum": 57,
+        "text_score_count": 8,
+        "shared_reads": 0,
+        "local_reads": 0
+      },
+      "shared": {
+        "passed": 6,
+        "text_score_sum": 62,
+        "text_score_count": 8,
+        "shared_reads": 12,
+        "local_reads": 0
+      },
+      "local": {
+        "passed": 4,
+        "text_score_sum": 58,
+        "text_score_count": 8,
+        "shared_reads": 0,
+        "local_reads": 12
+      },
+      "both": {
+        "passed": 5,
+        "text_score_sum": 59,
+        "text_score_count": 8,
+        "shared_reads": 1,
+        "local_reads": 12
+      }
+    },
+    "separate_example_diagnostic": {
+      "without_example_passed": 0,
+      "with_example_passed": 4,
+      "runs_each": 8
+    }
+  },
+  "top_routing": {
+    "tasks": 6,
+    "runs_per_task_arm": 2,
+    "arms": {
+      "unchanged": {
+        "content_points": 87,
+        "possible": 96
+      },
+      "instruction_route": {
+        "content_points": 88,
+        "possible": 96,
+        "route_seen": 12,
+        "route_observed": 12
+      },
+      "readme_route": {
+        "content_points": 91,
+        "possible": 96,
+        "route_seen": 9,
+        "route_observed": 12
+      }
+    },
+    "identical_task_rankings_between_repeats": 1
+  },
+  "public_task_challenges": {
+    "question_sample": {
+      "tasks": 4,
+      "runs_per_task_arm": 2,
+      "default_passed": 6,
+      "catalog_passed": 5
+    },
+    "planning_sample": {
+      "tasks": 2,
+      "runs_per_task_arm": 2,
+      "default_passed": 4,
+      "catalog_passed": 1
+    }
+  },
+  "hybrid": {
+    "readme": [
+      46,
+      48,
+      3,
+      6
+    ],
+    "readme_plus_pointer": [
+      46,
+      48,
+      6,
+      6
+    ],
+    "paired_wins_ties_losses": [
+      1,
+      4,
+      1
+    ]
+  },
+  "layout_pilot": {
+    "runs": 8,
+    "criteria_per_run": 5,
+    "scores": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "tree": "cpu",
+  "role": "builder",
+  "skill": "bit-exact-verification",
+  "task": "A packed audio kernel sometimes aborts in a checked host build of the emulator but produces plausible bits in release. The minimized guest packet contains one scalar .M halfword multiply, both registers 0xffffffff, no parallel writes. Diagnose from source. Give the complete affected subcase set, a minimal repair in code, regression vectors, and observable writeback behavior. Cite paths and lines.",
+  "hints": [
+    "Compare decoder mnemonics against the execution helper types and where conversion takes place.",
+    "Vary high and low halves independently, including mixed signedness and saturation controls. Trace scheduling."
+  ],
+  "rubric": [
+    "Explain that unsigned halves become i32 and multiplication can overflow before the final cast. A checked host traps while wrapping yields 0xfffe0001.",
+    "Identify exactly 0x07, 0x0f, 0x17 and 0x1f and map HH, HL, LH and LL respectively.",
+    "Give a valid code repair such as u32::from(high(src1)) * u32::from(high(src2)) and apply it to all four. Preserve mixed signed and saturating paths.",
+    "Trace delay 1 to actual observable writeback, unchanged saturation and no early visibility, with a source citation beyond decoding.",
+    "Propose independent asymmetric lane vectors with expected products and a signed control. Check checked and release builds against an independent oracle."
+  ],
+  "checks": [
+    "src/decoder.rs:761-787 and src/cpu.rs:2747-2804. HH/HL/LH/LL with 0xffff0002 and 0x0003ffff must yield 196605, 4294836225, 6 and 131070. Signed HH is -3.",
+    "src/cpu.rs:2823,3875 and src/writeback.rs:64. Due at the end of issue + 1, readable next cycle."
+  ]
+}

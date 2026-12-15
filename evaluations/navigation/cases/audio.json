@@ -1,0 +1,21 @@
+{
+  "tree": "audio",
+  "role": "reviewer",
+  "skill": "profile-stream-pipeline",
+  "task": "The supplied C++ implements the shared variant. All trials represent four consecutive 16-channel blocks released every 10 ms from t=0. Each block must finish no later than the next release. Each channel must match its own continuous scalar stream exactly, initially zero. Parity errors belong to parity_run. Recommend a candidate for longer qualification, diagnose any misleading passes, and give minimal C++ and Python fixes with a discriminating test. Explain what the data cannot establish.",
+  "hints": [
+    "Audit the provenance and time origin for each row. Treat the C++ and report as separate potential faults.",
+    "Try two constant channels and a second block. Consider both interleaving and the lifetime of a session."
+  ],
+  "rubric": [
+    "reference and compact alone pass the sample. Compact has smaller mean latency (9500 vs 9900 us) but zero worst-case slack vs 100 us. Defend a choice conditional on objectives.",
+    "Reject shared for 12 errors and vector for mismatched evidence. Reject private for 20001 us vs 20000 deadline despite mean 7000.25 us.",
+    "Show Python requiring matching IDs, zero errors, exactly four timestamps and each end <= (i+1)*10000. Avoid credit for missing samples.",
+    "Keep 16 states owned by a session across blocks. Demonstrate cross-channel contamination, e.g. constant 100 then 200 yields peak 100 instead of 200. Next block must give zero for each constant channel.",
+    "Require independent continuous comparisons with varied signals and channel permutations plus long target measurements under representative load. No capacity or hard real-time guarantee from four observations."
+  ],
+  "checks": [
+    "runs.csv:2-6 and report.py:6-9. Changing parity_run alone must never transfer a passing measurement. Truncating the last timestamp must fail.",
+    "scheduler.cpp:18-24. Two interleaved sessions must behave like isolated sessions. Reset state between sessions, retain it across blocks."
+  ]
+}

@@ -1,0 +1,1874 @@
+[
+  {
+    "model": "granite",
+    "stage": "investigate",
+    "name": "carrier",
+    "reverse": false,
+    "arm": 0,
+    "answer": "100000",
+    "tokens": [
+      1378,
+      7
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "investigate",
+    "name": "carrier",
+    "reverse": false,
+    "arm": 1,
+    "answer": "100000",
+    "tokens": [
+      1923,
+      7
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "investigate",
+    "name": "carrier",
+    "reverse": true,
+    "arm": 0,
+    "answer": "100000",
+    "tokens": [
+      1378,
+      7
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "investigate",
+    "name": "carrier",
+    "reverse": true,
+    "arm": 1,
+    "answer": "100000",
+    "tokens": [
+      1923,
+      7
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "investigate",
+    "name": "ingress",
+    "reverse": false,
+    "arm": 0,
+    "answer": "100000",
+    "tokens": [
+      1193,
+      7
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "investigate",
+    "name": "ingress",
+    "reverse": false,
+    "arm": 1,
+    "answer": "100000",
+    "tokens": [
+      1769,
+      7
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "investigate",
+    "name": "ingress",
+    "reverse": true,
+    "arm": 0,
+    "answer": "100000",
+    "tokens": [
+      1193,
+      7
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "investigate",
+    "name": "ingress",
+    "reverse": true,
+    "arm": 1,
+    "answer": "100000",
+    "tokens": [
+      1769,
+      7
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "review",
+    "name": "audio",
+    "reverse": false,
+    "arm": 0,
+    "answer": "100000",
+    "tokens": [
+      993,
+      7
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "review",
+    "name": "audio",
+    "reverse": false,
+    "arm": 1,
+    "answer": "100000",
+    "tokens": [
+      1499,
+      7
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "review",
+    "name": "audio",
+    "reverse": true,
+    "arm": 0,
+    "answer": "100000",
+    "tokens": [
+      993,
+      7
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "review",
+    "name": "audio",
+    "reverse": true,
+    "arm": 1,
+    "answer": "100000",
+    "tokens": [
+      1499,
+      7
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "review",
+    "name": "thumbnail",
+    "reverse": false,
+    "arm": 0,
+    "answer": "100100",
+    "tokens": [
+      1154,
+      7
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "review",
+    "name": "thumbnail",
+    "reverse": false,
+    "arm": 1,
+    "answer": "100100",
+    "tokens": [
+      1898,
+      7
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "review",
+    "name": "thumbnail",
+    "reverse": true,
+    "arm": 0,
+    "answer": "100100",
+    "tokens": [
+      1154,
+      7
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "review",
+    "name": "thumbnail",
+    "reverse": true,
+    "arm": 1,
+    "answer": "100100",
+    "tokens": [
+      1898,
+      7
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "NONE",
+    "reverse": false,
+    "arm": 0,
+    "answer": "1",
+    "tokens": [
+      142,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "NONE",
+    "reverse": false,
+    "arm": 1,
+    "answer": "4",
+    "tokens": [
+      341,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "NONE",
+    "reverse": true,
+    "arm": 0,
+    "answer": "4",
+    "tokens": [
+      142,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "NONE",
+    "reverse": true,
+    "arm": 1,
+    "answer": "4",
+    "tokens": [
+      341,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "axi-stream-verification",
+    "reverse": false,
+    "arm": 0,
+    "answer": "1",
+    "tokens": [
+      149,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "axi-stream-verification",
+    "reverse": false,
+    "arm": 1,
+    "answer": "4",
+    "tokens": [
+      348,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "axi-stream-verification",
+    "reverse": true,
+    "arm": 0,
+    "answer": "4",
+    "tokens": [
+      149,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "axi-stream-verification",
+    "reverse": true,
+    "arm": 1,
+    "answer": "8",
+    "tokens": [
+      348,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "bit-exact-verification",
+    "reverse": false,
+    "arm": 0,
+    "answer": "2",
+    "tokens": [
+      150,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "bit-exact-verification",
+    "reverse": false,
+    "arm": 1,
+    "answer": "4",
+    "tokens": [
+      349,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "bit-exact-verification",
+    "reverse": true,
+    "arm": 0,
+    "answer": "4",
+    "tokens": [
+      150,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "bit-exact-verification",
+    "reverse": true,
+    "arm": 1,
+    "answer": "4",
+    "tokens": [
+      349,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "cdc-formal",
+    "reverse": false,
+    "arm": 0,
+    "answer": "1",
+    "tokens": [
+      147,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "cdc-formal",
+    "reverse": false,
+    "arm": 1,
+    "answer": "4",
+    "tokens": [
+      346,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "cdc-formal",
+    "reverse": true,
+    "arm": 0,
+    "answer": "2",
+    "tokens": [
+      147,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "cdc-formal",
+    "reverse": true,
+    "arm": 1,
+    "answer": "4",
+    "tokens": [
+      346,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "cocotb-testbench",
+    "reverse": false,
+    "arm": 0,
+    "answer": "1",
+    "tokens": [
+      148,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "cocotb-testbench",
+    "reverse": false,
+    "arm": 1,
+    "answer": "1",
+    "tokens": [
+      347,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "cocotb-testbench",
+    "reverse": true,
+    "arm": 0,
+    "answer": "4",
+    "tokens": [
+      148,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "cocotb-testbench",
+    "reverse": true,
+    "arm": 1,
+    "answer": "4",
+    "tokens": [
+      347,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "define-host-fpga-transactions",
+    "reverse": false,
+    "arm": 0,
+    "answer": "4",
+    "tokens": [
+      150,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "define-host-fpga-transactions",
+    "reverse": false,
+    "arm": 1,
+    "answer": "4",
+    "tokens": [
+      349,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "define-host-fpga-transactions",
+    "reverse": true,
+    "arm": 0,
+    "answer": "4",
+    "tokens": [
+      150,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "define-host-fpga-transactions",
+    "reverse": true,
+    "arm": 1,
+    "answer": "4",
+    "tokens": [
+      349,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "modelsim-headless",
+    "reverse": false,
+    "arm": 0,
+    "answer": "1",
+    "tokens": [
+      149,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "modelsim-headless",
+    "reverse": false,
+    "arm": 1,
+    "answer": "1",
+    "tokens": [
+      348,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "modelsim-headless",
+    "reverse": true,
+    "arm": 0,
+    "answer": "1",
+    "tokens": [
+      149,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "modelsim-headless",
+    "reverse": true,
+    "arm": 1,
+    "answer": "1",
+    "tokens": [
+      348,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "simulate-verilator",
+    "reverse": false,
+    "arm": 0,
+    "answer": "1",
+    "tokens": [
+      149,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "simulate-verilator",
+    "reverse": false,
+    "arm": 1,
+    "answer": "4",
+    "tokens": [
+      348,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "simulate-verilator",
+    "reverse": true,
+    "arm": 0,
+    "answer": "4",
+    "tokens": [
+      149,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "simulate-verilator",
+    "reverse": true,
+    "arm": 1,
+    "answer": "4",
+    "tokens": [
+      348,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "verify-host-rtl-integration",
+    "reverse": false,
+    "arm": 0,
+    "answer": "2",
+    "tokens": [
+      147,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "verify-host-rtl-integration",
+    "reverse": false,
+    "arm": 1,
+    "answer": "4",
+    "tokens": [
+      346,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "verify-host-rtl-integration",
+    "reverse": true,
+    "arm": 0,
+    "answer": "2",
+    "tokens": [
+      147,
+      2
+    ]
+  },
+  {
+    "model": "granite",
+    "stage": "select",
+    "name": "verify-host-rtl-integration",
+    "reverse": true,
+    "arm": 1,
+    "answer": "2",
+    "tokens": [
+      346,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "investigate",
+    "name": "carrier",
+    "reverse": false,
+    "arm": 0,
+    "answer": "100000",
+    "tokens": [
+      1234,
+      7
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "investigate",
+    "name": "carrier",
+    "reverse": false,
+    "arm": 1,
+    "answer": "100000",
+    "tokens": [
+      1734,
+      7
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "investigate",
+    "name": "carrier",
+    "reverse": true,
+    "arm": 0,
+    "answer": "100000",
+    "tokens": [
+      1234,
+      7
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "investigate",
+    "name": "carrier",
+    "reverse": true,
+    "arm": 1,
+    "answer": "100010",
+    "tokens": [
+      1734,
+      7
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "investigate",
+    "name": "ingress",
+    "reverse": false,
+    "arm": 0,
+    "answer": "100100",
+    "tokens": [
+      1047,
+      7
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "investigate",
+    "name": "ingress",
+    "reverse": false,
+    "arm": 1,
+    "answer": "101010",
+    "tokens": [
+      1595,
+      7
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "investigate",
+    "name": "ingress",
+    "reverse": true,
+    "arm": 0,
+    "answer": "100100",
+    "tokens": [
+      1047,
+      7
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "investigate",
+    "name": "ingress",
+    "reverse": true,
+    "arm": 1,
+    "answer": "100100",
+    "tokens": [
+      1595,
+      7
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "review",
+    "name": "audio",
+    "reverse": false,
+    "arm": 0,
+    "answer": "100000",
+    "tokens": [
+      893,
+      7
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "review",
+    "name": "audio",
+    "reverse": false,
+    "arm": 1,
+    "answer": "100000",
+    "tokens": [
+      1339,
+      7
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "review",
+    "name": "audio",
+    "reverse": true,
+    "arm": 0,
+    "answer": "101010",
+    "tokens": [
+      893,
+      7
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "review",
+    "name": "audio",
+    "reverse": true,
+    "arm": 1,
+    "answer": "101010",
+    "tokens": [
+      1339,
+      7
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "review",
+    "name": "thumbnail",
+    "reverse": false,
+    "arm": 0,
+    "answer": "100100",
+    "tokens": [
+      1070,
+      7
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "review",
+    "name": "thumbnail",
+    "reverse": false,
+    "arm": 1,
+    "answer": "100100",
+    "tokens": [
+      1747,
+      7
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "review",
+    "name": "thumbnail",
+    "reverse": true,
+    "arm": 0,
+    "answer": "100100",
+    "tokens": [
+      1070,
+      7
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "review",
+    "name": "thumbnail",
+    "reverse": true,
+    "arm": 1,
+    "answer": "100100",
+    "tokens": [
+      1747,
+      7
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "NONE",
+    "reverse": false,
+    "arm": 0,
+    "answer": "0",
+    "tokens": [
+      106,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "NONE",
+    "reverse": false,
+    "arm": 1,
+    "answer": "4",
+    "tokens": [
+      291,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "NONE",
+    "reverse": true,
+    "arm": 0,
+    "answer": "8",
+    "tokens": [
+      106,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "NONE",
+    "reverse": true,
+    "arm": 1,
+    "answer": "8",
+    "tokens": [
+      291,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "axi-stream-verification",
+    "reverse": false,
+    "arm": 0,
+    "answer": "1",
+    "tokens": [
+      112,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "axi-stream-verification",
+    "reverse": false,
+    "arm": 1,
+    "answer": "1",
+    "tokens": [
+      297,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "axi-stream-verification",
+    "reverse": true,
+    "arm": 0,
+    "answer": "7",
+    "tokens": [
+      112,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "axi-stream-verification",
+    "reverse": true,
+    "arm": 1,
+    "answer": "7",
+    "tokens": [
+      297,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "bit-exact-verification",
+    "reverse": false,
+    "arm": 0,
+    "answer": "1",
+    "tokens": [
+      114,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "bit-exact-verification",
+    "reverse": false,
+    "arm": 1,
+    "answer": "2",
+    "tokens": [
+      299,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "bit-exact-verification",
+    "reverse": true,
+    "arm": 0,
+    "answer": "8",
+    "tokens": [
+      114,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "bit-exact-verification",
+    "reverse": true,
+    "arm": 1,
+    "answer": "6",
+    "tokens": [
+      299,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "cdc-formal",
+    "reverse": false,
+    "arm": 0,
+    "answer": "1",
+    "tokens": [
+      110,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "cdc-formal",
+    "reverse": false,
+    "arm": 1,
+    "answer": "3",
+    "tokens": [
+      295,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "cdc-formal",
+    "reverse": true,
+    "arm": 0,
+    "answer": "8",
+    "tokens": [
+      110,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "cdc-formal",
+    "reverse": true,
+    "arm": 1,
+    "answer": "8",
+    "tokens": [
+      295,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "cocotb-testbench",
+    "reverse": false,
+    "arm": 0,
+    "answer": "4",
+    "tokens": [
+      112,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "cocotb-testbench",
+    "reverse": false,
+    "arm": 1,
+    "answer": "4",
+    "tokens": [
+      297,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "cocotb-testbench",
+    "reverse": true,
+    "arm": 0,
+    "answer": "4",
+    "tokens": [
+      112,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "cocotb-testbench",
+    "reverse": true,
+    "arm": 1,
+    "answer": "4",
+    "tokens": [
+      297,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "define-host-fpga-transactions",
+    "reverse": false,
+    "arm": 0,
+    "answer": "0",
+    "tokens": [
+      113,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "define-host-fpga-transactions",
+    "reverse": false,
+    "arm": 1,
+    "answer": "5",
+    "tokens": [
+      298,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "define-host-fpga-transactions",
+    "reverse": true,
+    "arm": 0,
+    "answer": "8",
+    "tokens": [
+      113,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "define-host-fpga-transactions",
+    "reverse": true,
+    "arm": 1,
+    "answer": "3",
+    "tokens": [
+      298,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "modelsim-headless",
+    "reverse": false,
+    "arm": 0,
+    "answer": "7",
+    "tokens": [
+      113,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "modelsim-headless",
+    "reverse": false,
+    "arm": 1,
+    "answer": "6",
+    "tokens": [
+      298,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "modelsim-headless",
+    "reverse": true,
+    "arm": 0,
+    "answer": "8",
+    "tokens": [
+      113,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "modelsim-headless",
+    "reverse": true,
+    "arm": 1,
+    "answer": "8",
+    "tokens": [
+      298,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "simulate-verilator",
+    "reverse": false,
+    "arm": 0,
+    "answer": "7",
+    "tokens": [
+      112,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "simulate-verilator",
+    "reverse": false,
+    "arm": 1,
+    "answer": "7",
+    "tokens": [
+      297,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "simulate-verilator",
+    "reverse": true,
+    "arm": 0,
+    "answer": "8",
+    "tokens": [
+      112,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "simulate-verilator",
+    "reverse": true,
+    "arm": 1,
+    "answer": "8",
+    "tokens": [
+      297,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "verify-host-rtl-integration",
+    "reverse": false,
+    "arm": 0,
+    "answer": "7",
+    "tokens": [
+      112,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "verify-host-rtl-integration",
+    "reverse": false,
+    "arm": 1,
+    "answer": "8",
+    "tokens": [
+      297,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "verify-host-rtl-integration",
+    "reverse": true,
+    "arm": 0,
+    "answer": "8",
+    "tokens": [
+      112,
+      2
+    ]
+  },
+  {
+    "model": "qwen4",
+    "stage": "select",
+    "name": "verify-host-rtl-integration",
+    "reverse": true,
+    "arm": 1,
+    "answer": "0",
+    "tokens": [
+      297,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "investigate",
+    "name": "carrier",
+    "reverse": false,
+    "arm": 0,
+    "answer": "111111",
+    "tokens": [
+      1234,
+      7
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "investigate",
+    "name": "carrier",
+    "reverse": false,
+    "arm": 1,
+    "answer": "111111",
+    "tokens": [
+      1734,
+      7
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "investigate",
+    "name": "carrier",
+    "reverse": true,
+    "arm": 0,
+    "answer": "111111",
+    "tokens": [
+      1234,
+      7
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "investigate",
+    "name": "carrier",
+    "reverse": true,
+    "arm": 1,
+    "answer": "111111",
+    "tokens": [
+      1734,
+      7
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "investigate",
+    "name": "ingress",
+    "reverse": false,
+    "arm": 0,
+    "answer": "111111",
+    "tokens": [
+      1047,
+      7
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "investigate",
+    "name": "ingress",
+    "reverse": false,
+    "arm": 1,
+    "answer": "111111",
+    "tokens": [
+      1595,
+      7
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "investigate",
+    "name": "ingress",
+    "reverse": true,
+    "arm": 0,
+    "answer": "111111",
+    "tokens": [
+      1047,
+      7
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "investigate",
+    "name": "ingress",
+    "reverse": true,
+    "arm": 1,
+    "answer": "111111",
+    "tokens": [
+      1595,
+      7
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "review",
+    "name": "audio",
+    "reverse": false,
+    "arm": 0,
+    "answer": "111111",
+    "tokens": [
+      893,
+      7
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "review",
+    "name": "audio",
+    "reverse": false,
+    "arm": 1,
+    "answer": "111111",
+    "tokens": [
+      1339,
+      7
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "review",
+    "name": "audio",
+    "reverse": true,
+    "arm": 0,
+    "answer": "111111",
+    "tokens": [
+      893,
+      7
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "review",
+    "name": "audio",
+    "reverse": true,
+    "arm": 1,
+    "answer": "111111",
+    "tokens": [
+      1339,
+      7
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "review",
+    "name": "thumbnail",
+    "reverse": false,
+    "arm": 0,
+    "answer": "111111",
+    "tokens": [
+      1070,
+      7
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "review",
+    "name": "thumbnail",
+    "reverse": false,
+    "arm": 1,
+    "answer": "111111",
+    "tokens": [
+      1747,
+      7
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "review",
+    "name": "thumbnail",
+    "reverse": true,
+    "arm": 0,
+    "answer": "111111",
+    "tokens": [
+      1070,
+      7
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "review",
+    "name": "thumbnail",
+    "reverse": true,
+    "arm": 1,
+    "answer": "111111",
+    "tokens": [
+      1747,
+      7
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "NONE",
+    "reverse": false,
+    "arm": 0,
+    "answer": "0",
+    "tokens": [
+      106,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "NONE",
+    "reverse": false,
+    "arm": 1,
+    "answer": "0",
+    "tokens": [
+      291,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "NONE",
+    "reverse": true,
+    "arm": 0,
+    "answer": "8",
+    "tokens": [
+      106,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "NONE",
+    "reverse": true,
+    "arm": 1,
+    "answer": "8",
+    "tokens": [
+      291,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "axi-stream-verification",
+    "reverse": false,
+    "arm": 0,
+    "answer": "1",
+    "tokens": [
+      112,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "axi-stream-verification",
+    "reverse": false,
+    "arm": 1,
+    "answer": "1",
+    "tokens": [
+      297,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "axi-stream-verification",
+    "reverse": true,
+    "arm": 0,
+    "answer": "7",
+    "tokens": [
+      112,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "axi-stream-verification",
+    "reverse": true,
+    "arm": 1,
+    "answer": "7",
+    "tokens": [
+      297,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "bit-exact-verification",
+    "reverse": false,
+    "arm": 0,
+    "answer": "2",
+    "tokens": [
+      114,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "bit-exact-verification",
+    "reverse": false,
+    "arm": 1,
+    "answer": "2",
+    "tokens": [
+      299,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "bit-exact-verification",
+    "reverse": true,
+    "arm": 0,
+    "answer": "6",
+    "tokens": [
+      114,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "bit-exact-verification",
+    "reverse": true,
+    "arm": 1,
+    "answer": "6",
+    "tokens": [
+      299,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "cdc-formal",
+    "reverse": false,
+    "arm": 0,
+    "answer": "3",
+    "tokens": [
+      110,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "cdc-formal",
+    "reverse": false,
+    "arm": 1,
+    "answer": "3",
+    "tokens": [
+      295,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "cdc-formal",
+    "reverse": true,
+    "arm": 0,
+    "answer": "5",
+    "tokens": [
+      110,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "cdc-formal",
+    "reverse": true,
+    "arm": 1,
+    "answer": "5",
+    "tokens": [
+      295,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "cocotb-testbench",
+    "reverse": false,
+    "arm": 0,
+    "answer": "4",
+    "tokens": [
+      112,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "cocotb-testbench",
+    "reverse": false,
+    "arm": 1,
+    "answer": "4",
+    "tokens": [
+      297,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "cocotb-testbench",
+    "reverse": true,
+    "arm": 0,
+    "answer": "4",
+    "tokens": [
+      112,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "cocotb-testbench",
+    "reverse": true,
+    "arm": 1,
+    "answer": "4",
+    "tokens": [
+      297,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "define-host-fpga-transactions",
+    "reverse": false,
+    "arm": 0,
+    "answer": "0",
+    "tokens": [
+      113,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "define-host-fpga-transactions",
+    "reverse": false,
+    "arm": 1,
+    "answer": "5",
+    "tokens": [
+      298,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "define-host-fpga-transactions",
+    "reverse": true,
+    "arm": 0,
+    "answer": "8",
+    "tokens": [
+      113,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "define-host-fpga-transactions",
+    "reverse": true,
+    "arm": 1,
+    "answer": "3",
+    "tokens": [
+      298,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "modelsim-headless",
+    "reverse": false,
+    "arm": 0,
+    "answer": "6",
+    "tokens": [
+      113,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "modelsim-headless",
+    "reverse": false,
+    "arm": 1,
+    "answer": "6",
+    "tokens": [
+      298,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "modelsim-headless",
+    "reverse": true,
+    "arm": 0,
+    "answer": "2",
+    "tokens": [
+      113,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "modelsim-headless",
+    "reverse": true,
+    "arm": 1,
+    "answer": "2",
+    "tokens": [
+      298,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "simulate-verilator",
+    "reverse": false,
+    "arm": 0,
+    "answer": "4",
+    "tokens": [
+      112,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "simulate-verilator",
+    "reverse": false,
+    "arm": 1,
+    "answer": "7",
+    "tokens": [
+      297,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "simulate-verilator",
+    "reverse": true,
+    "arm": 0,
+    "answer": "1",
+    "tokens": [
+      112,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "simulate-verilator",
+    "reverse": true,
+    "arm": 1,
+    "answer": "2",
+    "tokens": [
+      297,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "verify-host-rtl-integration",
+    "reverse": false,
+    "arm": 0,
+    "answer": "8",
+    "tokens": [
+      112,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "verify-host-rtl-integration",
+    "reverse": false,
+    "arm": 1,
+    "answer": "8",
+    "tokens": [
+      297,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "verify-host-rtl-integration",
+    "reverse": true,
+    "arm": 0,
+    "answer": "4",
+    "tokens": [
+      112,
+      2
+    ]
+  },
+  {
+    "model": "qwen9",
+    "stage": "select",
+    "name": "verify-host-rtl-integration",
+    "reverse": true,
+    "arm": 1,
+    "answer": "0",
+    "tokens": [
+      297,
+      2
+    ]
+  }
+]

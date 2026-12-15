@@ -1,0 +1,1074 @@
+[
+  {
+    "stage": 0,
+    "case": "bubbles",
+    "model": "gpt-5.6-sol",
+    "arm": "new",
+    "status": 0,
+    "seconds": 155.37,
+    "usage": {
+      "input_tokens": 387216,
+      "cached_input_tokens": 344520,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 6506,
+      "reasoning_output_tokens": 2374
+    },
+    "commands": 9,
+    "groups": [
+      [
+        [
+          "axi_fifo_legacy",
+          64,
+          2,
+          64
+        ],
+        [
+          "axi_fifo_bram",
+          65,
+          3,
+          65
+        ]
+      ],
+      [
+        [
+          65,
+          63,
+          64,
+          0
+        ],
+        [
+          66,
+          64,
+          64,
+          1
+        ]
+      ],
+      [
+        [
+          [
+            135,
+            65
+          ],
+          [
+            138,
+            66
+          ],
+          [
+            141,
+            67
+          ],
+          [
+            142,
+            68
+          ],
+          [
+            144,
+            69
+          ]
+        ],
+        [
+          [
+            135,
+            65
+          ],
+          [
+            136,
+            66
+          ],
+          [
+            139,
+            67
+          ],
+          [
+            141,
+            68
+          ],
+          [
+            142,
+            69
+          ],
+          [
+            145,
+            70
+          ]
+        ]
+      ],
+      [
+        [
+          136,
+          138,
+          142,
+          144,
+          145
+        ],
+        [
+          136,
+          137,
+          139,
+          142,
+          143,
+          145
+        ]
+      ],
+      [
+        [
+          69,
+          69,
+          64
+        ],
+        [
+          70,
+          70,
+          65
+        ]
+      ]
+    ],
+    "reason": "L is the converter's axi_fifo_legacy min_read_buff whose space drives the burst flag. M is the SIZE=6 branch of the generic axi_fifo wrapper, selecting axi_fifo_bram with the default AUTOMATIC ram_2port implementation. L advances its RAM read only on an external transfer and has 64 diagnostic slots. M advances internally whenever its output register is ready, replaces that register from the synchronous RAM pipeline, and counts the output register as one extra storage location, giving 65 slots. That replacement pipeline creates M's additional empty/restart bubbles and permits one more initial write; all handshakes above use pre-edge signals and all valid, space, and occupied observations are post-edge.",
+    "evidence": {
+      "fpga/usrp3/lib/gpif2/gpif2_to_fifo64.v": [
+        49,
+        65,
+        68
+      ],
+      "fpga/usrp3/lib/fifo_200/axi_fifo_legacy.v": [
+        43,
+        75,
+        148
+      ],
+      "fpga/usrp3/lib/fifo/axi_fifo.v": [
+        119,
+        120,
+        122
+      ],
+      "fpga/usrp3/lib/fifo/axi_fifo_bram.v": [
+        32,
+        139,
+        153
+      ],
+      "fpga/usrp3/lib/control/ram_2port.v": [
+        58,
+        112,
+        113
+      ],
+      "fpga/usrp3/lib/control/ram_2port_impl.vh": [
+        34,
+        68,
+        89
+      ]
+    },
+    "hits": [
+      "fpga/usrp3/lib/gpif2/gpif2_to_fifo64.v",
+      "fpga/usrp3/lib/fifo_200/axi_fifo_legacy.v",
+      "fpga/usrp3/lib/fifo/axi_fifo_bram.v",
+      "fpga/usrp3/lib/fifo/axi_fifo.v",
+      "fpga/usrp3/lib/control/ram_2port.v",
+      "fpga/usrp3/lib/control/ram_2port_impl.vh"
+    ],
+    "python_commands": 2
+  },
+  {
+    "stage": 0,
+    "case": "bubbles",
+    "model": "gpt-5.6-sol",
+    "arm": "old",
+    "status": 0,
+    "seconds": 137.2,
+    "usage": {
+      "input_tokens": 297063,
+      "cached_input_tokens": 256667,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 3986,
+      "reasoning_output_tokens": 2464
+    },
+    "commands": 8,
+    "groups": [],
+    "reason": "",
+    "evidence": {},
+    "hits": [],
+    "python_commands": 0,
+    "raw": "{\"groups\":[[[\"axi_fifo_legacy\",64,2,64],[\"axi_fifo_bram\",65,3,65]],[[65,63,64,0],[66,64,64,1]],[[[[135,65],[138,66],[141,67],[142,68],[144,69]],[[135,65],[136,66],[139,67],[141,68],[142,69],[145,70]]],[[136,138,142,144,145],[136,137,139,142,143]],[[69,69,64],[70,70,65]]],\"evidence\":{\"fpga/usrp3/lib/gpif2/gpif2_to_fifo64.v\":[49,65,68],\"fpga/usrp3/lib/fifo_200/axi_fifo_legacy.v\":[66,124,148],\"fpga/usrp3/lib/fifo/axi_fifo.v\":[28,120,122],\"fpga/usrp3/lib/fifo/axi_fifo_bram.v\":[32,147,153],\"fpga/usrp3/lib/control/ram_2port.v\":[58,112,113],\"fpga/usrp3/lib/control/ram_2port_impl.vh\":[34,68,89]},\"reason\":\"The B210 converter derives its burst-space flags from min_read_buff, an axi_fifo_legacy instance. At SIZE=6 the generic axi_fifo instead selects axi_fifo_bram. Legacy advances its synchronous RAM read address only during PRE_READ or an external transfer; when the last buffered word is transferred concurrently with a replacement write, it returns through PRE_READ and creates the listed valid bubbles. The BRAM version uses read_int to advance whenever its output register can accept data, so it prefetches independently of external transfers. Its registered output adds one storage location (65 versus 64), one initial latency cycle, and different replacement bubbles. Both use default ram_2port settings: AUTOMATIC, READ-FIRST, OUT_REG=0, selecting ram_2port_impl_auto with a one-cycle registered RAM read.\"}",
+    "manual_parse": {
+      "groups": [
+        [
+          [
+            "axi_fifo_legacy",
+            64,
+            2,
+            64
+          ],
+          [
+            "axi_fifo_bram",
+            65,
+            3,
+            65
+          ]
+        ],
+        [
+          [
+            65,
+            63,
+            64,
+            0
+          ],
+          [
+            66,
+            64,
+            64,
+            1
+          ]
+        ],
+        [
+          [
+            [
+              135,
+              65
+            ],
+            [
+              138,
+              66
+            ],
+            [
+              141,
+              67
+            ],
+            [
+              142,
+              68
+            ],
+            [
+              144,
+              69
+            ]
+          ],
+          [
+            [
+              135,
+              65
+            ],
+            [
+              136,
+              66
+            ],
+            [
+              139,
+              67
+            ],
+            [
+              141,
+              68
+            ],
+            [
+              142,
+              69
+            ],
+            [
+              145,
+              70
+            ]
+          ]
+        ],
+        [
+          [
+            136,
+            138,
+            142,
+            144,
+            145
+          ],
+          [
+            136,
+            137,
+            139,
+            142,
+            143
+          ]
+        ],
+        [
+          [
+            69,
+            69,
+            64
+          ],
+          [
+            70,
+            70,
+            65
+          ]
+        ]
+      ],
+      "evidence": {
+        "fpga/usrp3/lib/gpif2/gpif2_to_fifo64.v": [
+          49,
+          65,
+          68
+        ],
+        "fpga/usrp3/lib/fifo_200/axi_fifo_legacy.v": [
+          66,
+          124,
+          148
+        ],
+        "fpga/usrp3/lib/fifo/axi_fifo.v": [
+          28,
+          120,
+          122
+        ],
+        "fpga/usrp3/lib/fifo/axi_fifo_bram.v": [
+          32,
+          147,
+          153
+        ],
+        "fpga/usrp3/lib/control/ram_2port.v": [
+          58,
+          112,
+          113
+        ],
+        "fpga/usrp3/lib/control/ram_2port_impl.vh": [
+          34,
+          68,
+          89
+        ]
+      },
+      "reason": "The B210 converter derives its burst-space flags from min_read_buff, an axi_fifo_legacy instance. At SIZE=6 the generic axi_fifo instead selects axi_fifo_bram. Legacy advances its synchronous RAM read address only during PRE_READ or an external transfer; when the last buffered word is transferred concurrently with a replacement write, it returns through PRE_READ and creates the listed valid bubbles. The BRAM version uses read_int to advance whenever its output register can accept data, so it prefetches independently of external transfers. Its registered output adds one storage location (65 versus 64), one initial latency cycle, and different replacement bubbles. Both use default ram_2port settings: AUTOMATIC, READ-FIRST, OUT_REG=0, selecting ram_2port_impl_auto with a one-cycle registered RAM read."
+    }
+  },
+  {
+    "stage": 0,
+    "case": "bubbles",
+    "model": "gpt-5.6-sol",
+    "arm": "step",
+    "status": 0,
+    "seconds": 91.61,
+    "usage": {
+      "input_tokens": 357398,
+      "cached_input_tokens": 312477,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 3563,
+      "reasoning_output_tokens": 870
+    },
+    "commands": 8,
+    "groups": [
+      [
+        [
+          "axi_fifo_legacy",
+          64,
+          2,
+          64
+        ],
+        [
+          "axi_fifo_bram",
+          65,
+          3,
+          65
+        ]
+      ],
+      [
+        [
+          65,
+          63,
+          64,
+          0
+        ],
+        [
+          66,
+          64,
+          64,
+          1
+        ]
+      ],
+      [
+        [
+          [
+            135,
+            65
+          ],
+          [
+            138,
+            66
+          ],
+          [
+            141,
+            67
+          ],
+          [
+            142,
+            68
+          ],
+          [
+            144,
+            69
+          ]
+        ],
+        [
+          [
+            135,
+            65
+          ],
+          [
+            136,
+            66
+          ],
+          [
+            139,
+            67
+          ],
+          [
+            141,
+            68
+          ],
+          [
+            142,
+            69
+          ],
+          [
+            145,
+            70
+          ]
+        ]
+      ],
+      [
+        [
+          136,
+          138,
+          142,
+          144,
+          145
+        ],
+        [
+          136,
+          137,
+          139,
+          142,
+          143,
+          145
+        ]
+      ],
+      [
+        [
+          69,
+          69,
+          64
+        ],
+        [
+          70,
+          70,
+          65
+        ]
+      ]
+    ],
+    "reason": "A source-derived in-memory recurrence sampled handshakes pre-edge and diagnostics post-edge for reset cycle 0 and cycles 1–148. The converter’s burst-space FIFO is axi_fifo_legacy. It advances the RAM read address only on external reads and reserves two pointer positions, yielding 64 initial diagnostic slots but 63 usable queued words before backpressure. axi_fifo at SIZE=6 selects axi_fifo_bram with the default AUTOMATIC, READ-FIRST, one-cycle RAM. Its internal read_int prefetches whenever the output register is empty or ready; that register adds one advertised/storage slot, delays first valid by one cycle, and permits one additional write. When the internal RAM queue drains, a simultaneous replacement write returns the state through PRE_READ, producing the reported post-edge valid gaps.",
+    "evidence": {
+      "fpga/usrp3/lib/gpif2/gpif2_to_fifo64.v": [
+        45,
+        65,
+        68
+      ],
+      "fpga/usrp3/lib/fifo/axi_fifo.v": [
+        28,
+        119,
+        123
+      ],
+      "fpga/usrp3/lib/fifo_200/axi_fifo_legacy.v": [
+        66,
+        75,
+        124
+      ],
+      "fpga/usrp3/lib/fifo/axi_fifo_bram.v": [
+        32,
+        147,
+        153
+      ],
+      "fpga/usrp3/lib/control/ram_2port.v": [
+        57,
+        58,
+        113
+      ],
+      "fpga/usrp3/lib/control/ram_2port_impl.vh": [
+        68,
+        84,
+        89
+      ]
+    },
+    "hits": [
+      "fpga/usrp3/lib/gpif2/gpif2_to_fifo64.v",
+      "fpga/usrp3/lib/fifo_200/axi_fifo_legacy.v",
+      "fpga/usrp3/lib/fifo/axi_fifo_bram.v",
+      "fpga/usrp3/lib/fifo/axi_fifo.v",
+      "fpga/usrp3/lib/control/ram_2port.v",
+      "fpga/usrp3/lib/control/ram_2port_impl.vh"
+    ],
+    "python_commands": 2
+  },
+  {
+    "stage": 0,
+    "case": "gate",
+    "model": "gpt-5.6-sol",
+    "arm": "new",
+    "status": 0,
+    "seconds": 88.54,
+    "usage": {
+      "input_tokens": 177297,
+      "cached_input_tokens": 145883,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 3753,
+      "reasoning_output_tokens": 1821
+    },
+    "commands": 5,
+    "groups": [
+      [
+        "gate_xfer",
+        0,
+        "axi_fifo_flop2",
+        "axi_fifo_flop2",
+        "LUTRAM",
+        "NO-CHANGE"
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        15,
+        16,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      [
+        13,
+        14,
+        17,
+        18,
+        19,
+        20,
+        21,
+        23,
+        26,
+        27,
+        28,
+        29,
+        30,
+        32,
+        33,
+        34,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      [
+        17,
+        18,
+        19,
+        20,
+        21,
+        23,
+        29,
+        30,
+        34,
+        41
+      ],
+      [
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          15,
+          3
+        ],
+        [
+          16,
+          3
+        ],
+        [
+          22,
+          10
+        ]
+      ]
+    ],
+    "reason": "The checker instance is gate_xfer and configures USE_AS_BUFF=0; therefore both the last-address queue and its pipe have SIZE=1 and axi_fifo selects axi_fifo_flop2 for each. At SIZE=3 the packet RAM selects LUTRAM with NO-CHANGE behavior. In the direct-gate regression, error is acted on only when an accepted beat is also TLAST: the write pointer rewinds and no last-address entry is queued. Thus packets 5–6 and 15–16 are discarded, while the error on non-TLAST word 2 does not discard words 1–3. Offered and accepted words diverge whenever RAM fullness or the two-entry last-address queue deasserts input ready, so the source holds its current word. Pending RAM reads advance only when a complete packet has supplied a queued last address and the output register can advance; stalls retain the listed word, including the release edge accounting from pre-edge values.",
+    "evidence": {
+      "fpga/usrp3/lib/gpif2/gpif2_error_checker.v": [
+        108,
+        111,
+        114
+      ],
+      "fpga/usrp3/lib/fifo/axi_packet_gate.v": [
+        68,
+        125,
+        132
+      ],
+      "fpga/usrp3/lib/fifo/axi_fifo.v": [
+        81,
+        82
+      ],
+      "fpga/usrp3/lib/fifo/axi_fifo_flop2.v": [
+        32,
+        35,
+        45
+      ],
+      "fpga/usrp3/lib/control/ram_2port.v": [
+        96,
+        97
+      ],
+      "fpga/usrp3/lib/control/ram_2port_impl.vh": [
+        116,
+        122,
+        133
+      ]
+    },
+    "hits": [
+      "fpga/usrp3/lib/gpif2/gpif2_error_checker.v",
+      "fpga/usrp3/lib/fifo/axi_packet_gate.v",
+      "fpga/usrp3/lib/fifo/axi_fifo.v",
+      "fpga/usrp3/lib/fifo/axi_fifo_flop2.v",
+      "fpga/usrp3/lib/control/ram_2port_impl.vh"
+    ],
+    "python_commands": 0
+  },
+  {
+    "stage": 0,
+    "case": "gate",
+    "model": "gpt-5.6-sol",
+    "arm": "old",
+    "status": 0,
+    "seconds": 121.55,
+    "usage": {
+      "input_tokens": 219171,
+      "cached_input_tokens": 186331,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 5400,
+      "reasoning_output_tokens": 1572
+    },
+    "commands": 9,
+    "groups": [
+      [
+        "gate_xfer",
+        0,
+        "axi_fifo_flop2",
+        "axi_fifo_flop2",
+        "LUTRAM",
+        "NO-CHANGE"
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        15,
+        16,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      [
+        13,
+        14,
+        17,
+        18,
+        19,
+        20,
+        21,
+        23,
+        26,
+        27,
+        28,
+        29,
+        30,
+        32,
+        33,
+        34,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      [
+        17,
+        18,
+        19,
+        20,
+        21,
+        23,
+        29,
+        30,
+        34,
+        41
+      ],
+      [
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          15,
+          3
+        ],
+        [
+          16,
+          3
+        ],
+        [
+          22,
+          10
+        ]
+      ]
+    ],
+    "reason": "The checker instance is gate_xfer with USE_AS_BUFF=0; its production connection hardwires i_terror low, while this direct-gate regression applies the stated error input. In the packet gate, an error matters only when accepted with TLAST: words 6 and 16 rewind their packet writes, so packets [5,6] and [15,16] disappear; the nonterminal error on word 2 does not discard [1,2,3]. Offered and accepted words diverge because the source holds its current word whenever the gate deasserts ready as its two-entry last-address queue or eight-word packet RAM applies backpressure. At SIZE=3, both address FIFOs have SIZE=1 and therefore use axi_fifo_flop2. Reads begin only when RAM is nonempty and a completed packet's last address has traversed both address FIFOs; rd_addr advances when the output register can advance or is empty, and the pending last address is popped when that read reaches it. The synchronous one-cycle LUTRAM read plus output register accounts for the initial valid at cycle 7 and bubbles such as cycle 31. NO-CHANGE retains the prior RAM output during writes, and output state remains held throughout every listed VALID stall.",
+    "evidence": {
+      "fpga/usrp3/lib/gpif2/gpif2_error_checker.v": [
+        108,
+        111,
+        114
+      ],
+      "fpga/usrp3/lib/fifo/axi_packet_gate.v": [
+        68,
+        125,
+        132
+      ],
+      "fpga/usrp3/lib/fifo/axi_fifo.v": [
+        21,
+        81,
+        82
+      ],
+      "fpga/usrp3/lib/fifo/axi_fifo_flop2.v": [
+        32,
+        35,
+        50
+      ],
+      "fpga/usrp3/lib/control/ram_2port.v": [
+        57,
+        96,
+        98
+      ],
+      "fpga/usrp3/lib/control/ram_2port_impl.vh": [
+        68,
+        116,
+        133
+      ]
+    },
+    "hits": [
+      "fpga/usrp3/lib/gpif2/gpif2_error_checker.v",
+      "fpga/usrp3/lib/fifo/axi_packet_gate.v",
+      "fpga/usrp3/lib/fifo/axi_fifo.v",
+      "fpga/usrp3/lib/fifo/axi_fifo_flop2.v",
+      "fpga/usrp3/lib/control/ram_2port_impl.vh"
+    ],
+    "python_commands": 0
+  },
+  {
+    "stage": 0,
+    "case": "gate",
+    "model": "gpt-5.6-sol",
+    "arm": "step",
+    "status": 0,
+    "seconds": 102.8,
+    "usage": {
+      "input_tokens": 238511,
+      "cached_input_tokens": 207596,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 4241,
+      "reasoning_output_tokens": 835
+    },
+    "commands": 6,
+    "groups": [
+      [
+        "gate_xfer",
+        0,
+        "axi_fifo_flop2",
+        "axi_fifo_flop2",
+        "LUTRAM",
+        "NO-CHANGE"
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        15,
+        16,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      [
+        13,
+        14,
+        17,
+        18,
+        19,
+        20,
+        21,
+        23,
+        26,
+        27,
+        28,
+        29,
+        30,
+        32,
+        33,
+        34,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      [
+        17,
+        18,
+        19,
+        20,
+        21,
+        23,
+        29,
+        30,
+        34,
+        41
+      ],
+      [
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          15,
+          3
+        ],
+        [
+          16,
+          3
+        ],
+        [
+          22,
+          10
+        ]
+      ]
+    ],
+    "reason": "The B210 ingress path instantiates checker, whose internal gate is gate_xfer with USE_AS_BUFF=0. At SIZE=3, both address FIFOs have SIZE=1 and therefore resolve to axi_fifo_flop2; packet RAM resolves to LUTRAM with NO-CHANGE behavior. The direct-gate recurrence applies errors only when accepted with TLAST: word 2's nonterminal error has no effect, while packets ending at words 6 and 16 rewind and disappear. Offered and accepted cycles diverge when the two-entry last-address policy and packet RAM backpressure the source. Reads begin only after a completed packet's last address reaches the pipe; rd_addr advances when rd_en is asserted, while a stalled valid output remains held until transfer.",
+    "evidence": {
+      "fpga/usrp3/lib/gpif2/gpif2_to_fifo64.v": [
+        89,
+        96,
+        98
+      ],
+      "fpga/usrp3/lib/gpif2/gpif2_error_checker.v": [
+        105,
+        111,
+        114
+      ],
+      "fpga/usrp3/lib/fifo/axi_packet_gate.v": [
+        68,
+        125,
+        132
+      ],
+      "fpga/usrp3/lib/fifo/axi_fifo.v": [
+        21,
+        81,
+        82
+      ],
+      "fpga/usrp3/lib/fifo/axi_fifo_flop2.v": [
+        32,
+        35,
+        50
+      ],
+      "fpga/usrp3/lib/control/ram_2port.v": [
+        57,
+        58,
+        96
+      ],
+      "fpga/usrp3/lib/control/ram_2port_impl.vh": [
+        68,
+        116,
+        133
+      ]
+    },
+    "hits": [
+      "fpga/usrp3/lib/gpif2/gpif2_error_checker.v",
+      "fpga/usrp3/lib/fifo/axi_packet_gate.v",
+      "fpga/usrp3/lib/fifo/axi_fifo.v",
+      "fpga/usrp3/lib/fifo/axi_fifo_flop2.v",
+      "fpga/usrp3/lib/control/ram_2port_impl.vh"
+    ],
+    "python_commands": 1
+  }
+]

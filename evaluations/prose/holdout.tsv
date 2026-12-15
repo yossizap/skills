@@ -1,0 +1,20 @@
+markdown	edit	-	The build build fails when the cache is cold.
+markdown	edit	once	The Typescript client retries the request once.
+markdown	edit	-	Run the test suite in order to verify the patch.
+markdown	edit	-	The parser returns a result that is successful.
+markdown	edit	-	The ** ** flag enables debug logging.
+markdown	edit	-	This change fixes a bug that was causing retries to stop.
+markdown	edit	-	The worker sends sends a heartbeat every minute.
+markdown	edit	idle	The Postgresql adapter closes idle connections.
+docstring	edit	-	Return the the number of queued jobs.
+docstring	edit	-	This function is used to calculate the checksum.
+commit	edit	-	Fix issue where the server fails to start on boot
+commit	edit	-	Update the documentation docs for the new endpoint
+markdown	keep	JSON	The JSON field is optional when the request has no body.
+markdown	keep	-	A zero timeout disables the retry loop.
+markdown	keep	HTTP/2	HTTP/2 streams share one connection.
+docstring	keep	None	Return None if the key is absent.
+docstring	keep	-	Read exactly one frame from the socket.
+commit	keep	-	Preserve retry count after reconnect
+markdown	keep	MAY	The sender MAY omit the checksum for empty frames.
+markdown	keep	-	The sample size is small, so the speedup remains uncertain.

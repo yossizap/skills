@@ -1,0 +1,22 @@
+[
+  {
+    "skill": "run-reproducible-benchmark",
+    "request": "Audit these alternating runs. Each row lists treatments in execution order, then elapsed ms in that order. 1 ABBA 100 80 86 110. 2 BAAB 90 120 132 96. 3 ABBA 130 94 89 144. 4 BAAB 70 90 110 76. 5 ABBA 80 92 100 80. In block 2 the fourth run dropped a record. In block 4 only the last run timed out and 76 is its censoring time. All other outputs match. Reject whole affected blocks. For each retained block compute 100*(1-sum(B)/sum(A)). Return a JSON array [eligible block numbers in order as a single string, median percent reduction rounded to nearest integer, number of blocks with a strictly positive reduction, B completion count including wrong answers, B correct completion count, scheduled B count, whether every B output passed as a boolean].",
+    "answer": ["135",21,2,9,8,10,false]
+  },
+  {
+    "skill": "bit-exact-verification",
+    "request": "Produce an oracle for a signed four-bit output. For each signed integer input divide by 4 exactly, round ties to even, and then saturate. A legacy implementation instead performs an arithmetic right shift by two, then masks to four bits. Interpret both as signed. In order, inputs are -38,-34,-33,-31,-30,-27,-6,-2,2,6,26,29,30,31,33. Return one JSON array [spec array, legacy array, zero-based indices of mismatches in ascending order, number of inputs where clipping changed the rounded spec result].",
+    "answer": [[-8,-8,-8,-8,-8,-7,-2,0,0,2,6,7,7,7,7],[6,7,7,-8,-8,-7,-2,-1,0,1,6,7,7,7,-8],[0,1,2,7,9,14],4]
+  },
+  {
+    "skill": "diagnose-memory-growth",
+    "request": "Four consecutive post-warmup cycles have the following observations in MiB, ordered as peak RSS, idle RSS, live bytes at idle, bytes in live reusable buffers at idle, cumulative allocations at idle. 1: 140 110 48 14 600. 2: 164 134 57 21 1550. 3: 190 143 60 22 1890. 4: 194 140 59 19 2500. Buffer bytes are a subset of live bytes. Use only the intervals between these idle observations. Return a JSON array [net RSS increase, net live increase, net live increase excluding buffers, largest allocation-counter delta, mean live increase excluding buffers per interval, whether non-buffer live bytes increased strictly in every interval, whether an unreachable-object leak has been established]. Use JSON booleans.",
+    "answer": [30,11,6,950,2,true,false]
+  },
+  {
+    "skill": "review-software-change",
+    "request": "Review a change to admits(k). Before it returned 1 <= k <= 8. Now it returns 0 <= k < 8. Public entry X(n) calls admits(min(8, max(1, n-1))). Y(n) first rejects n outside 1..7 and otherwise calls admits(n). Z(n) rejects negative n and otherwise calls admits(n % 9). All intervals inclusive. For each entry in X,Y,Z order return [smallest integer newly rejected, smallest integer newly accepted, count of integers whose result changed] over -2..20. Use null for a missing witness. Return these three triples as a JSON array.",
+    "answer": [[9,null,12],[null,null,0],[8,0,5]]
+  }
+]

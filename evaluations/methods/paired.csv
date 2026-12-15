@@ -1,0 +1,11 @@
+kind,default,catalog,pairs
+planning,fail,fail,6
+planning,pass,fail,1
+planning,pass,pass,1
+question,fail,fail,5
+question,fail,pass,1
+question,pass,fail,1
+question,pass,pass,9
+repair,fail,fail,2
+repair,pass,missing,2
+repair,pass,pass,4

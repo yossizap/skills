@@ -1,0 +1,194 @@
+[
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "decimate",
+    "arm": "new",
+    "seconds": 20.75,
+    "tokens": [
+      13484,
+      719
+    ],
+    "answer": "def solve(x):\n    width = 40\n    mask = (1 << width) - 1\n    out_mask = (1 << 12) - 1\n\n    integrator = [0, 0, 0, 0]\n    differentiator = [0, 0, 0, 0]\n    pipeline = [0, 0, 0, 0]\n    sampler = 0\n    signal_out = 0\n    result = []\n\n    for reset, enable, rate, strobe_in, strobe_out, sample in x:\n        shift = (rate ** 4 - 1).bit_length()\n        signal_out = (pipeline[3] >> shift) & out_mask\n\n        old_integrator = integrator[:]\n        old_differentiator = differentiator[:]\n        old_pipeline = pipeline[:]\n        old_sampler = sampler\n\n        if not enable:\n            integrator = [0, 0, 0, 0]\n            differentiator = [0, 0, 0, 0]\n            pipeline = [0, 0, 0, 0]\n            sampler = 0\n        else:\n            if strobe_in:\n                sample &= out_mask\n                if sample & (1 << 11):\n                    sample |= mask ^ out_mask\n                integrator[0] = (old_integrator[0] + sample) & mask\n                for i in range(1, 4):\n                    integrator[i] = (\n                        old_integrator[i] + old_integrator[i - 1]\n                    ) & mask\n\n            if strobe_out:\n                sampler = old_integrator[3]\n                differentiator[0] = old_sampler\n                pipeline[0] = (old_sampler - old_differentiator[0]) & mask\n                for i in range(1, 4):\n                    differentiator[i] = old_pipeline[i - 1]\n                    pipeline[i] = (\n                        old_pipeline[i - 1] - old_differentiator[i]\n                    ) & mask\n\n        result.append([signal_out, sampler, pipeline[3]])\n\n    return result",
+    "total": 2048,
+    "correct": 2048,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "decimate",
+    "arm": "role",
+    "seconds": 21.67,
+    "tokens": [
+      13043,
+      774
+    ],
+    "answer": "def solve(x):\n    width = 40\n    mask = (1 << width) - 1\n    out_mask = (1 << 12) - 1\n\n    integrator = [0, 0, 0, 0]\n    differentiator = [0, 0, 0, 0]\n    pipeline = [0, 0, 0, 0]\n    sampler = 0\n    signal_out = 0\n    result = []\n\n    for reset, enable, rate, strobe_in, strobe_out, sample in x:\n        power = rate ** 4\n        shift = 0\n        capacity = 1\n        while capacity < power:\n            capacity <<= 1\n            shift += 1\n        if shift > 28:\n            shift = 28\n\n        signal_out = (pipeline[3] >> shift) & out_mask\n\n        if not enable:\n            integrator = [0, 0, 0, 0]\n            differentiator = [0, 0, 0, 0]\n            pipeline = [0, 0, 0, 0]\n            sampler = 0\n        else:\n            old_integrator = integrator\n            old_differentiator = differentiator\n            old_pipeline = pipeline\n            old_sampler = sampler\n\n            if strobe_in:\n                sample &= out_mask\n                if sample & (1 << 11):\n                    sample |= mask ^ out_mask\n\n                integrator = old_integrator[:]\n                integrator[0] = (old_integrator[0] + sample) & mask\n                for i in range(1, 4):\n                    integrator[i] = (\n                        old_integrator[i] + old_integrator[i - 1]\n                    ) & mask\n\n            if strobe_out:\n                sampler = old_integrator[3]\n                differentiator = old_differentiator[:]\n                pipeline = old_pipeline[:]\n\n                differentiator[0] = old_sampler\n                pipeline[0] = (\n                    old_sampler - old_differentiator[0]\n                ) & mask\n\n                for i in range(1, 4):\n                    differentiator[i] = old_pipeline[i - 1]\n                    pipeline[i] = (\n                        old_pipeline[i - 1] - old_differentiator[i]\n                    ) & mask\n\n        result.append([signal_out, sampler, pipeline[3]])\n\n    return result",
+    "total": 2048,
+    "correct": 2048,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "decimate",
+    "arm": "snapshot",
+    "seconds": 21.26,
+    "tokens": [
+      13517,
+      759
+    ],
+    "answer": "def solve(x):\n    width = 40\n    mask = (1 << width) - 1\n    out_mask = (1 << 12) - 1\n\n    integrator = [0, 0, 0, 0]\n    differentiator = [0, 0, 0, 0]\n    pipeline = [0, 0, 0, 0]\n    sampler = 0\n    signal_out = 0\n    result = []\n\n    for reset, enable, rate, strobe_in, strobe_out, sample in x:\n        power = rate ** 4\n        shift = (power - 1).bit_length()\n        signal_out = (pipeline[3] >> shift) & out_mask\n\n        old_integrator = integrator[:]\n        old_differentiator = differentiator[:]\n        old_pipeline = pipeline[:]\n        old_sampler = sampler\n\n        if not enable:\n            integrator = [0, 0, 0, 0]\n            differentiator = [0, 0, 0, 0]\n            pipeline = [0, 0, 0, 0]\n            sampler = 0\n        else:\n            if strobe_in:\n                sample &= out_mask\n                if sample & (1 << 11):\n                    sample |= mask ^ out_mask\n                integrator[0] = (old_integrator[0] + sample) & mask\n                for i in range(1, 4):\n                    integrator[i] = (\n                        old_integrator[i] + old_integrator[i - 1]\n                    ) & mask\n\n            if strobe_out:\n                sampler = old_integrator[3]\n                differentiator[0] = old_sampler\n                pipeline[0] = (\n                    old_sampler - old_differentiator[0]\n                ) & mask\n                for i in range(1, 4):\n                    differentiator[i] = old_pipeline[i - 1]\n                    pipeline[i] = (\n                        old_pipeline[i - 1] - old_differentiator[i]\n                    ) & mask\n\n        result.append([signal_out, sampler, pipeline[3]])\n\n    return result",
+    "total": 2048,
+    "correct": 2048,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "interpolate",
+    "arm": "new",
+    "seconds": 23.02,
+    "tokens": [
+      13346,
+      882
+    ],
+    "answer": "def solve(x):\n    width = 31\n    mask = (1 << width) - 1\n    sample_mask = (1 << 10) - 1\n\n    integrator = [0, 0, 0, 0]\n    differentiator = [0, 0, 0, 0]\n    pipeline = [0, 0, 0, 0]\n    signal_out = 0\n    result = []\n\n    for reset, enable, rate, strobe_in, strobe_out, sample in x:\n        gain = 0\n        target = rate * rate * rate\n        while (1 << gain) < target:\n            gain += 1\n\n        signal_out_next = (integrator[3] >> gain) & sample_mask\n\n        if reset or not enable:\n            integrator_next = [0, 0, 0, 0]\n            differentiator_next = [0, 0, 0, 0]\n            pipeline_next = [0, 0, 0, 0]\n        else:\n            integrator_next = integrator[:]\n            differentiator_next = differentiator[:]\n            pipeline_next = pipeline[:]\n\n            if strobe_out:\n                if strobe_in:\n                    integrator_next[0] = (\n                        integrator[0] + pipeline[3]\n                    ) & mask\n                for i in range(1, 4):\n                    integrator_next[i] = (\n                        integrator[i] + integrator[i - 1]\n                    ) & mask\n\n            if strobe_in:\n                raw = sample & sample_mask\n                if raw & (1 << 9):\n                    extended = raw | (mask ^ sample_mask)\n                else:\n                    extended = raw\n\n                differentiator_next[0] = extended\n                pipeline_next[0] = (\n                    extended - differentiator[0]\n                ) & mask\n\n                for i in range(1, 4):\n                    differentiator_next[i] = pipeline[i - 1]\n                    pipeline_next[i] = (\n                        pipeline[i - 1] - differentiator[i]\n                    ) & mask\n\n        signal_out = signal_out_next\n        integrator = integrator_next\n        differentiator = differentiator_next\n        pipeline = pipeline_next\n\n        result.append([signal_out, integrator[0], pipeline[3]])\n\n    return result",
+    "total": 2048,
+    "correct": 2048,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "interpolate",
+    "arm": "role",
+    "seconds": 23.3,
+    "tokens": [
+      12911,
+      865
+    ],
+    "answer": "def solve(x):\n    width_mask = (1 << 31) - 1\n    sample_mask = (1 << 10) - 1\n\n    integrator = [0, 0, 0, 0]\n    differentiator = [0, 0, 0, 0]\n    pipeline = [0, 0, 0, 0]\n    signal_out = 0\n    result = []\n\n    for reset, enable, rate, strobe_in, strobe_out, sample in x:\n        shift = (rate ** 3 - 1).bit_length()\n        next_signal_out = (integrator[3] >> shift) & sample_mask\n\n        old_integrator = integrator[:]\n        old_differentiator = differentiator[:]\n        old_pipeline = pipeline[:]\n\n        if reset or not enable:\n            integrator = [0, 0, 0, 0]\n            differentiator = [0, 0, 0, 0]\n            pipeline = [0, 0, 0, 0]\n        else:\n            if strobe_out:\n                if strobe_in:\n                    integrator[0] = (\n                        old_integrator[0] + old_pipeline[3]\n                    ) & width_mask\n                for i in range(1, 4):\n                    integrator[i] = (\n                        old_integrator[i] + old_integrator[i - 1]\n                    ) & width_mask\n\n            if strobe_in:\n                sample &= sample_mask\n                if sample & (1 << 9):\n                    extended_sample = sample | (width_mask ^ sample_mask)\n                else:\n                    extended_sample = sample\n\n                differentiator[0] = extended_sample\n                pipeline[0] = (\n                    extended_sample - old_differentiator[0]\n                ) & width_mask\n\n                for i in range(1, 4):\n                    differentiator[i] = old_pipeline[i - 1]\n                    pipeline[i] = (\n                        old_pipeline[i - 1] - old_differentiator[i]\n                    ) & width_mask\n\n        signal_out = next_signal_out\n        result.append([signal_out, integrator[0], pipeline[3]])\n\n    return result",
+    "total": 2048,
+    "correct": 2048,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 0,
+    "name": "interpolate",
+    "arm": "snapshot",
+    "seconds": 24.2,
+    "tokens": [
+      13370,
+      780
+    ],
+    "answer": "def solve(x):\n    width_mask = (1 << 31) - 1\n    sample_mask = (1 << 10) - 1\n\n    integrator = [0, 0, 0, 0]\n    differentiator = [0, 0, 0, 0]\n    pipeline = [0, 0, 0, 0]\n    signal_out = 0\n    result = []\n\n    for reset, enable, rate, strobe_in, strobe_out, sample in x:\n        shift = (rate ** 3 - 1).bit_length()\n        signal_out = (integrator[3] >> shift) & sample_mask\n\n        old_integrator = integrator[:]\n        old_differentiator = differentiator[:]\n        old_pipeline = pipeline[:]\n\n        if reset or not enable:\n            integrator = [0, 0, 0, 0]\n        elif strobe_out:\n            if strobe_in:\n                integrator[0] = (\n                    old_integrator[0] + old_pipeline[3]\n                ) & width_mask\n            for i in range(1, 4):\n                integrator[i] = (\n                    old_integrator[i] + old_integrator[i - 1]\n                ) & width_mask\n\n        if reset or not enable:\n            differentiator = [0, 0, 0, 0]\n            pipeline = [0, 0, 0, 0]\n        elif strobe_in:\n            sample &= sample_mask\n            if sample & (1 << 9):\n                sample_ext = sample | (width_mask ^ sample_mask)\n            else:\n                sample_ext = sample\n\n            differentiator[0] = sample_ext\n            pipeline[0] = (\n                sample_ext - old_differentiator[0]\n            ) & width_mask\n\n            for i in range(1, 4):\n                differentiator[i] = old_pipeline[i - 1]\n                pipeline[i] = (\n                    old_pipeline[i - 1] - old_differentiator[i]\n                ) & width_mask\n\n        result.append([signal_out, integrator[0], pipeline[3]])\n\n    return result",
+    "total": 2048,
+    "correct": 2048,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 1,
+    "name": "decimate",
+    "arm": "new",
+    "seconds": 23.97,
+    "tokens": [
+      13490,
+      824
+    ],
+    "answer": "def solve(x):\n    width = 40\n    mask = (1 << width) - 1\n    out_mask = (1 << 12) - 1\n\n    integrator = [0, 0, 0, 0]\n    differentiator = [0, 0, 0, 0]\n    pipeline = [0, 0, 0, 0]\n    sampler = 0\n    signal_out = 0\n    result = []\n\n    for reset, enable, rate, strobe_in, strobe_out, sample in x:\n        gain_value = rate ** 4\n        shift = 0\n        threshold = 1\n        while threshold < gain_value:\n            threshold <<= 1\n            shift += 1\n\n        signal_out = (pipeline[3] >> shift) & out_mask\n\n        old_integrator = integrator[:]\n        old_differentiator = differentiator[:]\n        old_pipeline = pipeline[:]\n        old_sampler = sampler\n\n        if not enable:\n            integrator = [0, 0, 0, 0]\n            differentiator = [0, 0, 0, 0]\n            pipeline = [0, 0, 0, 0]\n            sampler = 0\n        else:\n            if strobe_in:\n                sample &= out_mask\n                if sample & (1 << 11):\n                    sample_ext = sample | (mask ^ out_mask)\n                else:\n                    sample_ext = sample\n                integrator[0] = (old_integrator[0] + sample_ext) & mask\n                for i in range(1, 4):\n                    integrator[i] = (\n                        old_integrator[i] + old_integrator[i - 1]\n                    ) & mask\n\n            if strobe_out:\n                sampler = old_integrator[3]\n                differentiator[0] = old_sampler\n                pipeline[0] = (\n                    old_sampler - old_differentiator[0]\n                ) & mask\n                for i in range(1, 4):\n                    differentiator[i] = old_pipeline[i - 1]\n                    pipeline[i] = (\n                        old_pipeline[i - 1] - old_differentiator[i]\n                    ) & mask\n\n        result.append([signal_out, sampler, pipeline[3]])\n\n    return result",
+    "total": 2048,
+    "correct": 2048,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 1,
+    "name": "decimate",
+    "arm": "role",
+    "seconds": 19.64,
+    "tokens": [
+      13046,
+      714
+    ],
+    "answer": "def solve(x):\n    width = 40\n    mask = (1 << width) - 1\n    integrator = [0, 0, 0, 0]\n    differentiator = [0, 0, 0, 0]\n    pipeline = [0, 0, 0, 0]\n    sampler = 0\n    signal_out = 0\n    result = []\n\n    for reset, enable, rate, strobe_in, strobe_out, sample in x:\n        power = rate * rate * rate * rate\n        shift = 0\n        bound = 1\n        while bound < power and shift < 28:\n            bound <<= 1\n            shift += 1\n\n        signal_out = (pipeline[3] >> shift) & 0xfff\n\n        if not enable:\n            integrator = [0, 0, 0, 0]\n            differentiator = [0, 0, 0, 0]\n            pipeline = [0, 0, 0, 0]\n            sampler = 0\n        else:\n            old_integrator = integrator[:]\n            old_differentiator = differentiator[:]\n            old_pipeline = pipeline[:]\n            old_sampler = sampler\n\n            if strobe_in:\n                sample &= 0xfff\n                if sample & 0x800:\n                    sample |= mask ^ 0xfff\n                integrator[0] = (old_integrator[0] + sample) & mask\n                for i in range(1, 4):\n                    integrator[i] = (\n                        old_integrator[i] + old_integrator[i - 1]\n                    ) & mask\n\n            if strobe_out:\n                sampler = old_integrator[3]\n                differentiator[0] = old_sampler\n                pipeline[0] = (\n                    old_sampler - old_differentiator[0]\n                ) & mask\n                for i in range(1, 4):\n                    differentiator[i] = old_pipeline[i - 1]\n                    pipeline[i] = (\n                        old_pipeline[i - 1] - old_differentiator[i]\n                    ) & mask\n\n        result.append([signal_out, sampler, pipeline[3]])\n\n    return result",
+    "total": 2048,
+    "correct": 2048,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 1,
+    "name": "decimate",
+    "arm": "snapshot",
+    "seconds": 20.59,
+    "tokens": [
+      13505,
+      774
+    ],
+    "answer": "def solve(x):\n    bw = 12\n    n = 4\n    mask = (1 << 40) - 1\n    out_mask = (1 << bw) - 1\n\n    integrator = [0] * n\n    differentiator = [0] * n\n    pipeline = [0] * n\n    sampler = 0\n    signal_out = 0\n    trace = []\n\n    for reset, enable, rate, strobe_in, strobe_out, sample in x:\n        shift = (rate ** 4 - 1).bit_length()\n        signal_out = (pipeline[-1] >> shift) & out_mask\n\n        old_integrator = integrator[:]\n        old_differentiator = differentiator[:]\n        old_pipeline = pipeline[:]\n        old_sampler = sampler\n\n        if not enable:\n            integrator = [0] * n\n            differentiator = [0] * n\n            pipeline = [0] * n\n            sampler = 0\n        else:\n            if strobe_in:\n                signed_sample = sample & out_mask\n                if signed_sample & (1 << (bw - 1)):\n                    signed_sample -= 1 << bw\n                signed_sample &= mask\n\n                integrator[0] = (old_integrator[0] + signed_sample) & mask\n                for i in range(1, n):\n                    integrator[i] = (\n                        old_integrator[i] + old_integrator[i - 1]\n                    ) & mask\n\n            if strobe_out:\n                sampler = old_integrator[-1]\n                differentiator[0] = old_sampler\n                pipeline[0] = (old_sampler - old_differentiator[0]) & mask\n\n                for i in range(1, n):\n                    differentiator[i] = old_pipeline[i - 1]\n                    pipeline[i] = (\n                        old_pipeline[i - 1] - old_differentiator[i]\n                    ) & mask\n\n        trace.append([signal_out, sampler, pipeline[-1]])\n\n    return trace",
+    "total": 2048,
+    "correct": 2048,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 1,
+    "name": "interpolate",
+    "arm": "new",
+    "seconds": 23.14,
+    "tokens": [
+      13343,
+      934
+    ],
+    "answer": "def solve(x):\n    width = 31\n    state_mask = (1 << width) - 1\n    sample_mask = (1 << 10) - 1\n\n    integrator = [0, 0, 0, 0]\n    differentiator = [0, 0, 0, 0]\n    pipeline = [0, 0, 0, 0]\n    signal_out = 0\n    result = []\n\n    for reset, enable, rate, strobe_in, strobe_out, sample in x:\n        shift = (rate ** 3 - 1).bit_length()\n        next_signal_out = (integrator[3] >> shift) & sample_mask\n\n        next_integrator = integrator[:]\n        next_differentiator = differentiator[:]\n        next_pipeline = pipeline[:]\n\n        if reset or not enable:\n            next_integrator = [0, 0, 0, 0]\n            next_differentiator = [0, 0, 0, 0]\n            next_pipeline = [0, 0, 0, 0]\n        else:\n            if strobe_out:\n                if strobe_in:\n                    next_integrator[0] = (\n                        integrator[0] + pipeline[3]\n                    ) & state_mask\n                for i in range(1, 4):\n                    next_integrator[i] = (\n                        integrator[i] + integrator[i - 1]\n                    ) & state_mask\n\n            if strobe_in:\n                sample &= sample_mask\n                if sample & (1 << 9):\n                    extended_sample = sample | (state_mask ^ sample_mask)\n                else:\n                    extended_sample = sample\n\n                next_differentiator[0] = extended_sample\n                next_pipeline[0] = (\n                    extended_sample - differentiator[0]\n                ) & state_mask\n\n                for i in range(1, 4):\n                    next_differentiator[i] = pipeline[i - 1]\n                    next_pipeline[i] = (\n                        pipeline[i - 1] - differentiator[i]\n                    ) & state_mask\n\n        signal_out = next_signal_out\n        integrator = next_integrator\n        differentiator = next_differentiator\n        pipeline = next_pipeline\n\n        result.append([signal_out, integrator[0], pipeline[3]])\n\n    return result",
+    "total": 2048,
+    "correct": 2048,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 1,
+    "name": "interpolate",
+    "arm": "role",
+    "seconds": 21.43,
+    "tokens": [
+      12908,
+      791
+    ],
+    "answer": "def solve(x):\n    width = 31\n    mask = (1 << width) - 1\n    sample_mask = (1 << 10) - 1\n\n    integrator = [0, 0, 0, 0]\n    differentiator = [0, 0, 0, 0]\n    pipeline = [0, 0, 0, 0]\n    signal_out = 0\n    result = []\n\n    for reset, enable, rate, strobe_in, strobe_out, sample in x:\n        shift = (rate ** 3 - 1).bit_length()\n        signal_out = (integrator[3] >> shift) & sample_mask\n\n        old_integrator = integrator[:]\n        old_differentiator = differentiator[:]\n        old_pipeline = pipeline[:]\n\n        if reset or not enable:\n            integrator = [0, 0, 0, 0]\n        elif strobe_out:\n            if strobe_in:\n                integrator[0] = (\n                    old_integrator[0] + old_pipeline[3]\n                ) & mask\n            for i in range(1, 4):\n                integrator[i] = (\n                    old_integrator[i] + old_integrator[i - 1]\n                ) & mask\n\n        if reset or not enable:\n            differentiator = [0, 0, 0, 0]\n            pipeline = [0, 0, 0, 0]\n        elif strobe_in:\n            sample &= sample_mask\n            if sample & (1 << 9):\n                extended = sample | (mask ^ sample_mask)\n            else:\n                extended = sample\n\n            differentiator[0] = extended\n            pipeline[0] = (extended - old_differentiator[0]) & mask\n\n            for i in range(1, 4):\n                differentiator[i] = old_pipeline[i - 1]\n                pipeline[i] = (\n                    old_pipeline[i - 1] - old_differentiator[i]\n                ) & mask\n\n        result.append([signal_out, integrator[0], pipeline[3]])\n\n    return result",
+    "total": 2048,
+    "correct": 2048,
+    "status": "pass",
+    "first": null
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "rep": 1,
+    "name": "interpolate",
+    "arm": "snapshot",
+    "seconds": 20.61,
+    "tokens": [
+      13378,
+      791
+    ],
+    "answer": "def solve(x):\n    width = 31\n    mask = (1 << width) - 1\n    sample_mask = (1 << 10) - 1\n    n = 4\n\n    integrator = [0] * n\n    differentiator = [0] * n\n    pipeline = [0] * n\n    signal_out = 0\n    result = []\n\n    for reset, enable, rate, strobe_in, strobe_out, sample in x:\n        gain = 0\n        target = rate * rate * rate\n        while (1 << gain) < target:\n            gain += 1\n\n        signal_out = (integrator[n - 1] >> gain) & sample_mask\n\n        old_integrator = integrator[:]\n        old_differentiator = differentiator[:]\n        old_pipeline = pipeline[:]\n\n        if reset or not enable:\n            integrator = [0] * n\n            differentiator = [0] * n\n            pipeline = [0] * n\n        else:\n            if strobe_out:\n                if strobe_in:\n                    integrator[0] = (\n                        old_integrator[0] + old_pipeline[n - 1]\n                    ) & mask\n                for i in range(1, n):\n                    integrator[i] = (\n                        old_integrator[i] + old_integrator[i - 1]\n                    ) & mask\n\n            if strobe_in:\n                raw_sample = sample & sample_mask\n                if raw_sample & (1 << 9):\n                    extended_sample = raw_sample | (mask ^ sample_mask)\n                else:\n                    extended_sample = raw_sample\n\n                differentiator[0] = extended_sample\n                pipeline[0] = (\n                    extended_sample - old_differentiator[0]\n                ) & mask\n\n                for i in range(1, n):\n                    differentiator[i] = old_pipeline[i - 1]\n                    pipeline[i] = (\n                        old_pipeline[i - 1] - old_differentiator[i]\n                    ) & mask\n\n        result.append([signal_out, integrator[0], pipeline[n - 1]])\n\n    return result",
+    "total": 2048,
+    "correct": 2048,
+    "status": "pass",
+    "first": null
+  }
+]

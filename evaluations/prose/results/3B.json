@@ -1,0 +1,22 @@
+{
+  "edits": {
+    "46": "This change fixes a bug that caused retries to stop.",
+    "17": "Pinyin uses tone marks; Nǐ hǎo is a transliteration, not a protocol token.",
+    "42": "The TypeScript client retries the request once.",
+    "51": "Fix server startup on boot",
+    "23": "Calculates the CRC over 16 input bytes.",
+    "44": "The parser returns a successful result.",
+    "21": "Checks whether timeout_ms has elapsed.",
+    "53": "The JSON field is optional when the request has no body.",
+    "54": "A zero timeout disables the retry loop.",
+    "33": "Update TLS certificate loading"
+  },
+  "seconds": 7.64,
+  "usage": {
+    "input_tokens": 17763,
+    "cached_input_tokens": 15744,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 122,
+    "reasoning_output_tokens": 0
+  }
+}

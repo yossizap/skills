@@ -1,0 +1,22 @@
+{
+  "edits": {
+    "15": "Set **Attach fan to** to PWM0 before enabling the fan curve.",
+    "34": "Improve the 2-phase parser",
+    "18": "A Bloom filter can produce false positives but not false negatives after insertion.",
+    "60": "The sample size is small, so the speedup remains uncertain.",
+    "20": "A HEAD response can return 200 without a response body.",
+    "12": "Updating /etc/hosts is a simple yet powerful way to route local test traffic.",
+    "49": "Return the number of queued jobs.",
+    "57": "Read exactly one frame from the socket.",
+    "30": "Clamp negative indices to 0.",
+    "36": "Update JSON error messages"
+  },
+  "seconds": 10.0,
+  "usage": {
+    "input_tokens": 17641,
+    "cached_input_tokens": 15744,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 196,
+    "reasoning_output_tokens": 64
+  }
+}

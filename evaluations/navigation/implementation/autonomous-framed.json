@@ -1,0 +1,489 @@
+[
+  {
+    "model": "qwen9",
+    "name": "decimate",
+    "arm": "current",
+    "answer": "def solve(x):\n    N = 4\n    bw = 12\n    log2_of_max_rate = 7\n    maxbitgain = N * log2_of_max_rate\n    \n    def bitgain(rate):\n        if rate == 1: return 0\n        if rate == 2: return 4\n        if rate == 4: return 8\n        if rate == 8: return 12\n        if rate == 16: return 16\n        if rate == 32: return 20\n        if rate == 64: return 24\n        if rate == 128: return 28\n        if rate == 3: return 7\n        if rate == 5: return 10\n        if rate == 6: return 11\n        if rate == 7: return 12\n        if rate == 9: return 13\n        if rate in (10, 11): return 14\n        if rate in (12, 13): return 15\n        if rate in (14, 15): return 16\n        if rate in (17, 18, 19): return 17\n        if rate in (20, 21, 22): return 18\n        if rate in (23, 24, 25, 26): return 19\n        if rate in (27, 28, 29, 30, 31): return 20\n        if rate in (33, 34, 35, 36, 37, 38): return 21\n        if rate in (39, 40, 41, 42, 43, 44, 45): return 22\n        if rate in (46, 47, 48, 49, 50, 51, 52, 53): return 23\n        if rate in (54, 55, 56, 57, 58, 59, 60, 61, 62, 63): return 24\n        if rate in (65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76): return 25\n        if rate in (77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90): return 26\n        if rate in (91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107): return 27\n        return 28\n    \n    def sign_extend(val, in_bits, out_bits):\n        if in_bits == 0:\n            return val\n        sign_bit = (val >> (in_bits - 1)) & 1\n        mask = (1 << (out_bits - in_bits)) - 1\n        return (val & mask) | (sign_bit << in_bits)\n    \n    def cic_dec_shifter_logic(signal_in, rate):\n        shift = bitgain(rate)\n        total_width = bw + maxbitgain\n        if shift == 0:\n            return signal_in & ((1 << bw) - 1)\n        elif shift == 4:\n            return (signal_in >> 4) & ((1 << bw) - 1)\n        elif shift == 7:\n            return (signal_in >> 7) & ((1 << bw) - 1)\n        elif shift == 8:\n            return (signal_in >> 8) & ((1 << bw) - 1)\n        elif shift == 10:\n            return (signal_in >> 10) & ((1 << bw) - 1)\n        elif shift == 11:\n            return (signal_in >> 11) & ((1 << bw) - 1)\n        elif shift == 12:\n            return (signal_in >> 12) & ((1 << bw) - 1)\n        elif shift == 13:\n            return (signal_in >> 13) & ((1 << bw) - 1)\n        elif shift == 14:\n            return (signal_in >> 14) & ((1 << bw) - 1)\n        elif shift == 15:\n            return (signal_in >> 15) & ((1 << bw) - 1)\n        elif shift == 16:\n            return (signal_in >> 16) & ((1 << bw) - 1)\n        elif shift == 17:\n            return (signal_in >> 17) & ((1 << bw) - 1)\n        elif shift == 18:\n            return (signal_in >> 18) & ((1 << bw) - 1)\n        elif shift == 19:\n            return (signal_in >> 19) & ((1 << bw) - 1)\n        elif shift == 20:\n            return (signal_in >> 20) & ((1 << bw) - 1)\n        elif shift == 21:\n            return (signal_in >> 21) & ((1 << bw) - 1)\n        elif shift == 22:\n            return (signal_in >> 22) & ((1 << bw) - 1)\n        elif shift == 23:\n            return (signal_in >> 23) & ((1 << bw) - 1)\n        elif shift == 24:\n            return (signal_in >> 24) & ((1 << bw) - 1)\n        elif shift == 25:\n            return (signal_in >> 25) & ((1 << bw) - 1)\n        elif shift == 26:\n            return (signal_in >> 26) & ((1 << bw) - 1)\n        elif shift == 27:\n            return (signal_in >> 27) & ((1 << bw) - 1)\n        elif shift == 28:\n            return (signal_in >> 28) & ((1 << bw) - 1)\n        else:\n            return (signal_in >> 28) & ((1 << bw) - 1)\n    \n    integrator = [0] * N\n    differentiator = [0] * N\n    pipeline = [0] * N\n    sampler = 0\n    signal_out = 0\n    \n    results = []\n    \n    for sample in x:\n        reset = sample[0]\n        enable = sample[1]\n        rate = sample[2]\n        strobe_in = sample[3]\n        strobe_out = sample[4]\n        raw_sample = sample[5]\n        \n        if reset:\n            integrator = [0] * N\n            differentiator = [0] * N\n            pipeline = [0] * N\n            sampler = 0\n            signal_out = 0\n        \n        if enable:\n            signal_in_ext = sign_extend(raw_sample, bw, bw + maxbitgain)\n            \n            if strobe_in:\n                integrator[0] = integrator[0] + signal_in_ext\n                for i in range(1, N):\n                    integrator[i] = integrator[i] + integrator[i-1]\n            \n            if strobe_out:\n                sampler = integrator[N-1]\n                differentiator[0] = sampler\n                pipeline[0] = sampler - differentiator[0]\n                for i in range(1, N):\n                    differentiator[i] = pipeline[i-1]\n                    pipeline[i] = pipeline[i-1] - differentiator[i]\n            \n            signal_out_unreg = cic_dec_shifter_logic(pipeline[N-1], rate)\n            signal_out = signal_out_unreg\n        \n        results.append([signal_out, sampler, pipeline[N-1]])\n    \n    return results\n",
+    "tools": [
+      {
+        "action": "files",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "read",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "files",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "search",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "read",
+        "tested": false,
+        "passed": false,
+        "evidence": true
+      },
+      {
+        "action": "search",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "read",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "search",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "read",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "write",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "test",
+        "tested": true,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "write",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "test",
+        "tested": true,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "write",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "test",
+        "tested": true,
+        "passed": false,
+        "evidence": false
+      }
+    ],
+    "usage": {
+      "input_tokens": 142974,
+      "output_tokens": 5952
+    },
+    "seconds": null,
+    "grade": {
+      "total": 2048,
+      "correct": 2,
+      "status": "wrong",
+      "observed": "[0, 1402, 0]",
+      "first": 0
+    }
+  },
+  {
+    "model": "qwen9",
+    "name": "decimate",
+    "arm": "role",
+    "answer": "def solve(x):\n    raise NotImplementedError\n",
+    "tools": [
+      {
+        "action": "files",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "read",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "read",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "files",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "write",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "test",
+        "tested": true,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "write",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "test",
+        "tested": true,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "write",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "test",
+        "tested": true,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "files",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "read",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "write",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "test",
+        "tested": true,
+        "passed": false,
+        "evidence": false
+      }
+    ],
+    "usage": {
+      "input_tokens": 66495,
+      "output_tokens": 965
+    },
+    "seconds": null,
+    "grade": {
+      "total": 2048,
+      "correct": 0,
+      "status": "NotImplementedError",
+      "diagnostic": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n  File \"submission\", line 2, in solve\nNotImplementedError"
+    }
+  },
+  {
+    "model": "qwen9",
+    "name": "fork",
+    "arm": "current",
+    "answer": "def solve(x):\n    clear = x[0]\n    valid = x[1]\n    byte = x[2]\n    left_space = x[3]\n    right_space = x[4]\n    \n    if clear:\n        return [False, -1, -1, 0, 0]\n    \n    if not valid:\n        return [False, -1, -1, left_space, right_space]\n    \n    if not (left_space > 0 and right_space > 0):\n        return [False, -1, -1, left_space, right_space]\n    \n    accepted = True\n    transferred_left = byte\n    transferred_right = byte\n    \n    new_left_space = left_space - 1\n    new_right_space = right_space - 1\n    \n    return [accepted, transferred_left, transferred_right, new_left_space, new_right_space]\n",
+    "tools": [
+      {
+        "action": "files",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "read",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "write",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "test",
+        "tested": true,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "read",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "write",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "test",
+        "tested": true,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "read",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "write",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "test",
+        "tested": true,
+        "passed": false,
+        "evidence": false
+      }
+    ],
+    "usage": {
+      "input_tokens": 71499,
+      "output_tokens": 731
+    },
+    "seconds": null,
+    "grade": {
+      "total": 768,
+      "correct": 0,
+      "status": "length"
+    }
+  },
+  {
+    "model": "qwen9",
+    "name": "fork",
+    "arm": "role",
+    "answer": "def solve(x):\n    source_valid = x[0]\n    input_ready = x[1]\n    byte = x[2]\n    left_ready = x[3]\n    right_ready = x[4]\n    \n    prev_source_valid = source_valid\n    prev_input_ready = input_ready\n    prev_left_ready = left_ready\n    prev_right_ready = right_ready\n    \n    prev_left_space = 0\n    prev_right_space = 0\n    \n    left_transferred = -1\n    right_transferred = -1\n    \n    source_accepted = 0\n    \n    if source_valid and input_ready:\n        if left_ready and right_ready:\n            source_accepted = 1\n            left_transferred = byte\n            right_transferred = byte\n            prev_left_space = 0\n            prev_right_space = 0\n        elif left_ready:\n            source_accepted = 1\n            left_transferred = byte\n            right_transferred = -1\n            prev_left_space = 0\n            prev_right_space = 0\n        elif right_ready:\n            source_accepted = 1\n            left_transferred = -1\n            right_transferred = byte\n            prev_left_space = 0\n            prev_right_space = 0\n        else:\n            source_accepted = 0\n            left_transferred = -1\n            right_transferred = -1\n            prev_left_space = 0\n            prev_right_space = 0\n    else:\n        source_accepted = 0\n        left_transferred = -1\n        right_transferred = -1\n        prev_left_space = 0\n        prev_right_space = 0\n    \n    if source_valid and input_ready:\n        if left_ready and right_ready:\n            prev_left_space = 0\n            prev_right_space = 0\n        elif left_ready:\n            prev_left_space = 0\n            prev_right_space = 0\n        elif right_ready:\n            prev_left_space = 0\n            prev_right_space = 0\n        else:\n            prev_left_space = 0\n            prev_right_space = 0\n    else:\n        prev_left_space = 0\n        prev_right_space = 0\n    \n    if source_valid and input_ready:\n        if left_ready and right_ready:\n            prev_left_space = 0\n            prev_right_space = 0\n        elif left_ready:\n            prev_left_space = 0\n            prev_right_space = 0\n        elif right_ready:\n            prev_left_space = 0\n            prev_right_space = 0\n        else:\n            prev_left_space = 0\n            prev_right_space = 0\n    else:\n        prev_left_space = 0\n        prev_right_space = 0\n    \n    if source_valid and input_ready:\n        if left_ready and right_ready:\n            prev_left_space = 0\n            prev_right_space = 0\n        elif left_ready:\n            prev_left_space = 0\n            prev_right_space = 0\n        elif right_ready:\n            prev_left_space = 0\n            prev_right_space = 0\n        else:\n            prev_left_space = 0\n            prev_right_space = 0\n    else:\n        prev_left_space = 0\n        prev_right_space = 0\n    \n    if source_valid and input_ready:\n        if left_ready and right_ready:\n            prev_left_space = 0\n            prev_right_space = 0\n        elif left_ready:\n            prev_left_space = 0\n            prev_right_space = 0\n        elif right_ready:\n            prev_left_space = 0\n            prev_right_space = 0\n        else:\n            prev_left_space = 0\n            prev_right_space = 0\n    else:\n        prev_left_space = 0\n        prev_right_space = 0\n    \n    if source_valid and input_ready:\n        if left_ready and right_ready:\n            prev_left_space = 0\n            prev_right_space = 0\n        elif left_ready:\n            prev_left_space = 0\n            prev_right_space = 0\n        elif right_ready:\n            prev_left_space = 0\n            prev_right_space = 0\n        else:\n            prev_left_space = 0\n            prev_right_space = 0\n    else:\n        prev_left_space = 0\n        prev_right_space = 0\n    \n    if source_valid and input_ready:\n        if left_ready and right_ready:\n            prev_left_space = 0\n            prev_right_space = 0\n        elif left_ready:\n            prev_left_space = 0\n            prev_right_space = 0\n        elif right_ready:\n            prev_left_space = 0\n            prev_right_space = 0\n        else:\n            prev_left_space = 0\n            prev_right_space = 0\n    else:\n        prev_left_space = 0\n        prev_right_space = 0\n    \n    if source_valid and input_ready:\n        if left_ready and right_ready:\n            prev_left_space = 0\n            prev_right_space = 0\n        elif left_ready:\n            prev_left_space = 0\n            prev_right_space = 0\n        elif right_ready:\n            prev_left_space = 0\n            prev_right_space = 0\n        else:\n            prev_left_space = 0\n            prev_right_space = 0\n    else:\n        prev_left_space = 0\n        prev_right_space = 0\n    \n    if source_valid and input_ready:\n        if left_ready and right_ready:\n            prev_left_space = 0\n            prev_right_space = 0\n        elif left_ready:\n            prev_left_space = 0\n            prev_right_space = 0\n        elif right_ready:\n            prev_left_space = 0\n            prev_right_space = 0\n        else:\n            prev_left_space = 0\n            prev_right_space = 0\n    else:\n",
+    "tools": [
+      {
+        "action": "files",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "read",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "read",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "write",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "test",
+        "tested": true,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "read",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "write",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "test",
+        "tested": true,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "write",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "test",
+        "tested": true,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "read",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      }
+    ],
+    "usage": {
+      "input_tokens": 101597,
+      "output_tokens": 9124
+    },
+    "seconds": null,
+    "grade": {
+      "total": 768,
+      "correct": 0,
+      "status": "IndentationError",
+      "diagnostic": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\n  File \"submission\", line 185\n    else:\n         ^\nIndentationError: expected an indented block after 'else' statement on line 185"
+    }
+  },
+  {
+    "model": "qwen9",
+    "name": "packets",
+    "arm": "current",
+    "answer": "def solve(x):\n    result = []\n    packet_len = 0\n    for v, r, last in x:\n        if v and r:\n            packet_len += 1\n            if last:\n                result.append(packet_len)\n                packet_len = 0\n    return result\n",
+    "tools": [
+      {
+        "action": "files",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "read",
+        "tested": false,
+        "passed": false,
+        "evidence": true
+      },
+      {
+        "action": "write",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "test",
+        "tested": true,
+        "passed": true,
+        "evidence": false
+      }
+    ],
+    "usage": {
+      "input_tokens": 9011,
+      "output_tokens": 122
+    },
+    "seconds": null,
+    "grade": {
+      "total": 9,
+      "correct": 9,
+      "status": "pass",
+      "first": null
+    }
+  },
+  {
+    "model": "qwen9",
+    "name": "packets",
+    "arm": "role",
+    "answer": "def solve(x):\n    result = []\n    for v, r, last in x:\n        if v and r and last:\n            result.append(1)\n    return result\n",
+    "tools": [
+      {
+        "action": "files",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "read",
+        "tested": false,
+        "passed": false,
+        "evidence": true
+      },
+      {
+        "action": "read",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "write",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "test",
+        "tested": true,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "read",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "write",
+        "tested": false,
+        "passed": false,
+        "evidence": false
+      },
+      {
+        "action": "test",
+        "tested": true,
+        "passed": false,
+        "evidence": false
+      }
+    ],
+    "usage": {
+      "input_tokens": 23321,
+      "output_tokens": 143
+    },
+    "seconds": null,
+    "grade": {
+      "total": 9,
+      "correct": 3,
+      "status": "wrong",
+      "observed": "1",
+      "first": 1
+    }
+  }
+]

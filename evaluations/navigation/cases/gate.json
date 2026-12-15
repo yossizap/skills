@@ -1,0 +1,146 @@
+{
+ "tree": "uhd",
+ "role": "builder",
+ "skill": "axi-stream-verification",
+ "task": "Our B210 ingress checker uses a packet gate. Predict a reduced-size Verilator regression using the same gate and its address buffering policy, instantiated directly at WIDTH=32 SIZE=3. Cycle 0 reset high only, clear always low. On cycles 1..46 the source continuously offers decimal words 1 through 25, advances only on acceptance and stops after 25. TLAST is true on words 3,4,6,7,8,9,10,14,16,17,20,25. Input error is true only on words 2,6,16. Sink ready iff cycle >=13 except cycles 15,16,22,31. Count handshakes and valid stalls at rising edges using pre-edge values. Return (1) [checker instance name for the gate, USE_AS_BUFF integer, concrete leaf module used for the last-address queue, same for its pipe, configured RAM type string, RAM mode string], (2) flat list of acceptance cycles in word order, (3) flat list of output transfer cycles, (4) flat list of transferred decimal output words, (5) flat list of cycles where transferred output TLAST is asserted, (6) ordered array of [cycle,held word] for each stalled VALID output cycle. No range abbreviations. Explain where error handling occurs, why offered and accepted words diverge and when pending reads advance. Cite checker, packet gate, address queue wrapper and leaf, and concrete memory behavior.",
+ "key": [
+  [
+   "gate_xfer",
+   0,
+   "axi_fifo_flop2",
+   "axi_fifo_flop2",
+   "LUTRAM",
+   "NO-CHANGE"
+  ],
+  [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   15,
+   16,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33
+  ],
+  [
+   13,
+   14,
+   17,
+   18,
+   19,
+   20,
+   21,
+   23,
+   26,
+   27,
+   28,
+   29,
+   30,
+   32,
+   33,
+   34,
+   37,
+   38,
+   39,
+   40,
+   41
+  ],
+  [
+   1,
+   2,
+   3,
+   4,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25
+  ],
+  [
+   17,
+   18,
+   19,
+   20,
+   21,
+   23,
+   29,
+   30,
+   34,
+   41
+  ],
+  [
+   [
+    7,
+    1
+   ],
+   [
+    8,
+    1
+   ],
+   [
+    9,
+    1
+   ],
+   [
+    10,
+    1
+   ],
+   [
+    11,
+    1
+   ],
+   [
+    12,
+    1
+   ],
+   [
+    15,
+    3
+   ],
+   [
+    16,
+    3
+   ],
+   [
+    22,
+    10
+   ]
+  ]
+ ],
+ "evidence": {
+  "fpga/usrp3/lib/gpif2/gpif2_error_checker.v": "gate_xfer",
+  "fpga/usrp3/lib/fifo/axi_packet_gate.v": "addr_fifo|afifo_|rd_en|wr_addr|RAM_TYPE",
+  "fpga/usrp3/lib/fifo/axi_fifo.v": "axi_fifo_flop2|SIZE == 1",
+  "fpga/usrp3/lib/fifo/axi_fifo_flop2.v": "i_tvalid_temp|o_tvalid|i_tready",
+  "fpga/usrp3/lib/control/ram_2port_impl.vh": "NO-CHANGE|dob_r|enb"
+ }
+}

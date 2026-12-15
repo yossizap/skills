@@ -1,0 +1,1 @@
+Keep the scope of negative claims exact. “We did not test Bluetooth” leaves Wi-Fi unknown. Say “no other transport was tested” only when the evidence excludes every alternative.

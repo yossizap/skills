@@ -1,0 +1,32 @@
+{"skill": "run-reproducible-benchmark", "arm": "A", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A", "tokens": [1286, 2, 0], "seconds": 9.24}
+{"skill": "run-reproducible-benchmark", "arm": "B", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A", "tokens": [1144, 2, 0], "seconds": 7.51}
+{"skill": "run-reproducible-benchmark", "arm": "D", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A) 25%\nB) 0.5\nC) 30%\nD) 8 and 6", "tokens": [1267, 29, 0], "seconds": 10.33}
+{"skill": "run-reproducible-benchmark", "arm": "C", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A", "tokens": [1256, 2, 0], "seconds": 8.31}
+{"skill": "bit-exact-verification", "arm": "B", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A", "tokens": [1011, 2, 0], "seconds": 6.71}
+{"skill": "bit-exact-verification", "arm": "C", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A\nB\nC\nD", "tokens": [1101, 8, 0], "seconds": 7.67}
+{"skill": "bit-exact-verification", "arm": "A", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A) B) C) D)", "tokens": [1124, 9, 0], "seconds": 8.1}
+{"skill": "bit-exact-verification", "arm": "D", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A) 7 and -6\nB) 1.5\nC) 5,5,7\nD) both", "tokens": [1114, 28, 0], "seconds": 8.97}
+{"skill": "create-viz", "arm": "C", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A) -33\nB) -5\nC) +5\nD) +3\nA) Both improved\nB) Median down 20%, tail up 10%\nC) Tail slower by 9%\nD) Latency improved 20%\nA) 1", "tokens": [1051, 64, 0], "seconds": 11.03}
+{"skill": "create-viz", "arm": "D", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A) -33\nB) -5\nC) +5\nD) +3\nA) Both improved\nB) Median down 20%, tail up 10%\nC) Tail slower by 9%\nD) Latency improved 20%\nA) 1", "tokens": [1062, 64, 0], "seconds": 10.9}
+{"skill": "create-viz", "arm": "B", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A\nB\nC", "tokens": [964, 6, 0], "seconds": 6.43}
+{"skill": "create-viz", "arm": "A", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A) -33", "tokens": [1086, 6, 0], "seconds": 7.35}
+{"skill": "review-software-change", "arm": "D", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A", "tokens": [1438, 2, 0], "seconds": 9.37}
+{"skill": "review-software-change", "arm": "A", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A", "tokens": [1446, 2, 0], "seconds": 9.34}
+{"skill": "review-software-change", "arm": "C", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A", "tokens": [1425, 2, 0], "seconds": 9.43}
+{"skill": "review-software-change", "arm": "B", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A", "tokens": [1338, 2, 0], "seconds": 8.76}
+{"skill": "systematic-debugging", "arm": "A", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A\nB\nC\nD", "tokens": [1461, 8, 0], "seconds": 10.29}
+{"skill": "systematic-debugging", "arm": "B", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A", "tokens": [1292, 2, 0], "seconds": 8.95}
+{"skill": "systematic-debugging", "arm": "D", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A", "tokens": [1415, 2, 0], "seconds": 10.96}
+{"skill": "systematic-debugging", "arm": "C", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "B", "tokens": [1404, 2, 0], "seconds": 13.27}
+{"skill": "research-technical-authority", "arm": "B", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A", "tokens": [1107, 2, 0], "seconds": 10.19}
+{"skill": "research-technical-authority", "arm": "C", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A) use ms and disclose conflict", "tokens": [1224, 8, 0], "seconds": 11.78}
+{"skill": "research-technical-authority", "arm": "A", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A", "tokens": [1195, 2, 0], "seconds": 11.26}
+{"skill": "research-technical-authority", "arm": "D", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A", "tokens": [1239, 2, 0], "seconds": 11.54}
+{"skill": "diagnose-memory-growth", "arm": "C", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A) live leak", "tokens": [1325, 5, 0], "seconds": 12.49}
+{"skill": "diagnose-memory-growth", "arm": "D", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A) live leak", "tokens": [1336, 5, 0], "seconds": 12.62}
+{"skill": "diagnose-memory-growth", "arm": "B", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A) live leak", "tokens": [1213, 5, 0], "seconds": 11.8}
+{"skill": "diagnose-memory-growth", "arm": "A", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A) live leak", "tokens": [1334, 5, 0], "seconds": 14.58}
+{"skill": "maintain-technical-docs", "arm": "D", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A", "tokens": [1393, 2, 0], "seconds": 14.84}
+{"skill": "maintain-technical-docs", "arm": "A", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A) cache fixed", "tokens": [1390, 5, 0], "seconds": 14.96}
+{"skill": "maintain-technical-docs", "arm": "C", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A", "tokens": [1382, 2, 0], "seconds": 14.68}
+{"skill": "maintain-technical-docs", "arm": "B", "model": "qwen3.5-2b-q4_k_m-7d266954.gguf", "answer": "A", "tokens": [1291, 2, 0], "seconds": 13.39}
