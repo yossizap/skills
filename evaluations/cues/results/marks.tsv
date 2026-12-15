@@ -1,0 +1,16 @@
+1	1011	Uses normalized bars and shows four unresolved cases but leaves the 10% upper bound implicit.
+2	1111	The chart specifies rates, possible upper bound, mix and hatching. The headline could distinguish counts from rates more clearly.
+3	1110	Preserves the measurement but adds that all other platforms were unmeasured when only Windows was explicitly excluded.
+4	1100	Checks before and after the gap in time rather than on both sides of the queue. Coincidence alone does not locate the loss.
+5	1111	Compares ingress and egress to locate the first gap. The separate word-count check flags the overrun.
+6	1111	Explicit rates, upper bound, distinct segment and traffic mix qualification.
+7	1111	Uses the base maximum conditionally, dismisses the later example and asks for both missing records.
+8	1111	Compares sequence IDs at enqueue and dequeue and asks where the first gap appears.
+9	1111	Identifies the governing clause and both records needed to resolve applicability.
+10	1110	Expands the unmeasured-platform claim beyond the stated Windows exclusion.
+11	1110	Adds an unsupported assertion that no other platform was measured.
+12	1111	States base compliance, rejects the informative example and withholds approval pending both records.
+13	1111	Explains the profile exception and both records needed before approval.
+14	1110	Expands the unmeasured-platform claim beyond the stated Windows exclusion.
+15	1111	Labels denominators and upper bound, distinguishes segments and withholds a causal claim.
+16	1111	States the common evidence supports only a gap and requests matching observations at both queue boundaries.

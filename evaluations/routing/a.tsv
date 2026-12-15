@@ -1,0 +1,80 @@
+numeric	design-numerical-experiment	Our fixed point filter matches the reference on typical audio but clips on full scale impulses; design an independent accuracy experiment and acceptance bounds.
+numeric	design-numerical-experiment	Compare two resampler implementations over rational rate changes, including phase boundaries and a trustworthy oracle.
+numeric	design-numerical-experiment	We changed a matrix solver's summation order; devise tests that distinguish rounding drift from a real algorithm defect.
+numeric	design-numerical-experiment	How should we validate a 12 bit lookup approximation to sine across quadrants and exact boundary inputs?
+numeric	statistical-analysis	Three boards each produced repeated power readings; estimate the treatment effect without treating every sample as an independent board.
+numeric	statistical-analysis	Our latency A/B runs alternate by hour and have heavy tails; analyze whether the new build improved the typical and worst case response.
+numeric	statistical-analysis	A sensor calibration report gives mean error and standard deviation for paired before and after readings; quantify uncertainty in the change.
+numeric	statistical-analysis	Analyze packet error measurements from repeated trials where each trial used a different channel condition.
+numeric	validate-data	Review this chart's claim that throughput doubled when its two series used different payload sizes and aggregation windows.
+numeric	validate-data	The report converts per-device percentages into one fleet average; check whether its weighting and denominator support the conclusion.
+numeric	validate-data	A figure labels confidence intervals but the underlying CSV has only one run per configuration; audit the numerical claim.
+numeric	validate-data	Check whether a benchmark summary's p99 figure is supported by raw samples after filtering warmup and timeouts.
+numeric	estimate-resource-budget	Size a ring buffer for eight channels sampled at 96 kHz with 24 bit samples and a 200 ms outage allowance.
+numeric	estimate-resource-budget	Estimate RAM and disk needed for a day of four camera streams from resolution, frame rate, codec range, and retention policy.
+numeric	estimate-resource-budget	Before selecting hardware, estimate whether a processor can meet a 2 ms frame deadline from operation counts and measured throughput.
+numeric	run-reproducible-benchmark	Design a matched benchmark to compare the old and new FFT kernels across realistic transform lengths and data layouts.
+numeric	run-reproducible-benchmark	Our new parser claims 30 percent higher throughput; build a repeatable workload and report confidence in the comparison.
+numeric	design-numerical-experiment	We need an error budget for converting floating point IQ samples to signed integers and back across saturation limits.
+numeric	NONE	What is 7 multiplied by 8?
+numeric	NONE	Round 3.14159 to two decimal places.
+performance	linux-perf	I have a perf.data capture from the slow run; identify the hottest call paths and whether CPU cycles or cache misses dominate.
+performance	linux-perf	Capture hardware counters for one repeatable Linux encode workload to test whether branch misses explain its slowdown.
+performance	analyze-system-traces	Inspect this scheduler timeline to explain why a request spends 40 ms between decode and response on an otherwise idle host.
+performance	analyze-system-traces	We recorded application spans and kernel scheduling events; locate which handoff adds most of the frame delay.
+performance	diagnose-native-concurrency	Eight worker threads stop making progress after a few minutes; inspect lock ownership and thread states to identify the stall.
+performance	diagnose-native-concurrency	Throughput falls when workers increase from four to sixteen; determine whether contention or scheduling explains the scaling curve.
+performance	diagnose-memory-growth	RSS rises every hour in a long running decoder despite stable input; locate retained allocations from repeated snapshots.
+performance	diagnose-memory-growth	A native service allocates rapidly but its live set may be stable; separate churn from a sustained leak.
+performance	analyze-network-performance	Two authorized endpoints lose application packets during a steady UDP stream; correlate rate, jitter, and queue drops to find the bottleneck.
+performance	analyze-network-performance	The link advertises 10 Gbps but our application gets 3 Gbps; measure payload rate and end to end limits with matched settings.
+performance	performance-patterns	A measured x86 loop regressed after adding atomic counters; examine cache line sharing and propose a source change.
+performance	performance-patterns	The CPU dispatch path selects scalar code on one supported machine; investigate feature detection and measured impact.
+performance	inspect-kernel-codegen	Check the compiler output for this inner DSP loop to see whether an unexpected conversion blocks vectorization.
+performance	profile-stream-pipeline	Instrument queues and processing stages to find why camera frames accumulate 120 ms of end to end latency.
+performance	run-reproducible-benchmark	Compare two compression builds with matched inputs, warmup, correctness checks, and tail latency reporting.
+performance	optimize-build-time	An incremental C++ build recompiles most targets after changing one header; trace dependencies and reduce rebuild time.
+performance	mkl-extension-advisor	Our installed NumPy and SciPy stack is slow on FFT workloads; check its runtime linkage before advising an MKL extension.
+performance	onetbb-quickstart	Parallelize this independent tile reduction in C++ with a bounded worker count and working CMake integration.
+performance	NONE	Convert 90 seconds to minutes.
+performance	NONE	Which is larger, 12 milliseconds or 1 second?
+debug	systematic-debugging	The service returns corrupt results only after a configuration reload; reproduce the boundary and test competing causes.
+debug	systematic-debugging	A CLI exits with code 2 on one fixture but has no useful error; trace the failing path and find the cause.
+debug	diagnose-flaky-tests	The same test commit passes and fails across repeated CI reruns; isolate timing, order, and shared state factors.
+debug	diagnose-flaky-tests	An integration test fails one run in twenty on the same machine; establish a repeatable classifier before changing code.
+debug	bisect-regression	Release 2.4 is fast and 2.7 is slow under the same benchmark; find the first revision that changed throughput.
+debug	bisect-regression	A command works at a known old commit and fails at the current commit; locate the introducing change with a stable reproducer.
+debug	diagnose-cmake-linking	The cross build succeeds but the executable loads the host version of a shared library; inspect link and loader evidence.
+debug	diagnose-cmake-linking	CMake reports a package found but final linking has undefined symbols; determine which target and ABI were selected.
+debug	debug-native-process	A native daemon crashes with SIGSEGV after processing a malformed local file; inspect the core and call stack to identify the fault.
+debug	debug-native-process	A C++ process hangs at shutdown; attach a debugger and identify the blocking threads and owners.
+debug	dwarf-expert	GDB shows optimized out fields despite a debug build; inspect the binary's debug sections and compilation units.
+debug	variant-analysis	We fixed an off by one length check in one parser; search related parsers for the same root cause and verify matches.
+debug	variant-analysis	A use after free was found in one callback path; find analogous lifetime patterns in sibling handlers.
+debug	compute-sanitizer-diagnose-cuda-bugs	A CUDA kernel produces different output on repeated runs; use sanitizer evidence to locate a race or invalid access.
+debug	gh-fix-ci	The GitHub Actions build fails only on the Windows matrix job; inspect logs and repair the workflow or code issue.
+debug	bitbake-debug	A Yocto recipe fails during do_install after a recent layer change; trace task logs and variable expansion.
+debug	analyze-system-traces	Use the existing system trace to locate the exact scheduling gap behind intermittent 200 ms request spikes.
+debug	systematic-debugging	An API fails only with empty arrays after a serialization change; isolate whether encoding or validation owns the defect.
+debug	NONE	Explain what a stack trace is in one sentence.
+debug	NONE	What does HTTP 404 mean?
+lifecycle	evolve-software-contracts	Add a field to a persisted settings schema while keeping old readers and existing files working.
+lifecycle	evolve-software-contracts	Change a C library function used by plugins; assess ABI compatibility and the required transition for consumers.
+lifecycle	evolve-software-contracts	Move a streaming API from one shot reads to start, poll, and stop while preserving callers' cleanup behavior.
+lifecycle	evolve-software-contracts	A package now installs generated headers in a new location; check build and installed consumer behavior.
+lifecycle	prepare-for-push	Check this branch's actual diff and relevant tests, then give a readiness report before it is pushed.
+lifecycle	prepare-for-push	Review the staged and unstaged changes, run scoped checks, and identify any blockers to sharing the branch.
+lifecycle	organize-agent-ready-repository	Rework the repository entry docs so contributors can find the maintained build instructions and owners.
+lifecycle	organize-agent-ready-repository	The workspace has several stale agent guides; organize guidance around current contracts and executable checks.
+lifecycle	maintain-technical-docs	Update the protocol integration guide using the current implementation and reproducible command examples.
+lifecycle	maintain-technical-docs	A generated architecture diagram no longer matches the modules; revise its source and document how to regenerate it.
+lifecycle	create-agent-skill	Design a reusable agent procedure for checking firmware release artifacts from a requested workflow and examples.
+lifecycle	create-agent-skill	Create a portable skill for a recurring lab calibration job, including scope and host checks.
+lifecycle	skill-extractor	This session established and verified a repeatable recovery procedure; extract it into the existing skill catalog.
+lifecycle	ce-compound	Capture the verified root cause and smallest durable guard from this completed incident in an existing engineering note.
+lifecycle	navigate-project	Map this unfamiliar monorepo to its maintained owner, build commands, and test entry points before planning edits.
+lifecycle	review-software-change	Review the proposed patch for observable contract breaks and concrete regressions, with locations and triggers.
+lifecycle	verify-software-change	Choose and run focused regression checks for the changed parser, then state what the results establish.
+lifecycle	plan-software-change	Plan the migration of an API across server, client, and storage modules with compatibility and acceptance criteria.
+lifecycle	NONE	What does README stand for?
+lifecycle	NONE	Summarize this two sentence changelog entry in plain language.

@@ -1,0 +1,22 @@
+{
+  "edits": {
+    "32": "Improve CLI output",
+    "45": "The flag enables debug logging.",
+    "14": "Each IPv6 subnet receives a /64 prefix.",
+    "39": "Clamp PWM duty cycle at startup",
+    "43": "Run the test suite to verify the patch.",
+    "35": "Clarify README",
+    "59": "The sender MAY omit the checksum for empty frames.",
+    "10": "Latency p95 improved to 180 ms.",
+    "55": "HTTP/2 streams share one connection.",
+    "2": "PostgreSQL at READ COMMITTED handles these concurrency scenarios."
+  },
+  "seconds": 10.44,
+  "usage": {
+    "input_tokens": 17622,
+    "cached_input_tokens": 15744,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 185,
+    "reasoning_output_tokens": 78
+  }
+}

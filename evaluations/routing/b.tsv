@@ -1,0 +1,80 @@
+verification	verify-software-change	I changed how the cache chooses an eviction victim; run the smallest regression checks that cover stale reads and explain what they prove.
+verification	verify-software-change	The patch changes retry timing after a transient database error. Identify and run focused checks for the affected contract before I merge it.
+verification	verify-software-change	A serializer now omits absent optional fields. Check compatibility with the existing fixtures and report any coverage gap.
+verification	verify-software-change	The command parser accepts an additional flag. Verify both the new flag and the old error behavior with proportionate tests.
+verification	review-software-change	Review this proposed change to the pagination cursor; find a concrete request sequence that would skip or repeat records.
+verification	review-software-change	Inspect the diff for a file upload limit change and report any reachable regression with its triggering input.
+verification	property-based-testing	Our interval merge function passes examples, but I want generated cases driven by invariants such as idempotence and sorted non-overlap.
+verification	property-based-testing	Design generated tests for a reversible path encoding API, including Unicode and delimiter edge cases.
+verification	mutation-testing	Several assertions pass even after we deliberately weaken a validation branch. Analyze targeted mutants to locate missing behavior checks.
+verification	mutation-testing	We ran mutants against the date parser and got many survivors. Separate equivalent cases from real assertion gaps using the actual test behavior.
+verification	validate-standard	Check our HTTP field parser against the relevant RFC clauses, with the exact conformance claim and counterexamples.
+verification	validate-standard	The implementation claims to follow a specified IEEE rounding rule. Compare its edge cases to the normative text and state the evidence limit.
+verification	validate-formal-property	For the queue controller, state a bounded no-duplicate-delivery property and examine whether the checker result establishes it.
+verification	validate-formal-property	A state machine claims every accepted request eventually receives a response. Scope the fairness assumptions and inspect a model counterexample.
+verification	bit-exact-verification	The FPGA multiplier output differs by one least significant bit at negative saturation. Compare against an independent fixed-point oracle cycle by cycle.
+verification	bit-exact-verification	Verify that the pipelined rounding block emits the specified signed integer for every corner vector, accounting for latency.
+verification	validate-data	The dashboard says latency improved 40 percent, but the chart mixes per-host medians and request counts. Audit the calculation and claim.
+verification	validate-data	Review this experiment summary for missing samples and uncertainty before the team cites its throughput gain.
+verification	NONE	What does the word verification mean in this paragraph?
+verification	NONE	Please alphabetize these three labels: passed, pending, failed.
+knowledge	ce-compound	We confirmed that a generated header must be refreshed before the release build. Record this verified lesson in the existing contributor guidance.
+knowledge	ce-compound	The incident uncovered a repeatable configuration trap, and the fix is validated. Preserve the short lesson in the closest maintained runbook.
+knowledge	skill-extractor	This session established a repeatable trace triage procedure with commands and known failure modes. Turn that verified procedure into reusable agent guidance.
+knowledge	skill-extractor	After the completed migration, distill the tested rollback steps and decision points into the existing reusable workflow.
+knowledge	create-agent-skill	Create a portable agent workflow for rotating local test certificates, including when to invoke it and how to check success.
+knowledge	create-agent-skill	We need a new reusable procedure for checking API schema compatibility across releases; design the agent instructions and supporting references.
+knowledge	maintain-technical-docs	Update the public setup guide to match the current build flags and show the source of each required environment variable.
+knowledge	maintain-technical-docs	Audit the architecture guide against the maintained service boundaries and repair outdated diagrams and links.
+knowledge	organize-agent-ready-repository	New contributors cannot tell which directory owns the release process. Rework the repository entry points so owner, contract, and checks are findable.
+knowledge	organize-agent-ready-repository	The root instructions point agents at stale examples while maintained examples live under packages. Reorganize the guidance and paths.
+knowledge	derive-review-guidelines	Review recurring comments across merged pull requests and propose only rules that still match current code.
+knowledge	derive-review-guidelines	Our merge-request history repeatedly flags one API misuse. Derive a concise review guideline and validate it against recent diffs.
+knowledge	navigate-project	Find the maintained component that owns session expiry and the commands its contributors use to test it.
+knowledge	navigate-project	I inherited this repository; identify the actual release entry point and its authoritative build procedure.
+knowledge	plan-software-change	Plan the changes needed to move a shared configuration key across three packages, including dependencies and observable acceptance criteria.
+knowledge	plan-software-change	Before editing, map the contract and verification path for replacing the old event schema across producers and consumers.
+knowledge	prepare-for-push	Check this local branch for accidental artifacts, unresolved conflicts, and required repository checks before it is pushed.
+knowledge	prepare-for-push	Prepare my patch series for submission by checking the diff, generated files, and relevant pre-push gates.
+knowledge	NONE	What is a synonym for knowledge?
+knowledge	NONE	Sort these notebook titles by length: Notes, Guide, Reference.
+office	docx	Repair the heading styles and table layout in this DOCX so reviewers can edit the report in Word.
+office	docx	Create an editable Word document from this approved text with a cover page, numbered sections, and a revision table.
+office	pptx	Build an editable PowerPoint deck from the supplied briefing, preserving speaker notes and chart labels.
+office	pptx	Fix the slide master and clipped captions in this PPTX while keeping the presentation editable.
+office	xlsx	Create an Excel workbook that calculates monthly totals from the provided rows and keeps formulas visible for audit.
+office	xlsx	Repair broken named ranges and formula references in the budget workbook, then check the calculated totals.
+office	pdf	Extract tables from the supplied PDF into a structured report and flag cells whose layout makes them ambiguous.
+office	pdf	Generate a print-ready PDF from the finalized one-page notice and inspect the rendered margins.
+office	drawio	Create an editable Draw.io diagram of the service dependencies and label the data flow arrows.
+office	drawio	Update the existing Draw.io network diagram to reflect the new gateway and preserve its editable shapes.
+office	drawio-to-visio	Convert this editable Draw.io process chart to Visio and check whether connectors and labels survive.
+office	openslides	Revise the native OpenSlides deck source so the agenda and speaker notes match the event program.
+office	create-viz	Plot the measured temperature series with units and uncertainty bands for a research figure we can export.
+office	create-viz	Make a reproducible scatter plot of the supplied observations with readable axes and an appropriate color scale.
+office	statistical-analysis	Estimate the treatment effect from the trial table, account for clustered observations, and explain uncertainty.
+office	statistical-analysis	Compare the two sampled groups with an appropriate interval estimate and state what the study design supports.
+office	review-measurement-view	Review the live spectrum display for misleading scaling, stale readings, and operator decisions it needs to support.
+office	review-measurement-view	Assess whether the instrument dashboard makes dropped samples and calibration state visible during a run.
+office	NONE	What is the plural of office?
+office	NONE	Turn this sentence into title case: quarterly planning notes.
+boundaries	debug-native-process	The source and debug symbols are available, but the service hangs after shutdown. Attach a debugger and identify the blocking thread.
+boundaries	debug-native-process	A locally built executable crashes only on malformed input. Use its symbols and a debugger to locate the failing call path.
+boundaries	reverse-engineer-anything	We only have a vendor executable and need to understand which file format it accepts. Inspect the shipped artifact and observed behavior.
+boundaries	reverse-engineer-anything	The source is unavailable for this old utility. Trace its input handling from the binary and describe the evidence behind the inferred format.
+boundaries	emulate-binary-function	A firmware routine is available only as machine code; emulate it on controlled sample buffers to characterize its output.
+boundaries	emulate-binary-function	We isolated a binary-only checksum routine. Run bounded emulation with test vectors to infer its input and output behavior.
+boundaries	use-angr-analysis	The stripped helper has many branches around a validation condition. Use symbolic analysis to find a satisfying local input under explicit constraints.
+boundaries	use-angr-analysis	Explore reachable states of this binary-only parser routine with a symbolic model and check any candidate against execution.
+boundaries	cli-creator	We need a local command for converting fixture files, with flags and exit codes suitable for shell scripts.
+boundaries	cli-creator	Build a small command-line interface around the existing report generator for developers running it locally.
+boundaries	mcp-builder	Expose the internal read-only catalog lookup as a tool server with a compact schema and clear error responses.
+boundaries	mcp-builder	Design an MCP server for the existing database inspector so an agent can request narrow, authorized queries.
+boundaries	create-agent-skill	Document a recurring manual release checklist as a reusable agent procedure; no new executable interface is needed.
+boundaries	create-agent-skill	Turn the maintained troubleshooting sequence into a skill that tells agents when to stop and what evidence to record.
+boundaries	create-mcp-app	Create an interactive view embedded in the MCP host for browsing the returned diagnostic timeline.
+boundaries	create-mcp-app	The tool server already returns records; add an embedded interactive panel so users can filter them in the host.
+boundaries	execute-stateful-tools	Use the existing deployment service tools to inspect the current staging rollout and its event history.
+boundaries	execute-stateful-tools	Operate the connected inventory service to update the approved item status and verify the resulting state.
+boundaries	NONE	Expand the abbreviation CLI in one sentence.
+boundaries	NONE	Alphabetize these words: command, connector, checklist.

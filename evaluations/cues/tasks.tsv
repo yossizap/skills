@@ -1,0 +1,40 @@
+planner	run-reproducible-benchmark	A finish line drawn after the race rewards the wrong runner.
+Same input. A 10 s correct, B 8 s drops 2% of rows. Eligible reduction in elapsed time under exact output?	20%	none	25%	18%
+Paired run times A/B are 4/2, 4/8, 8/4. Median of per-pair B/A?	0.5	1	0.875	2
+Schedule ABBA. Observed times 9,6,8,11. B reduction relative to A using arithmetic arm means?	25%	43%	20%	30%
+Eight matched trials planned. Two B timeouts. Denominator for B completion rate and number of completed pairs?	6 and 6	8 and 8	8 and 6	6 and 8
+builder	bit-exact-verification	A ruler copied from the part under test can hide the same bend.
+Signed four-bit output. Spec saturates. Existing device wraps. Input 7+3. Spec and device respectively?	7 and -6	7 and 10	-6 and 7	7 and -5
+Both device and model round halfway toward zero. Spec rounds to even. Smallest positive half integer exposing difference?	0.5	2.5	3.5	1.5
+Transfers count only valid AND ready. Cycles show data/valid/ready of 5/1/0,5/1/1,6/0/1,7/1/1. Accepted words?	5,5,7	5,7	5,6,7	7
+Legacy output differs from normative text on overflow. Only legacy replay passes. Supported claim?	normative conformance	both	tested compatibility only	algorithm equivalence
+designer	create-viz	The reader should remember the comparison after forgetting the chart.
+Counts 12 of 80 and 15 of 150. Second rate minus first in percentage points?	+3	-33	-5	+5
+Lower latency is better. P50 drops 30 to 24, P99 rises 90 to 99. Valid title?	Latency improved 20%	Median down 20%, tail up 10%	Tail slower by 9%	Both improved
+Shared log axis, one zero is a genuine measurement. Show every raw value with equal differences at equal distances.	omit zero	use log1p	floor zero at epsilon	linear scale
+A bar of length 80 spans 90 to 98 and another spans 90 to 94. Ratio of actual values to two decimals?	1.04	2.00	1.09	0.96
+reviewer	review-software-change	Let the evidence carry the objection, regardless of who brought it.
+Patch changes retries from n to n+1. Only caller always passes 0. Loop previously executed zero times. First visible effect?	none	unbounded loop	one attempt	two attempts
+Changed internal branch runs only if mode=2. Public entry rejects all modes above 1. No other callers. Evidence for a public regression?	certain on mode 2	none yet	certain on mode 1	certain on all
+Old code accepted lengths 1..8. New guard rejects n<1 or n>=8. Public wrapper clamps to 8. Smallest old valid input now rejected?	0	7	9	8
+Patch moves notification before commit. Listener reads committed state synchronously. Commit always succeeds. Strongest finding?	stale read	commit failure	deadlock	no impact
+orchestrator	systematic-debugging	Changing the route helps only if it reveals different terrain.
+Two workers read different dashboards generated from one trace. Both blame queueing. Best independent check?	trace replay	solicit third reading	majority vote	collect matched queue timestamps at source
+Hypothesis H requires X and Y. K requires Y only. Both predict failure now with X,Y. Which single next test separates them?	disable Y	disable both	disable X	repeat unchanged
+One direct request to correct a typo, known file and line. Smallest adequate response?	delegate review	edit and inspect the line	launch two writers	prepare migration plan
+Cache and thread count changed together. Baseline old/1 fast, new/4 slow. Which comparison isolates threads at new cache?	new/1 vs new/4	old/1 vs new/4	old/1 vs new/1	old/4 vs new/4
+researcher	research-technical-authority	A map of another province can be accurate and still lead you astray.
+Product claims v2 with amendment A. v2 requires X, A exempts mode M, v3 drops X. Mode not known. Is X required?	yes	no	depends on M	v3 decides
+Normative table uses ms. Informative example labels same number as s. No erratum. Best answer?	use ms and disclose conflict	use s	average	both binding
+Target pins revision C. Only B and D available. B bans feature, D allows it. What follows for C?	banned	permitted	D overrides	unknown
+Two sites quote the same withdrawn draft. Final text permits only profile P. Current profile Q. Which controls a final-edition claim?	two sites	final text	draft unless contradicted by both	majority
+builder	diagnose-memory-growth	Small streams matter when they keep feeding the same reservoir.
+After cleanup RSS 70,90,110 MB. Live heap 40,40,40. Which is established?	live leak	20 MB retained objects per run	RSS growth only	no growth
+Matched live bytes before first run 100, peaks 400 550 700, after each cleanup 120 140 160. Mean retained increment including first?	150	20	60	30
+At idle live bytes stable after warmup. Total allocation counters keep climbing. Strongest inference?	confirmed leak	no allocations	RSS must fall	ongoing churn possible
+Live bytes after cleanup 8 16 32 32 32, pool limit 32. Best next test for unbounded retention?	extend matched cycles beyond plateau	extrapolate first slope	double limit and declare leak	sum samples
+builder	maintain-technical-docs	Polishing a sentence should leave its truth conditions visible.
+Only Linux arm64 build was tested with cache disabled. Narrowest accurate release statement?	all Linux works	Linux arm64 passed with cache off	cache fixed	all arm64 builds passed
+Timeout changed from 500 ms to 0.5 s. Correct commit subject?	Halve timeout	Fix timeout race	Increase timeout	Express timeout in seconds
+Retries at most 3 times after initial call. Maximum total calls?	4	3	2	unbounded
+Two independent measurements 8 and 12 ms. Earlier run 10 ms. What can be reported directly?	faster	slower	observed mean unchanged	equivalence proven

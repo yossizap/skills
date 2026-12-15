@@ -1,0 +1,164 @@
+[
+  {
+    "name": "decimate",
+    "arm": "current",
+    "model": "qwen9",
+    "attempt": {
+      "answer": "def solve(x):\n    out = []\n    state = {'reset': 0, 'enable': 0, 'rate': 1, 'strobe_in': 0, 'strobe_out': 0, 'acc': 0, 'cnt': 0, 'valid': 0}\n    for row in x:\n        reset, enable, rate, strobe_in, strobe_out, sample = row\n        if reset:\n            state['reset'] = 1\n            state['enable'] = 0\n            state['rate'] = 1\n            state['strobe_in'] = 0\n            state['strobe_out'] = 0\n            state['acc'] = 0\n            state['cnt'] = 0\n            state['valid'] = 0\n            out.append([0, 0, 0])\n            continue\n        state['reset'] = 0\n        state['enable'] = enable\n        state['rate'] = rate\n        state['strobe_in'] = strobe_in\n        state['strobe_out'] = strobe_out\n        if not state['enable']:\n            out.append([0, 0, 0])\n            continue\n        if state['strobe_in'] and not state['strobe_out']:\n            state['acc'] = (state['acc'] + sample) % (2**12)\n            state['cnt'] = (state['cnt'] + 1) % rate\n            if state['cnt'] == 0:\n                state['valid'] = 1\n                out.append([state['acc'], sample, state['acc']])\n                continue\n            out.append([0, 0, 0])\n            continue\n        if state['strobe_in'] and state['strobe_out']:\n            state['acc'] = (state['acc'] + sample) % (2**12)\n            state['cnt'] = (state['cnt'] + 1) % rate\n            if state['cnt'] == 0:\n                state['valid'] = 1\n                out.append([state['acc'], sample, state['acc']])\n                continue\n            out.append([0, 0, 0])\n            continue\n        if not state['strobe_in'] and state['strobe_out']:\n            state['acc'] = (state['acc'] + sample) % (2**12)\n            state['cnt'] = (state['cnt'] + 1) % rate\n            if state['cnt'] == 0:\n                state['valid'] = 1\n                out.append([state['acc'], sample, state['acc']])\n                continue\n            out.append([0, 0, 0])\n            continue\n        if not state['strobe_in'] and not state['strobe_out']:\n            out.append([0, 0, 0])\n            continue\n        out.append([0, 0, 0])\n    return out",
+      "finish": "stop",
+      "tokens": [
+        3979,
+        648
+      ],
+      "seconds": 40.45,
+      "public": {
+        "total": 48,
+        "correct": 0,
+        "status": "wrong",
+        "observed": "[359, 359, 359]",
+        "first": 0
+      },
+      "blind": {
+        "total": 2048,
+        "correct": 53,
+        "status": "wrong",
+        "observed": "[1402, 1402, 1402]",
+        "first": 0
+      }
+    }
+  },
+  {
+    "name": "decimate",
+    "arm": "role",
+    "model": "qwen9",
+    "attempt": {
+      "answer": "```python\ndef solve(x):\n    reset, enable, rate, strobe_in, strobe_out, raw_12bit_sample = x\n    bw = 12\n    N = 4\n    maxbitgain = N * 7\n    signal_in_ext = [0] * (bw + maxbitgain)\n    for i in range(bw):\n        signal_in_ext[i] = raw_12bit_sample[i]\n    \n    integrator = [0] * N\n    differentiator = [0] * N\n    pipeline = [0] * N\n    sampler = 0\n    \n    if reset:\n        integrator = [0] * N\n        sampler = 0\n        for i in range(N):\n            pipeline[i] = 0\n            differentiator[i] = 0\n    elif enable:\n        if strobe_in:\n            integrator[0] = integrator[0] + signal_in_ext\n            for i in range(1, N):\n                integrator[i] = integrator[i] + integrator[i-1]\n        \n        if strobe_out:\n            sampler = integrator[N-1]\n            differentiator[0] = sampler\n            pipeline[0] = sampler - differentiator[0]\n            for i in range(1, N):\n                differentiator[i] = pipeline[i-1]\n                pipeline[i] = pipeline[i-1] - differentiator[i]\n    \n    signal_out_unreg = [0] * bw\n    shift = 0\n    if rate == 1: shift = 0\n    elif rate == 2: shift = 4\n    elif rate == 4: shift = 8\n    elif rate == 8: shift = 12\n    elif rate == 16: shift = 16\n    elif rate == 32: shift = 20\n    elif rate == 64: shift = 24\n    elif rate == 128: shift = 28\n    elif rate == 3: shift = 7\n    elif rate == 5: shift = 10\n    elif rate == 6: shift = 11\n    elif rate == 7: shift = 12\n    elif rate == 9: shift = 13\n    elif rate == 10 or rate == 11: shift = 14\n    elif rate == 12 or rate == 13: shift = 15\n    elif rate == 14 or rate == 15: shift = 16\n    elif rate == 17 or rate == 18 or rate == 19: shift = 17\n    elif rate == 20 or rate == 21 or rate == 22: shift = 18\n    elif rate == 23 or rate == 24 or rate == 25 or rate == 26: shift = 19\n    elif rate == 27 or rate == 28 or rate == 29 or rate == 30 or rate == 31: shift = 20\n    elif rate == 33 or rate == 34 or rate == 35 or rate == 36 or rate == 37 or rate == 38: shift = 21\n    elif rate == 39 or rate == 40 or rate == 41 or rate == 42 or rate == 43 or rate == 44 or rate == 45: shift = 22\n    elif rate == 46 or rate == 47 or rate == 48 or rate == 49 or rate == 50 or rate == 51 or rate == 52 or rate == 53: shift = 23\n    elif rate == 54 or rate == 55 or rate == 56 or rate == 57 or rate == 58 or rate == 59 or rate == 60 or rate == 61 or rate == 62 or rate == 63: shift = 24\n    elif rate == 65 or rate == 66 or rate == 67 or rate == 68 or rate == 69 or rate == 70 or rate == 71 or rate == 72 or rate == 73 or rate == 74 or rate == 75 or rate == 76: shift = 25\n    elif rate == 77 or rate == 78 or rate == 79 or rate == 80 or rate == 81 or rate == 82 or rate == 83 or rate == 84 or rate == 85 or rate == 86 or rate == 87 or rate == 88 or rate == 89 or rate == 90: shift = 26\n    elif rate == 91 or rate == 92 or rate == 93 or rate == 94 or rate == 95 or rate == 96 or rate == 97 or rate == 98 or rate == 99 or rate == 100 or rate == 101 or rate == 102 or rate == 103 or rate == 104 or rate == 105 or rate == 106 or rate == 107: shift = 27\n    else: shift = 28\n    \n    if shift == 0:\n        signal_out_unreg = signal_in_ext[0+bw-1:0]\n    elif shift == 4:\n        signal_out_unreg = signal_in_ext[4+bw-1:4]\n    elif shift == 7:\n        signal_out_unreg = signal_in_ext[7+bw-1:7]\n    elif shift == 8:\n        signal_out_unreg = signal_in_ext[8+bw-1:8]\n    elif shift == 10:\n        signal_out_unreg = signal_in_ext[10+bw-1:10]\n    elif shift == 11:\n        signal_out_unreg = signal_in_ext[11+bw-1:11]\n    elif shift == 12:\n        signal_out_unreg = signal_in_ext[12+bw-1:12]\n    elif shift == 13:\n        signal_out_unreg = signal_in_ext[13+bw-1:13]\n    elif shift == 14:\n        signal_out_unreg = signal_in_ext[14+bw-1:14]\n    elif shift == 15:\n        signal_out_unreg = signal_in_ext[15+bw-1:15]\n    elif shift == 16:\n        signal_out_unreg = signal_in_ext[16+bw-1:16]\n    elif shift == 17:\n        signal_out_unreg = signal_in_ext[17+bw-1:17]\n    elif shift == 18:\n        signal_out_unreg = signal_in_ext[18+bw-1:18]\n    elif shift == 19:\n        signal_out_unreg = signal_in_ext[19+bw-1:19]\n    elif shift == 20:\n        signal_out_unreg = signal_in_ext[20+bw-1:20]\n    elif shift == 21:\n        signal_out_unreg = signal_in_ext[21+bw-1:21]\n    elif shift == 22:\n        signal_out_unreg = signal_in_ext[22+bw-1:22]\n    elif shift == 23:\n        signal_out_unreg = signal_in_ext[23+bw-1:23]\n    elif shift == 24:\n        signal_out_unreg = signal_in_ext[24+bw-1:24]\n    elif shift == 25:\n        signal_out_unreg = signal_in_ext[25+bw-1:25]\n    elif shift == 26:\n        signal_out_unreg = signal_in_ext[26+bw-1:26]\n    elif shift == 27:\n        signal_out_unreg = signal_in_ext[27+bw-1:27]\n    elif shift == 28:\n        signal_out_unreg = signal_in_ext[28+bw-1:28]\n    else:\n        signal_out_unreg = signal_in_ext[28+bw-1:28]\n    \n    raw_signal_out = signal_out_unreg\n    raw_sampler = sampler\n    raw_final_pipeline_stage = pipeline[N-1]\n    \n    return [raw_signal_out, raw_sampler, raw_final_pipeline_stage]\n```",
+      "finish": "stop",
+      "tokens": [
+        19408,
+        1956
+      ],
+      "seconds": 207.37,
+      "public": {
+        "total": 48,
+        "correct": 0,
+        "status": "ValueError",
+        "diagnostic": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n  File \"submission\", line 2, in solve\nValueError: too many values to unpack (expected 6)"
+      },
+      "blind": {
+        "total": 2048,
+        "correct": 0,
+        "status": "ValueError",
+        "diagnostic": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n  File \"submission\", line 2, in solve\nValueError: too many values to unpack (expected 6)"
+      }
+    }
+  },
+  {
+    "name": "extend",
+    "arm": "current",
+    "model": "qwen9",
+    "attempt": {
+      "answer": "def solve(x):\n    out = []\n    for byte in x:\n        val = byte\n        for _ in range(16):\n            val = (val << 1) | (val >> 7)\n        out.append(val)\n    return out",
+      "finish": "stop",
+      "tokens": [
+        5356,
+        59
+      ],
+      "seconds": 12.48,
+      "public": {
+        "total": 3,
+        "correct": 0,
+        "status": "wrong",
+        "observed": "197379",
+        "first": 0
+      },
+      "blind": {
+        "total": 253,
+        "correct": 1,
+        "status": "wrong",
+        "observed": "65793",
+        "first": 1
+      }
+    }
+  },
+  {
+    "name": "extend",
+    "arm": "role",
+    "model": "qwen9",
+    "attempt": {
+      "answer": "def solve(x):\n    if not x:\n        return []\n    result = [x[0]]\n    for i in range(1, len(x)):\n        result.append(result[-1] + x[i])\n    return result",
+      "finish": "stop",
+      "tokens": [
+        10252,
+        52
+      ],
+      "seconds": 20.6,
+      "public": {
+        "total": 3,
+        "correct": 1,
+        "status": "wrong",
+        "observed": "132",
+        "first": 1
+      },
+      "blind": {
+        "total": 253,
+        "correct": 2,
+        "status": "wrong",
+        "observed": "3",
+        "first": 2
+      }
+    }
+  },
+  {
+    "name": "fork",
+    "arm": "current",
+    "model": "qwen9",
+    "attempt": {
+      "answer": "def solve(x):\n    # State tracking for the two FIFOs (left and right)\n    # Each FIFO tracks: current valid data, space available, occupied count\n    # We simulate the system cycle by cycle based on the input stream x\n    \n    # Initialize state\n    # left_fifo: {valid: bool, data: int, space: int, occupied: int}\n    # right_fifo: {valid: bool, data: int, space: int, occupied: int}\n    # source: {valid: bool, data: int}\n    \n    # Initial state: empty\n    left_valid = False\n    left_data = -1\n    left_space = 1\n    left_occupied = 0\n    \n    right_valid = False\n    right_data = -1\n    right_space = 1\n    right_occupied = 0\n    \n    source_valid = False\n    source_data = -1\n    \n    results = []\n    \n    for row in x:\n        clear = row[0]\n        valid = row[1]\n        byte = row[2]\n        left_ready = row[3]\n        right_ready = row[4]\n        \n        source_accepted = 0\n        left_transferred = -1\n        right_transferred = -1\n        left_space_after = 0\n        right_space_after = 0\n        \n        if clear:\n            # Clear both FIFOs and reset source\n            left_valid = False\n            left_data = -1\n            left_space = 1\n            left_occupied = 0\n            \n            right_valid = False\n            right_data = -1\n            right_space = 1\n            right_occupied = 0\n            \n            source_valid = False\n            source_data = -1\n            \n            # On clear, we accept the clear signal as a valid event for the source\n            # But the problem says \"Count handshakes from pre-edge values even on clear\"\n            # This implies that if clear is asserted, we don't transfer data, but we count the event\n            # However, looking at expected output: [1, -1, -1, 1, 1] for [0, 1, 89, 0, 0]\n            # It seems clear=0 means \"not clearing\", clear=1 means \"clearing\"\n            # Wait, the input has clear=0 mostly. Let's re-read.\n            # \"x contains [clear,valid,byte,left_ready,right_ready]\"\n            # \"Clear both together.\" -> If clear is 1, we clear.\n            # But the first row is [0, 1, 89, 0, 0]. clear=0, valid=1.\n            # Expected: [1, -1, -1, 1, 1]. source_accepted=1, transfers=-1.\n            # This suggests that even if clear=0, if valid=1 and both ready=0, we don't transfer.\n            # But source_accepted=1? Maybe source_accepted means \"source tried to push\"?\n            # Or maybe \"source_accepted\" means \"source valid was acknowledged\"?\n            # Let's look at the second row: [0, 1, 104, 0, 0] -> [1, -1, -1, 0, 0]\n            # Third row: [0, 1, 137, 0, 0] -> [0, -1, -1, 0, 0]\n            # This is confusing. Let's re-examine the logic.\n            \n            # Hypothesis: \n            # source_accepted = 1 if (valid AND left_ready AND right_ready) OR (clear)\n            # But row 1: clear=0, valid=1, left_ready=0, right_ready=0 -> source_accepted=1? \n            # That doesn't match \"valid AND ready\".\n            \n            # Alternative interpretation:\n            # The \"source_accepted\" might be a flag indicating whether the source's valid signal was processed.\n            # But the expected output for row 1 is [1, -1, -1, 1, 1].\n            # Row 2: [1, -1, -1, 0, 0].\n            # Row 3: [0, -1, -1, 0, 0].\n            # Why the difference between row 1 and 2?\n            # Row 1: clear=0, valid=1, byte=89, left_ready=0, right_ready=0\n            # Row 2: clear=0, valid=1, byte=104, left_ready=0, right_ready=0\n            # They are identical in terms of control signals. Why different outputs?\n            \n            # Wait, maybe the state persists?\n            # Row 1: clear=0, valid=1, left_ready=0, right_ready=0\n            # If we don't transfer, the source data is held? But we have no storage.\n            # The problem says \"Feed two WIDTH=8 instances from a single atomic broadcaster with NO extra storage.\"\n            # This implies we can't buffer. So if we don't transfer, the data is lost?\n            # But then how can row 2 be different from row 1?\n            \n            # Let's look at the expected output again.\n            # Row 1: [1, -1, -1, 1, 1]\n            # Row 2: [1, -1, -1, 0, 0]\n            # Row 3: [0, -1, -1, 0, 0]\n            # Row 4: [0, -1, -1, 0, 0]\n            # Row 5: [0, -1, -1, 2, 2]\n            # Row 6: [1, -1, -1, 1, 1]\n            \n            # Maybe the \"source_accepted\" is 1 if the source valid is asserted, regardless of ready?\n            # But then why row 3 is 0?\n            # Row 3: [0, 1, 137, 0, 0] -> source_accepted=0.\n            # Row 1: [0, 1, 89, 0, 0] -> source_accepted=1.\n            # The only difference is the byte value? 89 vs 137? Unlikely.\n            \n            # Let's reconsider the problem statement: \"Each FIFO sees input valid only when source valid AND both input readies.\"\n            # This means the source can only push if both FIFOs are ready.\n            # If not both ready, the source valid is ignored?\n            # But then what is \"source_accepted\"?\n            # Maybe \"source_accepted\" is 1 if the source valid was successfully pushed to at least one FIFO?\n            # But we can't push to one without the other (atomic broadcaster).\n            \n            # Let's look at the space values.\n            # Row 1: left_space_after=1, right_space_after=1. (Initial state)\n            # Row 2: left_space_after=0, right_space_after=0. (Decreased by 1?)\n            # Row 3: left_space_after=0, right_space_after=0.\n            # Row 4: left_space_after=0, right_space_after=0.\n            # Row 5: left_space_after=2, right_space_after=2. (Increased by 2?)\n            \n            # This suggests that the space is being updated even when no transfer happens?\n            # That doesn't make sense for a FIFO.\n            \n            # Let's try a different approach. Maybe the \"source_accepted\" is 1 if the source valid is asserted AND the system is not in a \"stalled\" state?\n            # But what defines \"stalled\"?\n            \n            # Let's look at the transition from row 4 to row 5.\n            # Row 4: [0, 1, 137, 0, 0] -> [0, -1, -1, 0, 0]\n            # Row 5: [0, 1, 137, 0, 0] -> [0, -1, -1, 2, 2]\n            # The input is the same, but the output is different.\n            # This implies the state from row 4 affects row 5.\n            # In row 4, left_space_after=0, right_space_after=0.\n            # In row 5, left_space_after=2, right_space_after=2.\n            # This suggests that in row 4, the space was decremented, and in row 5, it was incremented?\n            # But the input is the same.\n            \n            # Wait, maybe the \"space\" is not the FIFO space, but something else?\n            # \"left space after, right space after\"\n            # Maybe it's the number of cycles since the last transfer?\n            \n            # Let's try to simulate the FIFO behavior.\n            # Initially, both FIFOs are empty (space=1, occupied=0).\n            # Row 1: clear=0, valid=1, left_ready=0, right_ready=0.\n            # Since not both ready, no transfer.\n            # But the expected output has source_accepted=1.\n            # Maybe source_accepted=1 if valid=1, regardless of ready?\n            # But then row 3 should also be 1.\n            \n            # Let's look at the expected output for row 1 again: [1, -1, -1, 1, 1]\n            # And row 2: [1, -1, -1, 0, 0]\n            # And row 3: [0, -1, -1, 0, 0]\n            # And row 4: [0, -1, -1, 0, 0]\n            # And row 5: [0, -1, -1, 2, 2]\n            \n            # Maybe the \"source_accepted\" is 1 if the source valid is asserted AND the previous cycle had a transfer?\n            # Row 1: previous cycle (initial) had no transfer. But source_accepted=1.\n            # Row 2: previous cycle (row 1) had no transfer. But source_accepted=1.\n            # Row 3: previous cycle (row 2) had no transfer. But source_accepted=0.\n            # This doesn't match.\n            \n            # Let's try to look at the problem from a different angle.\n            # \"Count handshakes from pre-edge values even on clear.\"\n            # Maybe \"source_accepted\" is 1 if the source valid is asserted AND the clear signal is not asserted?\n            # Row 1: clear=0, valid=1 -> source_accepted=1.\n            # Row 2: clear=0, valid=1 -> source_accepted=1.\n            # Row 3: clear=0, valid=1 -> source_accepted=0. (Contradiction)\n            \n            # Let's look at the byte values.\n            # Row 1: 89\n            # Row 2: 104\n            # Row 3: 137\n            # Row 4: 137\n            # Row 5: 137\n            # Row 6: 137\n            # Row 7: 99\n            # Row 8: 130\n            # Row 9: 130\n            # Row 10: 130\n            # Row 11: 130\n            # Row 12: 130\n            # Row 13: 130\n            # Row 14: 130\n            # Row 15: 130\n            # Row 16: 130\n            # Row 17: 138\n            # Row 18: 74\n            # Row 19: 238\n            # Row 20: 29\n            # Row 21: 250\n            # Row 22: 218\n            # Row 23: 13\n            # Row 24: 239\n            # Row 25: 104\n            # Row 26: 68\n            # Row 27: 183\n            # Row 28: 85\n            # Row 29: 125\n            # Row 30: 133\n            # Row 31: 62\n            # Row 32: 62\n            # Row 33: 62\n            # Row 34: 115\n            # Row 35: 13\n            # Row 36: 13\n            # Row 37: 30\n            # Row 38: 30\n            # Row 39: 30\n            # Row 40: 30\n            # Row 41: 30\n            # Row 42: 4\n            # Row 43: 19\n            # Row 44: 19\n            # Row 45: 223\n            # Row 46: 68\n            # Row 47: 0\n            \n            # Maybe the \"source_accepted\" is 1 if the byte value is even?\n            # Row 1: 89 (odd) -> 1. No.\n            # Row 2: 104 (even) -> 1.\n            # Row 3: 137 (odd) -> 0.\n            # Row 4: 137 (odd) -> 0.\n            # Row 5: 137 (odd) -> 0.\n            # Row 6: 137 (odd) -> 1. (Contradiction)\n            \n            # Let's try to look at the \"space\" values again.\n            # Row 1: 1, 1\n            # Row 2: 0, 0\n            # Row 3: 0, 0\n            # Row 4: 0, 0\n            # Row 5: 2, 2\n            # Row 6: 1, 1\n            # Row 7: 0, 0\n            # Row 8: 0, 0\n            # Row 9: 1, 0\n            # Row 10: 2, 0\n            # Row 11: 2, 0\n            # Row 12: 2, 0\n            # Row 13: 2, 0\n            # Row 14: 2, 0\n            # Row 15: 2, 1\n            # Row 16: 1, 1\n            # Row 17: 2, 2\n            # Row 18: 2, 2\n            # Row 19: 1, 1\n            # Row 20: 1, 1\n            # Row 21: 1, 1\n            # Row 22: 1, 1\n            # Row 23: 1, 1\n            # Row 24: 1, 1\n            # Row 25: 1, 1\n            # Row 26: 1, 1\n            # Row 27: 1, 1\n            # Row 28: 1, 1\n            # Row 29: 0, 1\n            # Row 30: 1, 2\n            # Row 31: 1, 1\n            # Row 32: 0, 1\n            # Row 33: 1, 1\n            # Row 34: 0, 1\n            # Row 35: 1, 0\n            # Row 36: 1, 0\n            # Row 37: 1, 1\n            # Row 38: 0, 0\n            # Row 39: 0, 0\n            # Row 40: 1, 1\n            # Row 41: 0, 0\n            # Row 42: 1, 0\n            # Row 43: 2, 0\n            # Row 44: 2, 0\n            \n            # This is very confusing. Let's try to simulate the FIFO behavior with the assumption that the \"space\" is the number of available slots.\n            # Initially, space=1 (one slot available).\n            # When a transfer happens, space decreases by 1.\n            # When a transfer is accepted (from the FIFO to the next stage), space increases by 1.\n            # But we don't have a next stage. We only have the two FIFOs.\n            \n            # Maybe the \"space\" is the number of cycles since the last transfer?\n            # Row 1: 1, 1 (initial)\n            # Row 2: 0, 0 (decreased by 1)\n            # Row 3: 0, 0 (stayed)\n            # Row 4: 0, 0 (stayed)\n            # Row 5: 2, 2 (increased by 2)\n            # This doesn't make sense.\n            \n            # Let's try to look at the problem from the perspective of the AXI-Stream protocol.\n            # \"Count a transfer only on an edge where both VALID and READY are asserted.\"\n            # \"Check that stalled data stays stable.\"\n            # \"A stalled output can coexist with a write into spare storage.\"\n            # \"Check the actual ready logic before allowing a full buffer to accept a replacement on a read.\"\n            # \"Track each accepted beat through delivery, flush or discard.\"\n            \n            # Maybe the \"source_accepted\" is 1 if the source valid is asserted AND the FIFOs are not full?\n            # But we have no storage, so they are never full.\n            \n            # Let's try to look at the problem from the perspective of the \"atomic broadcaster\".\n            # \"Feed two WIDTH=8 instances",
+      "finish": "length",
+      "tokens": [
+        12942,
+        4096
+      ],
+      "seconds": 299.54,
+      "public": {
+        "total": 48,
+        "correct": 0,
+        "status": "length"
+      },
+      "blind": {
+        "total": 768,
+        "correct": 0,
+        "status": "length"
+      }
+    }
+  },
+  {
+    "name": "fork",
+    "arm": "role",
+    "model": "qwen9",
+    "attempt": {
+      "answer": "def solve(x):\n    result = []\n    left_fifo = [0, 0, 0, 0, 0]\n    right_fifo = [0, 0, 0, 0, 0]\n    left_count = 0\n    right_count = 0\n    left_capacity = 10\n    right_capacity = 10\n    left_space = left_capacity\n    right_space = right_capacity\n    left_valid = 0\n    right_valid = 0\n    left_ready = 1\n    right_ready = 1\n    source_valid = 0\n    byte_val = 0\n    for i in range(len(x)):\n        clear = x[i][0]\n        valid = x[i][1]\n        byte = x[i][2]\n        left_ready_in = x[i][3]\n        right_ready_in = x[i][4]\n        if clear:\n            left_count = 0\n            right_count = 0\n            left_space = left_capacity\n            right_space = right_capacity\n            left_valid = 0\n            right_valid = 0\n            left_ready = 1\n            right_ready = 1\n            source_valid = 0\n            byte_val = 0\n            result.append([0, -1, -1, left_space, right_space])\n            continue\n        if valid:\n            source_valid = 1\n            byte_val = byte\n        else:\n            source_valid = 0\n        left_ready = left_ready_in\n        right_ready = right_ready_in\n        if source_valid and left_ready and right_ready:\n            if left_space > 0 and right_space > 0:\n                left_count += 1\n                right_count += 1\n                left_space -= 1\n                right_space -= 1\n                left_valid = 1\n                right_valid = 1\n                result.append([1, byte_val, byte_val, left_space, right_space])\n            else:\n                result.append([0, -1, -1, left_space, right_space])\n        else:\n            result.append([0, -1, -1, left_space, right_space])\n    return result",
+      "finish": "stop",
+      "tokens": [
+        2933,
+        474
+      ],
+      "seconds": 27.23,
+      "public": {
+        "total": 48,
+        "correct": 0,
+        "status": "wrong",
+        "observed": "[0, -1, -1, 10, 10]",
+        "first": 0
+      },
+      "blind": {
+        "total": 768,
+        "correct": 7,
+        "status": "wrong",
+        "observed": "[0, -1, -1, 10, 10]",
+        "first": 0
+      }
+    }
+  }
+]

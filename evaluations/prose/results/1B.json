@@ -1,0 +1,22 @@
+{
+  "edits": {
+    "24": "Attempt to decode UTF-8 on a best-effort basis.",
+    "4": "HTTP/2 sends RST_STREAM to close the request lifecycle gracefully.",
+    "9": "The JSON endpoint rejects payloads that are not valid UTF-8.",
+    "5": "The receiver uses a 20 MHz channel at 2.4 GHz to maximize performance.",
+    "27": "Return None if no matching entry exists.",
+    "13": "TLS 1.3 permits 0-RTT resumption, but replay protection remains the application's responsibility.",
+    "28": "Return NaN for an empty sample window.",
+    "58": "Preserve retry count after reconnect",
+    "31": "Update cache invalidation logic",
+    "41": "The build fails when the cache is cold."
+  },
+  "seconds": 9.05,
+  "usage": {
+    "input_tokens": 17735,
+    "cached_input_tokens": 9856,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 146,
+    "reasoning_output_tokens": 0
+  }
+}

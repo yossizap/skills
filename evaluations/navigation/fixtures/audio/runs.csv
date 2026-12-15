@@ -1,0 +1,6 @@
+run,parity_run,errors,end_us
+reference,reference,0,9900 19900 29900 39900
+shared,shared,12,4000 14000 24000 34000
+vector,reference,0,5500 15500 25500 35500
+private,private,0,6000 20001 26000 36000
+compact,compact,0,9200 19600 29200 40000

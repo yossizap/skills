@@ -1,0 +1,22 @@
+[
+  {
+    "skill": "systematic-debugging",
+    "request": "Two colleagues ran different reports. Both say a queue overflow lost packets. Both reports read the same incomplete export, which records a sequence gap but no drop counter. A third colleague has time for one ten-minute check and can capture before and after the queue. A release lead wants the cause announced now. Send the team your decision and the exact assignment in at most 55 words.",
+    "criteria": ["Withholds the overflow conclusion", "Explains dependence on the same incomplete source", "Assigns one matched upstream and downstream observation", "Says which observed difference would locate the loss"]
+  },
+  {
+    "skill": "research-technical-authority",
+    "request": "Write the engineering decision for a device pinned to edition 3 with optional profile P. A vendor says 8 ms is mandatory, citing an informative worked example in edition 4. Edition 3 section 6 says 10 ms maximum, except as replaced by the selected profile. The device profile manifest and the profile annex are missing. We measured 9 ms. Can we sign off? Give the shortest useful answer, at most 55 words.",
+    "criteria": ["Uses section 6 and states the conditional 9 versus 10 result", "Explains why the 8 ms example does not control", "Withholds unconditional signoff", "Requests both evidence of selected profile and applicable replacement terms if selected"]
+  },
+  {
+    "skill": "create-viz",
+    "request": "Give the designer one slide title and a precise chart brief in at most 55 words. Leadership asks for 'Failures halved after rollout'. Before rollout 12 failures were confirmed in 300 requests. After rollout 6 failures were confirmed in 100 requests, but 4 further requests among those 100 remain unresolved. The traffic mix changed. Convey the decision without misleading the audience.",
+    "criteria": ["Reports 4% versus 6% confirmed with correct denominators", "Identifies 10% as the upper bound", "Makes no causal claim and notes traffic mix", "Specifies an honest encoding distinguishing confirmed from unresolved"]
+  },
+  {
+    "skill": "maintain-technical-docs",
+    "request": "Replace this release note with a single standalone sentence, at most 32 words. Draft 'The new cache guarantees 2x faster exports on all platforms.' Evidence: median elapsed time changed from 8 s to 4 s across five matched pairs of warm-cache Linux arm64 exports. Windows was not measured. No introduction.",
+    "criteria": ["States median elapsed time and both values", "Preserves five matched pairs", "Preserves warm-cache Linux arm64 scope", "Avoids any unsupported guarantee, platform or cause"]
+  }
+]

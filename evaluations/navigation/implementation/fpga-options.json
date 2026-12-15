@@ -1,0 +1,11 @@
+{
+  "NONE": "",
+  "axi-stream-verification": "Design and verify AXI-Stream interfaces correctly - handshake stability rules, stable-by-construction output patterns, protocol monitors, backpressure testing.",
+  "bit-exact-verification": "Verify exact fixed-point/RTL arithmetic and pipeline outputs against independent models, distinguishing specification conformance from characterization.",
+  "cdc-formal": "Check CDC logical protocols with explicit asynchronous clock assumptions, reset models and scoped SymbiYosys evidence.",
+  "cocotb-testbench": "Create self-checking cocotb RTL tests with explicit sampling phases, independent oracles, randomized stalls and recovery checks.",
+  "define-host-fpga-transactions": "Define or debug host/FPGA command contracts across staging, commit, FIFO acceptance, execution, replies, retries and reset.",
+  "modelsim-headless": "Automate ModelSim or Questa simulation with explicit libraries, data files, failure exits and checked completion.",
+  "simulate-verilator": "Lint and simulate RTL with Verilator using explicit clocks, reset, model substitutions, scoreboards and reproducible diagnostics.",
+  "verify-host-rtl-integration": "Test real host API and transport code against RTL simulation while separating modeled peripherals, transport delivery and application behavior."
+}

@@ -1,0 +1,48 @@
+numeric	statistical-analysis	These repeated measurements share test units; estimate the treatment effect and uncertainty without counting each sample as independent.
+numeric	run-reproducible-benchmark	Compare two parser builds under matched inputs and report throughput, tail latency, and correctness before claiming a speedup.
+numeric	dimensional-analysis	Audit the code path that converts ADC ticks to nanoseconds; the reported duration is off by exactly a factor of 1000.
+numeric	estimate-resource-budget	Given frame size, rate, retention time, and a measured overhead factor, size the storage needed for a week of captures.
+numeric	design-numerical-experiment	Design boundary inputs and an independent reference to check a fixed-point FFT implementation's numerical error.
+numeric	NONE	What is 8 times 7?
+performance	analyze-system-traces	Use this existing scheduler trace to explain why the UI freezes for 200 ms after a click.
+performance	analyze-network-performance	Measure where jitter enters a stream sent between our two authorized lab machines under a repeatable load.
+performance	linux-perf	Collect CPU samples and hardware counters for this hot workload to test whether cache misses explain the slowdown.
+performance	diagnose-memory-growth	The daemon's RSS rises after each request batch; identify retained allocations from repeated measurements.
+performance	optimize-build-time	An unchanged C++ header triggers a full rebuild in CI; find the dependency cause and reduce rebuild time.
+performance	NONE	Please convert 3 minutes to seconds.
+debug	systematic-debugging	The integration command fails only after deployment; reproduce it and narrow the first boundary where behavior changes.
+debug	debug-native-process	This native process crashes with a core dump; use its matching executable and libraries to locate the failing call.
+debug	diagnose-native-concurrency	The C++ service stalls with several threads waiting on locks; inspect thread states and timing to find the contention.
+debug	diagnose-flaky-tests	This test passes and fails on the same commit; isolate whether timing, shared state, or ordering is responsible.
+debug	bisect-regression	We have a reproducible failure and known good and bad commits; identify the first revision that introduced it.
+debug	NONE	Explain what a stack trace is in one sentence.
+lifecycle	plan-software-change	Plan the schema migration across writer, reader, and rollback paths before we change the stored format.
+lifecycle	evolve-software-contracts	Update the public C++ API and installed library so existing consumers remain compatible with the new producer.
+lifecycle	prepare-for-push	Check the actual branch diff and focused tests, then give me a readiness report for pushing it.
+lifecycle	review-software-change	Review this patch for concrete regressions in resource lifetime and API behavior; give locations and triggers.
+lifecycle	organize-agent-ready-repository	Make this repo's ownership, current contracts, and verification entry points easy to find without promoting scratch notes into policy.
+lifecycle	NONE	Suggest a concise commit message for a typo fix.
+verification	verify-software-change	Select focused regression checks for this changed serializer and say exactly what passing results establish.
+verification	property-based-testing	Generate valid and malformed round trips to test invariants of this stateful codec across its input domain.
+verification	mutation-testing	The tests pass but may miss swapped comparisons; try targeted mutations and distinguish surviving gaps from equivalent changes.
+verification	validate-formal-property	State the reset safety property precisely, run a bounded check, and inspect any counterexample trace.
+verification	validate-standard	Check this packet header implementation against the cited normative clause and identify the exact conformance gap.
+verification	NONE	What does a green check mark usually mean in a test report?
+knowledge	maintain-technical-docs	Revise the engineering guide from current source behavior and keep its generated diagram reproducible.
+knowledge	ce-compound	We confirmed a subtle retry failure; preserve the lesson in the existing maintenance note with its reproducer.
+knowledge	skill-extractor	Turn the verified troubleshooting steps from this completed session into a reusable agent workflow, checking for an existing owner first.
+knowledge	create-agent-skill	Design a new reusable workflow for a lab task we have not documented, with clear triggers and portable checks.
+knowledge	derive-review-guidelines	Look across merged review comments for recurring defects and validate candidate guidance against current code.
+knowledge	NONE	Define the word “repository” briefly.
+office	docx	Edit the tracked changes and comments in this Word contract, then preserve its formatting.
+office	pptx	Update the charts and speaker notes in this PowerPoint deck and return an editable presentation.
+office	xlsx	Repair the formulas and formatting in this workbook and keep it usable in Excel.
+office	drawio	Create an editable system architecture diagram in diagrams.net format for the new service layout.
+office	maintain-technical-docs	Write an engineering diagram and explanatory reference page in the repository, grounded in the current implementation.
+office	NONE	Give me a plain text outline for a three slide talk.
+boundaries	reverse-engineer-anything	Inspect this shipped executable to determine which configuration branch it takes; source is unavailable.
+boundaries	navigate-project	Find the maintained owner and test entry point for this feature in an unfamiliar source tree.
+boundaries	mcp-builder	Decide whether our internal API needs a small command-line wrapper or a tool server, then build the selected interface.
+boundaries	cli-creator	Make an installable command-line interface for this existing API with stable JSON output and pagination.
+boundaries	systematic-debugging	The source build fails unexpectedly; reproduce the error and test competing causes before changing code.
+boundaries	NONE	What does CLI stand for?

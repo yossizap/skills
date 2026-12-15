@@ -1,0 +1,40 @@
+markdown	edit	API|429	The API thoughtfully returns 429 when the shared token bucket is empty, ensuring a seamless experience.
+markdown	edit	PostgreSQL|READ COMMITTED	PostgreSQL at READ COMMITTED offers a robust solution for these various concurrency scenarios.
+markdown	edit	CRC32|0x04C11DB7	We made various improvements to the CRC32 check, which uses 0x04C11DB7.
+markdown	edit	HTTP/2|RST_STREAM	Importantly, HTTP/2 sends RST_STREAM to bring the request lifecycle to a graceful close.
+markdown	edit	2.4 GHz|20 MHz	The receiver uses a carefully crafted 20 MHz channel at 2.4 GHz to maximize performance.
+markdown	edit	--dry-run	The --dry-run option empowers operators to preview the proposed file deletions.
+markdown	edit	sha256|32	The sha256 digest is 32 bytes long, which helps provide a robust integrity story.
+markdown	edit	SQLite|WAL	SQLite in WAL mode makes this a powerful and highly scalable persistence layer.
+markdown	edit	JSON|UTF-8	The JSON endpoint gracefully rejects payloads that are not valid UTF-8.
+markdown	edit	p95|180 ms	Latency p95 improved to 180 ms, delivering a delightful user experience.
+markdown	edit	Kafka|at-least-once	Kafka consumers use at-least-once delivery to ensure a seamless workflow.
+markdown	edit	/etc/hosts	Updating /etc/hosts is a simple yet powerful way to route local test traffic.
+markdown	keep	TLS 1.3|0-RTT	TLS 1.3 permits 0-RTT resumption, but replay protection remains the application's responsibility.
+markdown	keep	IPv6|/64	Each IPv6 subnet receives a /64 prefix.
+markdown	keep	Set **Attach fan to** to|PWM0	Set **Attach fan to** to PWM0 before enabling the fan curve.
+markdown	keep	3.2 V|5 V	The input measures 3.2 V; do not connect it to a 5 V-only pin.
+markdown	keep	Pinyin|Nǐ hǎo	Pinyin uses tone marks; Nǐ hǎo is a transliteration, not a protocol token.
+markdown	keep	Bloom filter|false positives	A Bloom filter can produce false positives but not false negatives after insertion.
+markdown	keep	12|16	The 12-bit ADC value is stored in a 16-bit field.
+markdown	keep	HEAD|200	A HEAD response can return 200 without a response body.
+docstring	edit	timeout_ms	This function is responsible for thoughtfully checking whether timeout_ms has elapsed.
+docstring	edit	None	This function is responsible for returning None when the queue is empty.
+docstring	edit	CRC|16	This function is responsible for calculating the CRC over 16 input bytes.
+docstring	edit	UTF-8	This function is responsible for making a best-effort attempt to decode UTF-8.
+docstring	edit	2	This helper provides a seamless way to retry the request up to 2 times.
+docstring	edit	key_id	Importantly, this method is responsible for validating key_id before lookup.
+docstring	keep	None	Return None if no matching entry exists.
+docstring	keep	NaN	Return NaN for an empty sample window.
+docstring	keep	x|y	Compute the dot product of x and y.
+docstring	keep	0	Clamp negative indices to 0.
+commit	edit	cache	implemented changes to cache invalidation logic
+commit	edit	CLI	various improvements to CLI output
+commit	edit	TLS	implemented changes to TLS certificate loading
+commit	edit	2	various improvements to the 2-phase parser
+commit	edit	README	thoughtfully update README to improve clarity
+commit	edit	JSON	implemented changes to JSON error messages
+commit	keep	HTTP	Handle HTTP redirects in upload retry
+commit	keep	CI	Fix CI race in artifact cleanup
+commit	keep	PWM	Clamp PWM duty cycle at startup
+commit	keep	API	Document API pagination cursor
