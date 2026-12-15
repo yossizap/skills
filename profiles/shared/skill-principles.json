@@ -1,0 +1,785 @@
+{
+  "principles": {
+    "tools": [
+      "Gōng yù shàn qí shì, bì xiān lì qí qì",
+      "工欲善其事，必先利其器",
+      "Inspect maintained tools and working implementations before replacing them."
+    ],
+    "evidence": [
+      "Shí shì qiú shì",
+      "实事求是",
+      "Ground the result in source evidence and observed behavior."
+    ],
+    "research": [
+      "Xué ér bù sī zé wǎng, sī ér bù xué zé dài",
+      "学而不思则罔，思而不学则殆",
+      "Combine source knowledge with critical examination of assumptions."
+    ],
+    "debug": [
+      "Bīng wú cháng shì, shuǐ wú cháng xíng",
+      "兵无常势，水无常形",
+      "Preserve the requirement while changing a failing investigative route."
+    ],
+    "analyze-system-traces": [
+      "Shí shì qiú shì",
+      "实事求是",
+      "Tie each explanation to an interval in the trace."
+    ],
+    "order": [
+      "Wù yǒu běn mò, shì yǒu zhōng shǐ",
+      "物有本末，事有终始",
+      "Start at a working entry point and follow the path to the code that owns the behavior."
+    ],
+    "trace-yocto-build": [
+      "Wù yǒu běn mò, shì yǒu zhōng shǐ",
+      "物有本末，事有终始",
+      "Trace the output back to the task and metadata that produced it."
+    ],
+    "jetson-video-pipeline": [
+      "Wù yǒu běn mò, shì yǒu zhōng shǐ",
+      "物有本末，事有终始",
+      "Follow one frame through the pipeline before blaming a stage."
+    ],
+    "jetson-video-recipe": [
+      "Wù yǒu běn mò, shì yǒu zhōng shǐ",
+      "物有本末，事有终始",
+      "Follow a working pipeline from source to sink before adapting it."
+    ],
+    "names": [
+      "Míng bù zhèng, zé yán bù shùn",
+      "名不正，则言不顺",
+      "Agree on what each side means by a completed operation."
+    ],
+    "implement-wire-format": [
+      "Míng bù zhèng, zé yán bù shùn",
+      "名不正，则言不顺",
+      "Give each field a precise meaning, width and position on the wire."
+    ],
+    "dimensional-analysis": [
+      "Míng bù zhèng, zé yán bù shùn",
+      "名不正，则言不顺",
+      "Name each quantity and its unit before combining terms."
+    ],
+    "design-product-workflow": [
+      "Wēn gù ér zhī xīn",
+      "温故而知新",
+      "Find what experienced users rely on before changing their workflow."
+    ],
+    "gh-address-comments": [
+      "Wēn gù ér zhī xīn",
+      "温故而知新",
+      "Read the original concern against the current diff before editing."
+    ],
+    "observe": [
+      "Tīng qí yán ér guān qí xíng",
+      "听其言而观其行",
+      "Compare the claimed behavior with a check that would fail if the claim were false."
+    ],
+    "inspect-kernel-codegen": [
+      "Tīng qí yán ér guān qí xíng",
+      "听其言而观其行",
+      "Check what the compiler emitted for the path that actually runs."
+    ],
+    "qemu-model-verification": [
+      "Tīng qí yán ér guān qí xíng",
+      "听其言而观其行",
+      "Compare the model's observable behavior with the expected device response."
+    ],
+    "playwright": [
+      "Tīng qí yán ér guān qí xíng",
+      "听其言而观其行",
+      "Check the state a user can observe after the action."
+    ],
+    "gh-fix-ci": [
+      "Tīng qí yán ér guān qí xíng",
+      "听其言而观其行",
+      "Trace the failing job to the command and output that explain the failure."
+    ],
+    "prepare": [
+      "Fán shì yù zé lì, bù yù zé fèi",
+      "凡事豫则立，不豫则废",
+      "Check the toolchain, device support and local inputs before starting a long build."
+    ],
+    "qemu-build": [
+      "Fán shì yù zé lì, bù yù zé fèi",
+      "凡事豫则立，不豫则废",
+      "Check the target and required components before configuring the build or runtime."
+    ],
+    "finish": [
+      "Shèn zhōng rú shǐ, zé wú bài shì",
+      "慎终如始，则无败事",
+      "Verify the identity and behavior of the image that actually loaded."
+    ],
+    "execute-stateful-tools": [
+      "Shèn zhōng rú shǐ, zé wú bài shì",
+      "慎终如始，则无败事",
+      "Check the final state on failure as well as success."
+    ],
+    "small": [
+      "Tú nán yú qí yì, wéi dà yú qí xì",
+      "图难于其易，为大于其细",
+      "Start with the smallest behavior that a test can distinguish."
+    ],
+    "qemu-boot-run": [
+      "Tú nán yú qí yì, wéi dà yú qí xì",
+      "图难于其易，为大于其细",
+      "Establish the first observable milestone before attempting a full boot."
+    ],
+    "fit": [
+      "Shì yīn yú shì, ér bèi shì yú shì",
+      "事因于世，而备适于事",
+      "Choose an optimization for the measured workload and target architecture."
+    ],
+    "nsight-port-cpu-to-gpu": [
+      "Shì yīn yú shì, ér bèi shì yú shì",
+      "事因于世，而备适于事",
+      "Use the measured workload and transfer costs to decide what belongs on the GPU."
+    ],
+    "validate-formal-property": [
+      "Zhī zhī wéi zhī zhī, bù zhī wéi bù zhī",
+      "知之为知之，不知为不知",
+      "State the assumptions and bounds that limit the conclusion."
+    ],
+    "micro": [
+      "Jiàn wēi zhī zhù",
+      "见微知著",
+      "Trace a failing path to the constraint or logic that explains the delay."
+    ],
+    "litescope-capture": [
+      "Jiàn wēi zhī zhù",
+      "见微知著",
+      "Choose the signal transition that separates the competing explanations."
+    ],
+    "linux-perf": [
+      "Jiàn wēi zhī zhù",
+      "见微知著",
+      "Connect a counter change to the code path that could explain it."
+    ],
+    "plain": [
+      "Wén zhì bīn bīn",
+      "文质彬彬",
+      "Give each slide a claim and a visual that helps the audience judge it."
+    ],
+    "unblind": [
+      "Fán rén zhī huàn, bì yú yī qū, ér àn yú dà lǐ",
+      "凡人之患，蔽于一曲，而暗于大理",
+      "Check whether a locally polished detail hides a failure in the whole task."
+    ],
+    "caution": [
+      "Mǐn yú shì ér shèn yú yán",
+      "敏于事而慎于言",
+      "Check the outgoing diff and describe only what it changes."
+    ],
+    "task-run-reproducible-benchmark": [
+      "Shì mò míng yú yǒu xiào, lùn mò dìng yú yǒu zhèng",
+      "事莫明于有效，论莫定于有证",
+      "Decide what counts as a win before measuring. Match the workload, check correctness and keep the paired results."
+    ],
+    "task-bit-exact-verification": [
+      "Wú zì qī yě",
+      "毋自欺也",
+      "Decide whether the reference represents the specification or a device. Never tune it to hide a mismatch."
+    ],
+    "task-create-viz": [
+      "Yán zhě suǒ yǐ zài yì, dé yì ér wàng yán",
+      "言者所以在意，得意而忘言",
+      "State the comparison the reader should see. Check that units, scale and labels support it at the final size."
+    ],
+    "task-review-software-change": [
+      "Bù yǐ rén fèi yán",
+      "不以人废言",
+      "Test the strongest objection against the diff, a reachable caller and an observable consequence, whoever raised it."
+    ],
+    "task-systematic-debugging": [
+      "Qióng zé biàn, biàn zé tōng, tōng zé jiǔ",
+      "穷则变，变则通，通则久",
+      "When two explanations fit the same failure, change one condition that makes their predictions diverge."
+    ],
+    "task-research-technical-authority": [
+      "Jìn xìn shū, zé bù rú wú shū",
+      "尽信书，则不如无书",
+      "Check which edition, scope and exceptions apply before treating a passage as binding."
+    ],
+    "task-diagnose-memory-growth": [
+      "Bù jī xiǎo liú, wú yǐ chéng jiāng hǎi",
+      "不积小流，无以成江海",
+      "Compare live allocations at matching cleanup points. Separate retained objects from allocator reserves."
+    ],
+    "task-maintain-technical-docs": [
+      "Xiū cí lì qí chéng",
+      "修辞立其诚",
+      "Edit for clarity without strengthening the claim. Keep the conditions, units and limits that make it true."
+    ],
+    "task-axi-stream-verification": [
+      "Míng bù zhèng, zé yán bù shùn",
+      "名不正，则言不顺",
+      "Count a transfer only on an edge where both VALID and READY are asserted. Check that stalled data stays stable."
+    ],
+    "task-cdc-formal": [
+      "Zhī zhī wéi zhī zhī, bù zhī wéi bù zhī",
+      "知之为知之，不知为不知",
+      "State which clock and reset relationships the proof assumes. Separate logical guarantees from physical timing."
+    ],
+    "task-cuda-python": [
+      "Shì yīn yú shì, ér bèi shì yú shì",
+      "事因于世，而备适于事",
+      "Check the installed driver, Python bindings and device before choosing an API or memory path."
+    ],
+    "task-glab": [
+      "Zhī suǒ xiān hòu, zé jìn dào yǐ",
+      "知所先后，则近道矣",
+      "Resolve the GitLab host, project and pipeline before interpreting a job log or changing a merge request."
+    ],
+    "task-jetson-customize-clocks": [
+      "Tīng qí yán ér guān qí xíng",
+      "听其言而观其行",
+      "Follow the exact SKU policy into the boot artifact and check which settings actually took effect."
+    ],
+    "task-jupyter-notebook": [
+      "Zhǐ shàng dé lái zhōng jué qiǎn, jué zhī cǐ shì yào gōng xíng",
+      "纸上得来终觉浅，绝知此事要躬行",
+      "Restart the kernel and run cells in order. Hidden state can make a broken example look reproducible."
+    ],
+    "task-mkl-extension-advisor": [
+      "Shí shì qiú shì",
+      "实事求是",
+      "Check which library the installed array stack actually calls before recommending another extension."
+    ],
+    "task-modelsim-headless": [
+      "Shèn zhōng rú shǐ, zé wú bài shì",
+      "慎终如始，则无败事",
+      "Prove the test reached its completion condition and that a failing assertion reaches the shell."
+    ],
+    "task-onetbb-quickstart": [
+      "Zhì zhě zhī lǜ, bì zá yú lì hài",
+      "智者之虑，必杂于利害",
+      "Weigh scheduling and merging costs against useful work. Compare the parallel result with a serial reference."
+    ],
+    "task-optimize-ise-footprint": [
+      "Qiáng běn ér jié yòng",
+      "强本而节用",
+      "Count the resources saved on the same target and check whether timing or behavior paid the price."
+    ],
+    "task-pdf": [
+      "Zì xì shì dà zhě bù jìn, zì dà shì xì zhě bù míng",
+      "自细视大者不尽，自大视细者不明",
+      "Check extracted text against the rendered page, especially units, column boundaries and footnotes."
+    ],
+    "task-qemu-tcg-backend": [
+      "Shì yīn yú shì, ér bèi shì yú shì",
+      "事因于世，而备适于事",
+      "Check the emitted host operation against the fallback for the same input and register constraints."
+    ],
+    "task-qemu-tcg-frontend": [
+      "Míng bù zhèng, zé yán bù shùn",
+      "名不正，则言不顺",
+      "Separate decoding the guest instruction from proving its effects, feature checks and exceptions."
+    ],
+    "task-sby": [
+      "Duō wén quē yí, shèn yán qí yú",
+      "多闻阙疑，慎言其余",
+      "Read the task mode, depth and assumptions before interpreting a passing result."
+    ],
+    "task-screenshot": [
+      "Jūn zǐ cáng qì yú shēn, dài shí ér dòng",
+      "君子藏器于身，待时而动",
+      "Capture the requested window at the state that settles the question. Check the saved crop."
+    ],
+    "task-simulate-verilator": [
+      "Dào suī ěr, bù xíng bù zhì; shì suī xiǎo, bù wéi bù chéng",
+      "道虽迩，不行不至；事虽小，不为不成",
+      "Run the testbench to an observable completion condition and make a mismatch fail the run."
+    ],
+    "task-sv2v": [
+      "Tīng qí yán ér guān qí xíng",
+      "听其言而观其行",
+      "Compare the translated design with the original under matching defines, parameters and stimuli."
+    ],
+    "task-yosys": [
+      "Wù yǒu běn mò, shì yǒu zhōng shǐ",
+      "物有本末，事有终始",
+      "Check the elaborated top and target mapping before drawing conclusions from cell counts."
+    ],
+    "task-cocotb-testbench": [
+      "Jūn zǐ cáng qì yú shēn, dài shí ér dòng",
+      "君子藏器于身，待时而动",
+      "Choose the sampling phase deliberately so the checker sees settled outputs for the intended cycle."
+    ],
+    "task-compute-sanitizer-diagnose-cuda-bugs": [
+      "Jiàn wēi zhī zhù",
+      "见微知著",
+      "Start with the earliest reproducible diagnostic and identify the kernel, thread and operation behind it."
+    ],
+    "task-jetson-memory-audit": [
+      "Zì xì shì dà zhě bù jìn, zì dà shì xì zhě bù míng",
+      "自细视大者不尽，自大视细者不明",
+      "Compare matched workloads and account for shared allocations before adding memory totals."
+    ],
+    "task-jetson-video-benchmark": [
+      "Yù sù zé bù dá, jiàn xiǎo lì zé dà shì bù chéng",
+      "欲速则不达，见小利则大事不成",
+      "Count correctly delivered frames and drops alongside throughput under the same power and clock conditions."
+    ],
+    "task-mutation-testing": [
+      "Wú zì qī yě",
+      "毋自欺也",
+      "For a surviving change, distinguish an equivalent result from a missing observation in the test."
+    ],
+    "task-property-based-testing": [
+      "Tú nán yú qí yì, wéi dà yú qí xì",
+      "图难于其易，为大于其细",
+      "Name an invariant independent of the implementation and reduce a failure to the smallest revealing example."
+    ],
+    "task-review-measurement-view": [
+      "Yán zhě suǒ yǐ zài yì, dé yì ér wàng yán",
+      "言者所以在意，得意而忘言",
+      "Check what an operator can conclude from the display when values go stale, clip or change units."
+    ],
+    "task-validate-data": [
+      "Wù yǒu běn mò, shì yǒu zhōng shǐ",
+      "物有本末，事有终始",
+      "Trace a reported value back through joins, exclusions and unit conversions to the original observation."
+    ],
+    "task-validate-sampled-stream": [
+      "Xún xù jiàn jìn",
+      "循序渐进",
+      "Find the first discontinuity and check sequence numbers, sample counts and metadata on each side."
+    ],
+    "task-validate-standard": [
+      "Míng bù zhèng, zé yán bù shùn",
+      "名不正，则言不顺",
+      "Identify the applicable edition and profile. Separate binding requirements from examples before judging conformance."
+    ],
+    "task-verify-host-rtl-integration": [
+      "Tīng qí yán ér guān qí xíng",
+      "听其言而观其行",
+      "Match one host request to the corresponding RTL transaction and visible completion."
+    ],
+    "task-verify-spatial-bindings": [
+      "Tīng qí yán ér guān qí xíng",
+      "听其言而观其行",
+      "Exercise the binding in the running scene and check which object responds in world space."
+    ],
+    "task-author-blender-assets": [
+      "Zì xì shì dà zhě bù jìn, zì dà shì xì zhě bù míng",
+      "自细视大者不尽，自大视细者不明",
+      "Judge the silhouette at the intended camera distance, then inspect joints and clearances up close."
+    ],
+    "task-drawio": [
+      "Gāng jǔ mù zhāng",
+      "纲举目张",
+      "Expose the main path first. Keep connectors attached when a reader moves the shapes."
+    ],
+    "task-frontend-design": [
+      "Yǒu zhī yǐ wéi lì, wú zhī yǐ wéi yòng",
+      "有之以为利，无之以为用",
+      "Let spacing separate actions from supporting detail. Check focus order and recovery at narrow widths."
+    ],
+    "task-theme-factory": [
+      "Wén zhì bīn bīn",
+      "文质彬彬",
+      "Try the theme on dense content and small labels before trusting a polished title page."
+    ],
+    "task-xlsx": [
+      "Wù yǒu běn mò, shì yǒu zhōng shǐ",
+      "物有本末，事有终始",
+      "Follow an output back to its formula and inputs, then recalculate and inspect the displayed result."
+    ],
+    "task-bitbake-debug": [
+      "Zhī suǒ xiān hòu, zé jìn dào yǐ",
+      "知所先后，则近道矣",
+      "Find the first failing task and its effective metadata before changing a recipe or discarding build state."
+    ],
+    "task-debug-native-process": [
+      "Jiàn wēi zhī zhù",
+      "见微知著",
+      "Match the executable and symbols to the observed failure before trusting a source line."
+    ],
+    "task-diagnose-cmake-linking": [
+      "Wù yǒu běn mò, shì yǒu zhōng shǐ",
+      "物有本末，事有终始",
+      "Trace the failing symbol through the actual link command to the target that should provide it."
+    ],
+    "task-jetson-diagnostic": [
+      "Shí shì qiú shì",
+      "实事求是",
+      "Record the module, software image, power mode and workload before comparing symptoms."
+    ],
+    "task-litex-csr-debug": [
+      "Míng bù zhèng, zé yán bù shùn",
+      "名不正，则言不顺",
+      "Compare the running image with its generated CSR map before interpreting a register value."
+    ],
+    "task-qemu-debug": [
+      "Bīng wú cháng shì, shuǐ wú cháng xíng",
+      "兵无常势，水无常形",
+      "When a guest symptom is ambiguous, compare guest-visible state with an observation at the model boundary."
+    ],
+    "task-analyze-network-performance": [
+      "Liàng tǐ cái yī",
+      "量体裁衣",
+      "Match packet size, direction and concurrency to the real stream. Check what reached the receiver."
+    ],
+    "task-diagnose-native-concurrency": [
+      "Zhī suǒ xiān hòu, zé jìn dào yǐ",
+      "知所先后，则近道矣",
+      "Follow each waiter to the event it needs and the thread able to produce it. Check for a cycle."
+    ],
+    "task-design-numerical-experiment": [
+      "Fán shì yù zé lì, bù yù zé fèi",
+      "凡事豫则立，不豫则废",
+      "Choose a reference, error metric and tolerances before seeing the result. Include a case near zero."
+    ],
+    "task-bisect-regression": [
+      "Xún xù jiàn jìn",
+      "循序渐进",
+      "Run the same classifier at both endpoints. Keep an unbuildable revision distinct from a failing one."
+    ],
+    "task-diagnose-flaky-tests": [
+      "Yú ér yǔ, hé yě? Yuē: wú hé yě, yóu bù yú ér yǔ yě",
+      "雩而雨，何也？曰：无何也，犹不雩而雨也",
+      "One pass after a change proves little. Compare failure rates with and without the suspected condition."
+    ],
+    "task-estimate-resource-budget": [
+      "Liàng rù wéi chū",
+      "量入为出",
+      "Budget peak concurrent demand and reserve against capacity in the same units."
+    ],
+    "task-optimize-build-time": [
+      "Zhī suǒ xiān hòu, zé jìn dào yǐ",
+      "知所先后，则近道矣",
+      "Find the critical path. A shorter task only saves wall time if something was waiting for it."
+    ],
+    "task-organize-agent-ready-repository": [
+      "Gāng jǔ mù zhāng",
+      "纲举目张",
+      "Give the root a short map. Put commands and exceptions where the affected work happens."
+    ],
+    "task-plan-software-change": [
+      "Sān sī ér hòu xíng",
+      "三思而后行",
+      "Resolve choices that could invalidate the plan. Stop planning when the first step and its acceptance check are clear."
+    ],
+    "task-create-agent-skill": [
+      "Xué rán hòu zhī bù zú, jiào rán hòu zhī kùn",
+      "学然后知不足，教然后知困",
+      "Try teaching the procedure on an unseen task. Where the learner must guess, supply the missing decision."
+    ],
+    "task-derive-review-guidelines": [
+      "Jiàn wēi zhī zhù",
+      "见微知著",
+      "Check whether a repeated review comment still reflects the current code before turning it into a rule."
+    ],
+    "task-create-mcp-app": [
+      "Yǒu zhī yǐ wéi lì, wú zhī yǐ wéi yòng",
+      "有之以为利，无之以为用",
+      "Keep the tool useful without its view. Add a visual interaction only where it helps the user decide or act."
+    ],
+    "task-package-offline-tool": [
+      "Bīng mǎ wèi dòng, liáng cǎo xiān xíng",
+      "兵马未动，粮草先行",
+      "Test the staged package in a fresh environment with no network or warm dependency cache."
+    ],
+    "task-profile-stream-pipeline": [
+      "Zì xì shì dà zhě bù jìn, zì dà shì xì zhě bù míng",
+      "自细视大者不尽，自大视细者不明",
+      "Compare end-to-end delay with stage timings for the same item. Include time spent waiting in queues."
+    ],
+    "task-evolve-software-contracts": [
+      "Zhì zhě zhī lǜ, bì zá yú lì hài",
+      "智者之虑，必杂于利害",
+      "Check an old caller against the new contract and a new caller during a partial rollout."
+    ],
+    "task-vita49-difi": [
+      "Míng bù zhèng, zé yán bù shùn",
+      "名不正，则言不顺",
+      "Identify the packet class and applicable profile before interpreting timestamps and context fields."
+    ],
+    "task-dvb-gse": [
+      "Xún xù jiàn jìn",
+      "循序渐进",
+      "Follow a complete PDU across fragment boundaries and check how lengths and labels change."
+    ],
+    "task-wireshark-lua-dissector": [
+      "Míng bù zhèng, zé yán bù shùn",
+      "名不正，则言不顺",
+      "Bind each displayed field to the bytes that justify it and check the truncated case."
+    ],
+    "task-cli-creator": [
+      "Cí dá ér yǐ yǐ",
+      "辞达而已矣",
+      "Make the command, output and exit status tell a caller what happened without reading the implementation."
+    ],
+    "task-mcp-builder": [
+      "Liáng lì kě yǐ chōng chéng, ér bù kě yǐ zhì xué, yán shū qì yě",
+      "梁丽可以冲城，而不可以窒穴，言殊器也",
+      "Choose the interface that fits the caller. Compare a direct command with a reusable tool before adding a server."
+    ],
+    "task-modern-cpp": [
+      "Wēn gù ér zhī xīn",
+      "温故而知新",
+      "Check the supported dialect, ownership rules and binary boundaries before adopting a newer idiom."
+    ],
+    "task-modern-python": [
+      "Wēn gù ér zhī xīn",
+      "温故而知新",
+      "Check supported interpreters and project tooling before changing syntax, packaging or dependencies."
+    ],
+    "task-ce-compound": [
+      "Wēn gù ér zhī xīn",
+      "温故而知新",
+      "Save the decision that changed the outcome, its evidence and the conditions under which it applies again."
+    ],
+    "task-skill-extractor": [
+      "Xué rán hòu zhī bù zú, jiào rán hòu zhī kùn",
+      "学然后知不足，教然后知困",
+      "Remove session-specific details, then see whether a new reader can repeat the useful decision."
+    ],
+    "task-qemu-qtest": [
+      "Tú nán yú qí yì, wéi dà yú qí xì",
+      "图难于其易，为大于其细",
+      "Reduce the behavior to the smallest device interaction and assert what the guest could observe."
+    ],
+    "task-operate-hardware-lab": [
+      "Yǒu bèi wú huàn",
+      "有备无患",
+      "Record the initial state and a recovery path before changing the setup. Verify the final state."
+    ],
+    "task-jetson-video-setup": [
+      "Zhī suǒ xiān hòu, zé jìn dào yǐ",
+      "知所先后，则近道矣",
+      "Verify the board, installed plugins and supported formats before assembling a pipeline."
+    ],
+    "task-write-bash-automation": [
+      "Wéi zhī yú wèi yǒu, zhì zhī yú wèi luàn",
+      "为之于未有，治之于未乱",
+      "Decide what happens on partial failure before the first write. Check cleanup and exit status."
+    ],
+    "task-drawio-to-visio": [
+      "Shèn zhōng rú shǐ, zé wú bài shì",
+      "慎终如始，则无败事",
+      "Open the converted drawing and move a shape to check whether its connectors and labels still work."
+    ],
+    "task-develop-migen": [
+      "Bù jī kuǐ bù, wú yǐ zhì qiān lǐ",
+      "不积跬步，无以至千里",
+      "Simulate one transaction before integrating the module into the larger design."
+    ],
+    "task-alloy": [
+      "Tú nán yú qí yì, wéi dà yú qí xì",
+      "图难于其易，为大于其细",
+      "Find a valid instance before trusting a check that reports no counterexample in a finite scope."
+    ],
+    "task-tla-plus": [
+      "Zhī suǒ xiān hòu, zé jìn dào yǐ",
+      "知所先后，则近道矣",
+      "Name the allowed transitions. Check a short trace before drawing conclusions about progress."
+    ],
+    "task-cbmc": [
+      "Zhī zhī wéi zhī zhī, bù zhī wéi bù zhī",
+      "知之为知之，不知为不知",
+      "State the unwind bound and check that the harness can reach the assertion."
+    ],
+    "task-klee": [
+      "Duō wén quē yí, shèn yán qí yú",
+      "多闻阙疑，慎言其余",
+      "Record which paths the run explored and replay a generated case before generalizing."
+    ],
+    "task-litex-bringup": [
+      "Zhī suǒ xiān hòu, zé jìn dào yǐ",
+      "知所先后，则近道矣",
+      "Verify clock, reset and the first observable response before depending on a complete software boot."
+    ],
+    "task-cpu-kernels": [
+      "Shì yīn yú shì, ér bèi shì yú shì",
+      "事因于世，而备适于事",
+      "Compare dispatch paths on the shapes, strides and alignments callers actually use."
+    ],
+    "task-cuda-kernels": [
+      "Zhì zhě zhī lǜ, bì zá yú lì hài",
+      "智者之虑，必杂于利害",
+      "Check whether a faster kernel shifts cost into transfers, extra launches or temporary storage."
+    ],
+    "task-optimize-embedded-cuda": [
+      "Liàng rù wéi chū",
+      "量入为出",
+      "Measure sustained throughput and memory use under the deployed power and thermal limits."
+    ],
+    "task-jetson-video-capability": [
+      "Shí shì qiú shì",
+      "实事求是",
+      "Check the requested codec, profile, format and resolution on the installed stack."
+    ],
+    "task-run-windows-app": [
+      "Shì yīn yú shì, ér bèi shì yú shì",
+      "事因于世，而备适于事",
+      "Match the application's architecture and runtime to the prefix. Change one dependency at a time."
+    ],
+    "task-statistical-analysis": [
+      "Yú ér yǔ, hé yě? Yuē: wú hé yě, yóu bù yú ér yǔ yě",
+      "雩而雨，何也？曰：无何也，犹不雩而雨也",
+      "A change after an intervention may also occur without it. Identify the comparison and the independent units."
+    ],
+    "task-fpga-timing-closure": [
+      "Jiàn wēi zhī zhù",
+      "见微知著",
+      "Check that the constraint describes a real path before optimizing the logic that missed timing."
+    ],
+    "task-openslides": [
+      "Cí dá ér yǐ yǐ",
+      "辞达而已矣",
+      "Give each slide one claim and check the rendered deck for clipped evidence or unreadable labels."
+    ],
+    "task-docx": [
+      "Wén zhì bīn bīn",
+      "文质彬彬",
+      "Keep headings and tables editable. Inspect pagination after the final render."
+    ]
+  },
+  "skills": {
+    "aflpp": "tools",
+    "alloy": "task-alloy",
+    "analyze-network-performance": "task-analyze-network-performance",
+    "analyze-system-traces": "analyze-system-traces",
+    "atheris": "tools",
+    "author-blender-assets": "task-author-blender-assets",
+    "axi-stream-verification": "task-axi-stream-verification",
+    "bisect-regression": "task-bisect-regression",
+    "bit-exact-verification": "task-bit-exact-verification",
+    "bitbake-debug": "task-bitbake-debug",
+    "build-ise-offline": "prepare",
+    "build-vivado-offline": "prepare",
+    "cbmc": "task-cbmc",
+    "cdc-formal": "task-cdc-formal",
+    "ce-compound": "task-ce-compound",
+    "cli-creator": "task-cli-creator",
+    "cocotb-testbench": "task-cocotb-testbench",
+    "codeql": "tools",
+    "compute-sanitizer-diagnose-cuda-bugs": "task-compute-sanitizer-diagnose-cuda-bugs",
+    "coverage-analysis": "evidence",
+    "cpu-kernels": "task-cpu-kernels",
+    "create-agent-skill": "task-create-agent-skill",
+    "create-mcp-app": "task-create-mcp-app",
+    "create-viz": "task-create-viz",
+    "cuda-kernels": "task-cuda-kernels",
+    "cuda-python": "task-cuda-python",
+    "debug-native-process": "task-debug-native-process",
+    "define-host-fpga-transactions": "names",
+    "derive-review-guidelines": "task-derive-review-guidelines",
+    "design-critique": "unblind",
+    "design-numerical-experiment": "task-design-numerical-experiment",
+    "design-product-workflow": "design-product-workflow",
+    "develop-migen": "task-develop-migen",
+    "diagnose-cmake-linking": "task-diagnose-cmake-linking",
+    "diagnose-flaky-tests": "task-diagnose-flaky-tests",
+    "diagnose-memory-growth": "task-diagnose-memory-growth",
+    "diagnose-native-concurrency": "task-diagnose-native-concurrency",
+    "dimensional-analysis": "dimensional-analysis",
+    "docx": "task-docx",
+    "drawio": "task-drawio",
+    "drawio-to-visio": "task-drawio-to-visio",
+    "dvb-gse": "task-dvb-gse",
+    "dwarf-expert": "research",
+    "emulate-binary-function": "tools",
+    "estimate-resource-budget": "task-estimate-resource-budget",
+    "evolve-software-contracts": "task-evolve-software-contracts",
+    "execute-stateful-tools": "execute-stateful-tools",
+    "fpga-timing-closure": "task-fpga-timing-closure",
+    "frontend-design": "task-frontend-design",
+    "fuzzing-dictionary": "tools",
+    "fuzzing-obstacles": "debug",
+    "gh-address-comments": "gh-address-comments",
+    "gh-fix-ci": "gh-fix-ci",
+    "glab": "task-glab",
+    "harness-writing": "tools",
+    "implement-wire-format": "implement-wire-format",
+    "inspect-kernel-codegen": "inspect-kernel-codegen",
+    "jetson-customize-clocks": "task-jetson-customize-clocks",
+    "jetson-diagnostic": "task-jetson-diagnostic",
+    "jetson-memory-audit": "task-jetson-memory-audit",
+    "jetson-video-benchmark": "task-jetson-video-benchmark",
+    "jetson-video-capability": "task-jetson-video-capability",
+    "jetson-video-pipeline": "jetson-video-pipeline",
+    "jetson-video-recipe": "jetson-video-recipe",
+    "jetson-video-setup": "task-jetson-video-setup",
+    "jupyter-notebook": "task-jupyter-notebook",
+    "klee": "task-klee",
+    "libfuzzer": "tools",
+    "linux-perf": "linux-perf",
+    "litescope-capture": "litescope-capture",
+    "litex-bringup": "task-litex-bringup",
+    "litex-build-and-load": "finish",
+    "litex-csr-debug": "task-litex-csr-debug",
+    "litex-timing-triage": "micro",
+    "maintain-technical-docs": "task-maintain-technical-docs",
+    "mcp-builder": "task-mcp-builder",
+    "mkl-extension-advisor": "task-mkl-extension-advisor",
+    "modelsim-headless": "task-modelsim-headless",
+    "modern-cpp": "task-modern-cpp",
+    "modern-python": "task-modern-python",
+    "mutation-testing": "task-mutation-testing",
+    "navigate-project": "order",
+    "nsight-port-cpu-to-gpu": "nsight-port-cpu-to-gpu",
+    "onetbb-quickstart": "task-onetbb-quickstart",
+    "openslides": "task-openslides",
+    "operate-hardware-lab": "task-operate-hardware-lab",
+    "optimize-build-time": "task-optimize-build-time",
+    "optimize-embedded-cuda": "task-optimize-embedded-cuda",
+    "optimize-ise-footprint": "task-optimize-ise-footprint",
+    "organize-agent-ready-repository": "task-organize-agent-ready-repository",
+    "package-offline-tool": "task-package-offline-tool",
+    "pdf": "task-pdf",
+    "performance-patterns": "fit",
+    "plan-software-change": "task-plan-software-change",
+    "playwright": "playwright",
+    "pptx": "plain",
+    "prepare-for-push": "caution",
+    "profile-stream-pipeline": "task-profile-stream-pipeline",
+    "property-based-testing": "task-property-based-testing",
+    "qemu-board-modeling": "small",
+    "qemu-boot-run": "qemu-boot-run",
+    "qemu-build": "qemu-build",
+    "qemu-codebase": "order",
+    "qemu-debug": "task-qemu-debug",
+    "qemu-model-verification": "qemu-model-verification",
+    "qemu-peripheral-modeling": "small",
+    "qemu-qtest": "task-qemu-qtest",
+    "qemu-register-extraction": "research",
+    "qemu-tcg-backend": "task-qemu-tcg-backend",
+    "qemu-tcg-frontend": "task-qemu-tcg-frontend",
+    "qualify-fpga-image": "finish",
+    "research-technical-authority": "task-research-technical-authority",
+    "reverse-engineer-anything": "research",
+    "review-measurement-view": "task-review-measurement-view",
+    "review-software-change": "task-review-software-change",
+    "run-reproducible-benchmark": "task-run-reproducible-benchmark",
+    "run-windows-app": "task-run-windows-app",
+    "sarif-parsing": "tools",
+    "sby": "task-sby",
+    "screenshot": "task-screenshot",
+    "semgrep": "tools",
+    "simulate-verilator": "task-simulate-verilator",
+    "skill-extractor": "task-skill-extractor",
+    "spec-to-code-compliance": "evidence",
+    "statistical-analysis": "task-statistical-analysis",
+    "sv2v": "task-sv2v",
+    "systematic-debugging": "task-systematic-debugging",
+    "theme-factory": "task-theme-factory",
+    "tla-plus": "task-tla-plus",
+    "trace-yocto-build": "trace-yocto-build",
+    "use-angr-analysis": "research",
+    "validate-data": "task-validate-data",
+    "validate-formal-property": "validate-formal-property",
+    "validate-sampled-stream": "task-validate-sampled-stream",
+    "validate-standard": "task-validate-standard",
+    "variant-analysis": "research",
+    "verify-host-rtl-integration": "task-verify-host-rtl-integration",
+    "verify-software-change": "observe",
+    "verify-spatial-bindings": "task-verify-spatial-bindings",
+    "vita49-difi": "task-vita49-difi",
+    "wireshark-lua-dissector": "task-wireshark-lua-dissector",
+    "write-bash-automation": "task-write-bash-automation",
+    "xlsx": "task-xlsx",
+    "yosys": "task-yosys"
+  }
+}
