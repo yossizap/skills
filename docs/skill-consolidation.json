@@ -1,0 +1,16 @@
+{
+  "retired_entries": [
+    {
+      "removed": "data-visualization",
+      "canonical": "create-viz",
+      "reference": "plugins/visual-design/skills/create-viz/references/chart-design-and-patterns.md"
+    },
+    {
+      "removed": "vivado-batch-flows",
+      "canonical": "build-vivado-offline",
+      "reference": "plugins/fpga-optimization/skills/build-vivado-offline/references/batch-and-ooc.md"
+    }
+  ],
+  "runtime_aliases": false,
+  "note": "Use the canonical entrypoint names; historical names are not separately registered aliases."
+}
