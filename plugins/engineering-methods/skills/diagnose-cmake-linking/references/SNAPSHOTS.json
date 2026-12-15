@@ -1,0 +1,14 @@
+[
+  {
+    "file": "cmake-toolchains.html",
+    "url": "https://cmake.org/cmake/help/latest/manual/cmake-toolchains.7.html",
+    "snapshot_date": "2026-12-10",
+    "sha256": "b63f7c0875175eba6239bd0dce2fb93ec7dc0ad674a6546f33e9a155a60dc83c"
+  },
+  {
+    "file": "cmake-rpath.html",
+    "url": "https://cmake.org/cmake/help/latest/prop_tgt/INSTALL_RPATH.html",
+    "snapshot_date": "2026-12-10",
+    "sha256": "c7bb38f363f540fe538c97e72a60a0fc39a80f451d42f50e74587320d4debc76"
+  }
+]

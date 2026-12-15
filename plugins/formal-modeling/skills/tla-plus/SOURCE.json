@@ -1,0 +1,4 @@
+{
+  "upstream": "https://github.com/apache/cassandra",
+  "revision": "e30baf268cbd273a4c201702e973c89c78302c39"
+}

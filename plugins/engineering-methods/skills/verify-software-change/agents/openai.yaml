@@ -1,0 +1,3 @@
+interface:
+  display_name: "Verify software changes"
+  short_description: "Select focused checks and state their proof scope"

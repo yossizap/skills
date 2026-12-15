@@ -1,0 +1,5 @@
+{
+  "name": "cuda-porting",
+  "version": "0.1.0",
+  "description": "CPU-to-GPU porting and version-aware CUDA Python kernel interoperability."
+}

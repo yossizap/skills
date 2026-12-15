@@ -1,0 +1,5 @@
+{
+  "name": "binary-execution",
+  "version": "0.1.0",
+  "description": "Binary emulation, REA/Ghidra analysis, Wine execution, angr, DWARF and native debugging."
+}

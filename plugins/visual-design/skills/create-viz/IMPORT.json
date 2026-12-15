@@ -1,0 +1,23 @@
+{
+  "url": "https://github.com/anthropics/knowledge-work-plugins",
+  "revision": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+  "adaptations": [
+    "Bundle connector guidance with the individual skill.",
+    "Consolidate duplicate entrypoints or narrow routing to distinct task ownership; preserve useful source references without automatic workflow stacking."
+  ],
+  "merged_sources": [
+    {
+      "retired_entrypoint": "data-visualization",
+      "source": {
+        "url": "https://github.com/anthropics/knowledge-work-plugins",
+        "revision": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+        "adaptations": []
+      },
+      "merged_payload_sha256": "5811e8b3547cda6bc8af118aaf0d7589e8861cdc9facce6372dc78aea99ab87d",
+      "retained_reference": "references/chart-design-and-patterns.md",
+      "adaptations": [
+        "Preserve useful detail as an on-demand reference under one canonical entrypoint."
+      ]
+    }
+  ]
+}

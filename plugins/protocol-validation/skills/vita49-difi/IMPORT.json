@@ -1,0 +1,9 @@
+{
+  "url": "https://github.com/Tomer-Harari/claude-fpga-skills",
+  "revision": "93b18a85ac963c9c05c1275584cdb9dbb74e79c3",
+  "source_path": "skills/vita49-difi",
+  "adaptations": [
+    "Require exact edition/profile and qualify interoperability as evidence rather than compliance proof.",
+    "Resolve inconsistent VRT sequence-scope claims from authority; retain scoped activation and offline runners."
+  ]
+}

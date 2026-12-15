@@ -1,0 +1,5 @@
+{
+  "name": "jetson-workflows",
+  "description": "Jetson runtime diagnostics, codec pipelines and image clock policy.",
+  "version": "0.1.0"
+}

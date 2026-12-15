@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/processmission/oh-my-qemu",
+  "revision": "b5f5e2b2955a1f9023ce004933087ba731917e39",
+  "source_path": "qemu-register-extraction",
+  "adaptations": [
+    "Bundle the referenced framework-decision template from the same upstream suite."
+  ]
+}

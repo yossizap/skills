@@ -1,0 +1,9 @@
+{
+  "url": "https://github.com/intel/intel-performance-skills",
+  "revision": "3e33aecabb956ec48526b3f842f4f70ae96d98ff",
+  "source_path": "linux-perf",
+  "adaptations": [
+    "Use evidence-based perf permission diagnosis; preserve existing privilege authorization.",
+    "Scope accumulator optimization to the actual arithmetic contract."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "url": "https://github.com/intel/skills",
+  "revision": "db4a2d4eb88cd9cf4f21f27fb8742282d2bfe53c",
+  "source_path": "skills/onetbb-quickstart",
+  "adaptations": [
+    "Keep task-specific value; remove repeated approvals, automatic broad audits/tool migrations and host-specific dispatch.",
+    "Use actual installed versions and staged offline assets; no runtime/service qualification is implied.",
+    "Retain selected helpers/themes with provenance; modified content is not covered by upstream NVIDIA signatures or benchmark claims."
+  ]
+}

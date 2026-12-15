@@ -1,0 +1,122 @@
+name: Publish SkillHub
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - package.json
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the current version instead of dry-run only
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-skillhub
+  cancel-in-progress: false
+
+jobs:
+  package-and-publish:
+    if: github.repository == 'Larry-Labs/drawio-to-visio'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Determine whether to publish
+        id: release
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          REQUESTED_PUBLISH: ${{ inputs.publish || false }}
+        run: |
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            echo "publish=$REQUESTED_PUBLISH" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          current_version="$(node -p "require('./package.json').version")"
+          previous_version="$(git show "$BEFORE_SHA:package.json" \
+            | node -e "let value=''; process.stdin.on('data', chunk => value += chunk); process.stdin.on('end', () => console.log(JSON.parse(value).version));")"
+
+          if [[ "$current_version" == "$previous_version" ]]; then
+            echo "package.json changed without a version change; publish skipped"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            node -e '
+              const [previous, current] = process.argv.slice(1);
+              const parse = (value) => {
+                const match = /^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/.exec(value);
+                if (!match) throw new Error(`release version must be MAJOR.MINOR.PATCH: ${value}`);
+                return match.slice(1).map(Number);
+              };
+              const left = parse(previous);
+              const right = parse(current);
+              const comparison = right.findIndex((value, index) => value !== left[index]);
+              if (comparison < 0 || right[comparison] < left[comparison]) {
+                throw new Error(`release version must increase: ${previous} -> ${current}`);
+              }
+            ' "$previous_version" "$current_version"
+            echo "version changed: $previous_version -> $current_version"
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Node dependencies
+        run: npm ci
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run real conversion smoke test
+        run: |
+          bash scripts/convert_drawio_to_vsdx.sh \
+            tests/fixtures/minimal.drawio \
+            "$RUNNER_TEMP/minimal.vsdx" \
+            --expect "CI conversion marker"
+      - name: Build SkillHub package
+        run: python scripts/prepare_skillhub_package.py "$RUNNER_TEMP/skillhub-package"
+      - name: Install pinned SkillHub CLI
+        run: |
+          mkdir "$RUNNER_TEMP/skillhub-kit"
+          curl -fsSL \
+            https://skillhub-1388575217.cos.ap-guangzhou.myqcloud.com/install/skillhub-cli-2026.8.5.tar.gz \
+            -o "$RUNNER_TEMP/skillhub-cli-2026.8.5.tar.gz"
+          echo "3bbe2ba15ada2eb7a94a2b760fead83be5f4164ab28a6c8b0944dbc539f7e236  $RUNNER_TEMP/skillhub-cli-2026.8.5.tar.gz" \
+            | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/skillhub-cli-2026.8.5.tar.gz" \
+            -C "$RUNNER_TEMP/skillhub-kit"
+          bash "$RUNNER_TEMP/skillhub-kit/cli/install.sh" \
+            --cli-only \
+            --kit-version 2026.8.5 \
+            --no-self-upgrade
+      - name: Validate SkillHub package
+        run: >-
+          "$HOME/.local/bin/skillhub" publish
+          "$RUNNER_TEMP/skillhub-package"
+          --changelog "Automated GitHub release ${GITHUB_SHA}"
+          --dry-run
+          --json
+      - name: Publish SkillHub version
+        if: steps.release.outputs.publish == 'true'
+        env:
+          SKILLHUB_TOKEN: ${{ secrets.SKILLHUB_TOKEN }}
+        run: |
+          if [[ -z "$SKILLHUB_TOKEN" ]]; then
+            echo "ERROR: repository secret SKILLHUB_TOKEN is not configured" >&2
+            exit 1
+          fi
+          "$HOME/.local/bin/skillhub" publish \
+            "$RUNNER_TEMP/skillhub-package" \
+            --changelog "Automated GitHub release ${GITHUB_SHA}" \
+            --json

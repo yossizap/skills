@@ -1,0 +1,3 @@
+interface:
+  display_name: "Operate hardware labs"
+  short_description: "Trace build artifacts to identified bench results"

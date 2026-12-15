@@ -1,0 +1,7 @@
+{
+  "url": "https://github.com/anthropics/knowledge-work-plugins",
+  "revision": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+  "adaptations": [
+    "Bundle connector guidance with the individual skill."
+  ]
+}

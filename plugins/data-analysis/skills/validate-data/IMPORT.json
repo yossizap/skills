@@ -1,0 +1,11 @@
+{
+  "url": "https://github.com/anthropics/knowledge-work-plugins",
+  "revision": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+  "source_path": "data/skills/validate-data",
+  "adaptations": [
+    "Keep task-specific value; remove repeated approvals, automatic broad audits/tool migrations and host-specific dispatch.",
+    "Use actual installed versions and staged offline assets; no runtime/service qualification is implied.",
+    "Retain selected helpers/themes with provenance; modified content is not covered by upstream NVIDIA signatures or benchmark claims.",
+    "Consolidate duplicate entrypoints or narrow routing to distinct task ownership; preserve useful source references without automatic workflow stacking."
+  ]
+}

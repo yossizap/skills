@@ -1,0 +1,3 @@
+# run-windows-app
+
+Read [SKILL.md](SKILL.md). This is a locally adapted, task-scoped execution procedure.

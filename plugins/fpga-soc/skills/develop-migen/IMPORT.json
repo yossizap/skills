@@ -1,0 +1,9 @@
+{
+  "origin": "Locally generalized engineering procedure",
+  "sources": [
+    "Migen FHDL and simulation manuals"
+  ],
+  "adaptations": [
+    "Portable task-scoped instructions; no personal repository dependency, target identity or fixed local command."
+  ]
+}

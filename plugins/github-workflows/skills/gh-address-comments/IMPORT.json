@@ -1,0 +1,10 @@
+{
+  "url": "https://github.com/openai/skills",
+  "revision": "49f948faa9258a0c61caceaf225e179651397431",
+  "source_path": "skills/.curated/gh-address-comments",
+  "adaptations": [
+    "Keep task-specific value; remove repeated approvals, automatic broad audits/tool migrations and host-specific dispatch.",
+    "Use actual installed versions and staged offline assets; no runtime/service qualification is implied.",
+    "Retain selected helpers/themes with provenance; modified content is not covered by upstream NVIDIA signatures or benchmark claims."
+  ]
+}

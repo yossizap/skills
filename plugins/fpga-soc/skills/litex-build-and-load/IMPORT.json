@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/enjoy-digital/litex",
+  "revision": "210fd960858244439d7cb0d3a5073fa0803930a5",
+  "source_path": "doc/agent/skills/litex-build-and-load",
+  "adaptations": [
+    "Bound waits and qualify elaboration, lower-clock diagnosis and CDC claims where applicable."
+  ]
+}

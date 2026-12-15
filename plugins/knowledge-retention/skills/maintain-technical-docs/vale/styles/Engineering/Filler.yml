@@ -1,0 +1,31 @@
+extends: existence
+message: "Check whether the sentence needs '%s'. Prefer the concrete action or result."
+level: suggestion
+ignorecase: true
+tokens:
+  - 'it is (?:important|worth) (?:to note|noting) that'
+  - 'delve into'
+  - 'seamlessly'
+  - 'serves as a testament to'
+  - 'in the ever-evolving landscape'
+  - 'feel free to'
+  - 'the maintained owner'
+  - 'plays? a pivotal role in'
+  - 'game-changing'
+  - 'powerful and flexible'
+  - 'robust and reliable'
+  - 'comprehensive solution'
+  - 'in this section,? we (?:will|shall) (?:explore|discuss|delve into)'
+  - 'let[’\x27]s (?:dive into|take a closer look at)'
+  - 'as requested,? I(?: have|[’\x27]ve)'
+  - 'here[’\x27]s a breakdown'
+  - 'it[’\x27]s not just .{1,45}, it[’\x27]s'
+  - 'is responsible for (?:managing|handling|performing|providing)'
+  - 'a seamless (?:experience|workflow|way to)'
+  - 'a robust solution for'
+  - 'a simple yet powerful'
+  - 'a powerful and (?:highly )?scalable'
+  - 'delivering a delightful'
+  - 'thoughtfully (?:update|returns?|checking)'
+  - 'carefully crafted'
+  - 'empowers (?:users|operators|developers) to'

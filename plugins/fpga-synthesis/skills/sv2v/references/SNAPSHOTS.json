@@ -1,0 +1,11 @@
+{
+  "references": [
+    {
+      "file": "sv2v-README.md",
+      "source": "https://raw.githubusercontent.com/zachjs/sv2v/master/README.md",
+      "snapshot_date": "2026-12-10",
+      "sha256": "0c81845d3b72b950848a9f9ab500f385307e6a5560c9733746f1b73e8de99492"
+    }
+  ],
+  "scope": "Focused tool behavior references, not a device-family manual corpus."
+}

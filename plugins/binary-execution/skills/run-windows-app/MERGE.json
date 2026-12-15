@@ -1,0 +1,19 @@
+{
+  "status": "selectively consolidated",
+  "sources": [
+    "https://github.com/bigdata2211it-web/ai-wine-skills",
+    "https://github.com/artificialguybr/wine-macos-ai-runner",
+    "https://github.com/howdeploy/kisa-stack"
+  ],
+  "adopted": [
+    "runner and bottle identity",
+    "runtime and graphics diagnosis",
+    "host device visibility and handle access"
+  ],
+  "adaptations": [
+    "Architecture and WoW64 decisions are runner-specific.",
+    "Runtime installation follows application evidence.",
+    "Device-specific registry recipes are conditional."
+  ],
+  "execution": "General instructions and references reviewed; no particular application compatibility result claimed."
+}

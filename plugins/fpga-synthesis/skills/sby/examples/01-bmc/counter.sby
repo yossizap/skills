@@ -1,0 +1,18 @@
+[tasks]
+negative
+positive
+
+[options]
+mode bmc
+depth 10
+
+[engines]
+smtbmc z3
+
+[script]
+negative: read -formal counter.sv
+positive: read -formal -D POSITIVE counter.sv
+prep -top counter
+
+[files]
+counter.sv

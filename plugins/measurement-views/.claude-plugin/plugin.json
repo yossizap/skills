@@ -1,0 +1,5 @@
+{
+  "name": "measurement-views",
+  "version": "0.1.0",
+  "description": "Scientific plots and instrument views with traceable capture identity, units and live/replay state."
+}

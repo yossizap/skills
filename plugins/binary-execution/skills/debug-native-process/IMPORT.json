@@ -1,0 +1,7 @@
+{
+  "origin": "Locally authored portable engineering workflow",
+  "adaptations": [
+    "General task-specific build/debug/shell procedures without personal repository dependencies.",
+    "Consolidate duplicate entrypoints or narrow routing to distinct task ownership; preserve useful source references without automatic workflow stacking."
+  ]
+}

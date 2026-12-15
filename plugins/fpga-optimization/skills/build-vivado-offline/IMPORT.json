@@ -1,0 +1,29 @@
+{
+  "origin": "Locally generalized FPGA workflow",
+  "source_skill": "vivado-offline",
+  "adaptations": [
+    "Removed board identities, personal repository paths and historical experiments.",
+    "Resolve maintained runners and release-matched tool references in the owning project.",
+    "No source repository or manual corpus dependency.",
+    "Consolidate duplicate entrypoints or narrow routing to distinct task ownership; preserve useful source references without automatic workflow stacking."
+  ],
+  "merged_sources": [
+    {
+      "retired_entrypoint": "vivado-batch-flows",
+      "source": {
+        "url": "https://github.com/Tomer-Harari/claude-fpga-skills",
+        "revision": "93b18a85ac963c9c05c1275584cdb9dbb74e79c3",
+        "source_path": "skills/vivado-batch-flows",
+        "adaptations": [
+          "Remove fixed device/clock and one-synthesis-per-process rules.",
+          "Require real error/path checks and retain diagnostic evidence."
+        ]
+      },
+      "merged_payload_sha256": "47e42499e23abe591f6592418679b7609f453a993d8489ecfa73c8b12d7ac68e",
+      "retained_reference": "references/batch-and-ooc.md",
+      "adaptations": [
+        "Preserve useful detail as an on-demand reference under one canonical entrypoint."
+      ]
+    }
+  ]
+}

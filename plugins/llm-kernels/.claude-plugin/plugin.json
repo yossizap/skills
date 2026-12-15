@@ -1,0 +1,5 @@
+{
+  "name": "llm-kernels",
+  "version": "0.1.0",
+  "description": "CPU and CUDA kernels for the selected Hugging Face kernel ecosystem."
+}

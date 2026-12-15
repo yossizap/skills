@@ -1,0 +1,5 @@
+{
+  "name": "fpga-synthesis",
+  "version": "0.1.0",
+  "description": "Yosys synthesis, SymbiYosys tasks and sv2v translation."
+}

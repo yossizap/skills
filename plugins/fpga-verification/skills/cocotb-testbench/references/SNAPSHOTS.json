@@ -1,0 +1,11 @@
+{
+  "references": [
+    {
+      "file": "cocotb-timing.rst",
+      "source": "https://raw.githubusercontent.com/cocotb/cocotb/master/docs/source/timing_model.rst",
+      "snapshot_date": "2026-12-10",
+      "sha256": "8eac5762172efb94c4a74b416e4fa6a9358e2d4fd7620460c6e613e615867465"
+    }
+  ],
+  "scope": "Focused tool behavior references, not a device-family manual corpus."
+}

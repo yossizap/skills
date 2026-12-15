@@ -1,0 +1,20 @@
+# Selected from Microsoft.Wordiness. See ../../LICENSE.
+extends: substitution
+message: "Consider '%s' for '%s' if it preserves the meaning."
+ignorecase: true
+level: suggestion
+swap:
+  in order to: to
+  (?:previous|prior) to: before
+  (?:utilize|make use of): use
+  at a later date: later
+  at the present time: now
+  at this point in time: now
+  (?:based on|because of|due to) the fact that: because
+  (?:despite|in spite of) the fact that: although
+  has the ability to: can
+  in the event that: if
+  for the duration of: throughout
+  at this time: now
+  as a means of: for
+  in the case of: for

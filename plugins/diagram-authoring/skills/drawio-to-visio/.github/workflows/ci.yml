@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Node dependencies
+        run: npm ci
+      - name: Install Agent Skills validator
+        run: python -m pip install skills-ref==0.1.1
+      - name: Validate Skill format
+        run: agentskills validate "$GITHUB_WORKSPACE"
+      - name: Check script syntax
+        run: |
+          bash -n scripts/convert_drawio_to_vsdx.sh
+          node --check scripts/export_vsdx.js
+          python -m py_compile scripts/validate_vsdx.py
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run real browser conversion
+        run: |
+          bash scripts/convert_drawio_to_vsdx.sh \
+            tests/fixtures/minimal.drawio \
+            "$RUNNER_TEMP/minimal.vsdx" \
+            --expect "CI conversion marker"
+      - name: Audit Node dependencies
+        run: npm audit --omit=dev --registry=https://registry.npmjs.org/

@@ -1,0 +1,9 @@
+{
+  "url": "https://github.com/jgraph/drawio-mcp",
+  "revision": "a180a6306781f224fd7108e0c634b9a9d698202b",
+  "source_path": "drawio",
+  "adaptations": [
+    "Bundle XML/style references for offline use.",
+    "Stage converter assets with digests; allow local bundle base and provide offline conversion wrapper."
+  ]
+}

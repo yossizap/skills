@@ -1,0 +1,10 @@
+{
+  "url": "https://github.com/anthropics/skills",
+  "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+  "source_path": "skills/theme-factory",
+  "adaptations": [
+    "Keep task-specific value; remove repeated approvals, automatic broad audits/tool migrations and host-specific dispatch.",
+    "Use actual installed versions and staged offline assets; no runtime/service qualification is implied.",
+    "Retain selected helpers/themes with provenance; modified content is not covered by upstream NVIDIA signatures or benchmark claims."
+  ]
+}

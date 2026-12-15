@@ -1,0 +1,22 @@
+[
+  {
+    "file": "scripts/common.sh",
+    "sha256": "7812b16b95387ef041f8482920b98f0dc63e3d0e52d7e36af342bc8dc1ba92a2"
+  },
+  {
+    "file": "scripts/detect_jetson.sh",
+    "sha256": "b09f98d71699bb79b1c6b4af0a073b31bd6af2d860079c6059a76a6ce96ab7c9"
+  },
+  {
+    "file": "scripts/mem_summary.sh",
+    "sha256": "92607a12f2849385cbb2199cee1bdb85d44530ee7e85fac795af28a3cbb20162"
+  },
+  {
+    "file": "scripts/runtime_probes.sh",
+    "sha256": "e07dfb204d464a648fa2a141de7b26aae5aa47a5d29858fb279e45e26f112d93"
+  },
+  {
+    "file": "scripts/snapshot.sh",
+    "sha256": "2c91cadb607798499a6ca425fb004d50a26b76cc5cb145b9b4285b8f1a005ccf"
+  }
+]

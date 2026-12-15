@@ -1,0 +1,9 @@
+{
+  "origin": "Locally generalized engineering procedure",
+  "sources": [
+    "Maintained UHD command/streaming and simulation procedures"
+  ],
+  "adaptations": [
+    "Portable task-scoped instructions; no personal repository dependency, target identity or fixed local command."
+  ]
+}

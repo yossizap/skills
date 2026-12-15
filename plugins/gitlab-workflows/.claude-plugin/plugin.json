@@ -1,0 +1,5 @@
+{
+  "name": "gitlab-workflows",
+  "version": "0.1.0",
+  "description": "GitLab issues, merge requests and CI/CD through the official glab workflow."
+}

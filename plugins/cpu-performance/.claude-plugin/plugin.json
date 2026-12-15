@@ -1,0 +1,5 @@
+{
+  "name": "cpu-performance",
+  "version": "0.1.0",
+  "description": "CPU profiling, C++ parallelism and numerical backend analysis."
+}

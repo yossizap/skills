@@ -1,0 +1,6 @@
+{
+  "origin": "Locally authored portable engineering workflow",
+  "adaptations": [
+    "General task-specific build/debug/shell procedures without personal repository dependencies."
+  ]
+}

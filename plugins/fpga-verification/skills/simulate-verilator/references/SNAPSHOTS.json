@@ -1,0 +1,11 @@
+{
+  "references": [
+    {
+      "file": "verilator-simulating.html",
+      "source": "https://verilator.org/guide/latest/simulating.html",
+      "snapshot_date": "2026-12-10",
+      "sha256": "58e701c2c1d3af3fb4f5baf4e212281b04b8318e5d28aa9380c196ec9d508f62"
+    }
+  ],
+  "scope": "Focused tool behavior references, not a device-family manual corpus."
+}

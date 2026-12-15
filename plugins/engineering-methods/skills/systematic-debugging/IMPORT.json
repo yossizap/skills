@@ -1,0 +1,7 @@
+{
+  "url": "https://github.com/obra/superpowers",
+  "revision": "22f0b463e7a5e579904dd6211a520321035526f7",
+  "adaptations": [
+    "Consolidate duplicate entrypoints or narrow routing to distinct task ownership; preserve useful source references without automatic workflow stacking."
+  ]
+}

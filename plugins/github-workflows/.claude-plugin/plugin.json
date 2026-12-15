@@ -1,0 +1,5 @@
+{
+  "name": "github-workflows",
+  "description": "GitHub Actions failure diagnosis and PR review-comment workflows through gh.",
+  "version": "0.1.0"
+}

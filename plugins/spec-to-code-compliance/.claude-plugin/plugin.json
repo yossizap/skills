@@ -1,0 +1,10 @@
+{
+  "name": "spec-to-code-compliance",
+  "version": "2.0.2",
+  "description": "Implementation comparison against the documentation that specifies it.",
+  "author": {
+    "name": "Omar Inuwa",
+    "email": "opensource@trailofbits.com",
+    "url": "https://github.com/trailofbits"
+  }
+}

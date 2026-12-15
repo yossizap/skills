@@ -1,0 +1,11 @@
+{
+  "references": [
+    {
+      "file": "sby-reference.rst",
+      "source": "https://raw.githubusercontent.com/YosysHQ/sby/main/docs/source/reference.rst",
+      "snapshot_date": "2026-12-10",
+      "sha256": "f4246b7c466c1e3f0daa24f85996fcd4289b5fa4f510d5ebb92857d6fa43b979"
+    }
+  ],
+  "scope": "Focused tool behavior references, not a device-family manual corpus."
+}

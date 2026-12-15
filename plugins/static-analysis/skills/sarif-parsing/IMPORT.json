@@ -1,0 +1,12 @@
+{
+  "url": "https://github.com/trailofbits/skills",
+  "revision": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+  "source_path": "plugins/static-analysis/skills/sarif-parsing",
+  "adaptations": [
+    "Substantially shorten to distinct task-specific procedures and preserve the source attribution.",
+    "Remove automatic audits, mandatory reports, repeated approvals and host-specific Workflow/Task orchestration.",
+    "Preserve existing language/toolchain/ABI choices; use local staged tools and scope checks to the task.",
+    "Retain standard-library SARIF helpers/fixtures; add postponed annotations for Python 3.8 compatibility and document resolver limitations."
+  ],
+  "retained_novelty": "Inherited severity and path-aware finding identity/helpers"
+}

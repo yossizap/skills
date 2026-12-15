@@ -1,0 +1,44 @@
+# Local history, snapshots and runtime installations
+.local/
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+/dist/
+/integrations/angr-mcp/
+/runtime-assets.json
+/installed-skills.md
+# Downloaded reference material is staged explicitly, independently of skills.
+/reference-library/downloads/
+/reference-library/upstream/
+
+# Independently versioned offline corpus; preserved locally with its own history.
+/reference-library/
+
+# Downloaded draw.io runtime cache; source URLs are retained separately.
+/plugins/diagram-authoring/skills/drawio/assets/converter-bundles/
+
+# Optional publisher snapshots retained on the local machine.
+/plugins/binary-execution/skills/debug-native-process/references/gdb-files.html
+/plugins/binary-execution/skills/debug-native-process/references/gdb-core.html
+/plugins/engineering-methods/skills/diagnose-cmake-linking/references/cmake-toolchains.html
+/plugins/engineering-methods/skills/diagnose-cmake-linking/references/cmake-rpath.html
+/plugins/engineering-methods/skills/write-bash-automation/references/shellcheck-README.md
+/plugins/formal-modeling/skills/alloy/references/alloy-documentation.html
+/plugins/formal-modeling/skills/alloy/references/alloy6.html
+/plugins/formal-modeling/skills/cbmc/references/cbmc-tutorial.html
+/plugins/formal-modeling/skills/cbmc/references/cbmc-properties.html
+/plugins/formal-modeling/skills/klee/references/klee-function.html
+/plugins/formal-modeling/skills/klee/references/klee-options.html
+/plugins/formal-modeling/skills/klee/references/klee-tools.html
+/plugins/formal-modeling/skills/klee/references/include/klee/klee.h
+/plugins/fpga-soc/skills/develop-migen/references/migen-fhdl.html
+/plugins/fpga-soc/skills/develop-migen/references/migen-simulation.html
+/plugins/fpga-synthesis/skills/sby/references/sby-reference.rst
+/plugins/fpga-synthesis/skills/sv2v/references/sv2v-README.md
+/plugins/fpga-verification/skills/cocotb-testbench/references/cocotb-timing.rst
+/plugins/fpga-verification/skills/simulate-verilator/references/verilator-simulating.html
+/plugins/tool-workflows/skills/mcp-builder/reference/python-mcp-README.md

@@ -1,0 +1,10 @@
+{
+  "url": "https://github.com/NVIDIA/skills",
+  "revision": "626c9593352f068759a77201ac3f3ea8c31a8098",
+  "source_path": "skills/jetson-video-recipe",
+  "adaptations": [
+    "Keep task-specific value; remove repeated approvals, automatic broad audits/tool migrations and host-specific dispatch.",
+    "Use actual installed versions and staged offline assets; no runtime/service qualification is implied.",
+    "Retain selected helpers/themes with provenance; modified content is not covered by upstream NVIDIA signatures or benchmark claims."
+  ]
+}
