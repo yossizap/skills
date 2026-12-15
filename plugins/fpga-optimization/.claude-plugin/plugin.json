@@ -1,0 +1,5 @@
+{
+  "name": "fpga-optimization",
+  "description": "Offline ISE/Vivado builds, resource optimization and timing closure.",
+  "version": "0.1.0"
+}

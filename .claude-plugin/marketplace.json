@@ -1,0 +1,192 @@
+{
+  "name": "engineering-profiles",
+  "owner": {
+    "name": "Engineering Profiles maintainers"
+  },
+  "metadata": {
+    "version": "0.1.0",
+    "description": "Engineering skills and offline references"
+  },
+  "plugins": [
+    {
+      "name": "kernel-engineering",
+      "description": "CPU, DSP and embedded CUDA code generation, optimization and pipeline profiling.",
+      "version": "0.1.0",
+      "source": "./plugins/kernel-engineering"
+    },
+    {
+      "name": "protocol-validation",
+      "description": "Wire formats, sample continuity, units, standards and scoped formal requirements.",
+      "version": "0.1.0",
+      "source": "./plugins/protocol-validation"
+    },
+    {
+      "name": "measurement-views",
+      "description": "Scientific plots and instrument views with traceable capture identity, units and live/replay state.",
+      "version": "0.1.0",
+      "source": "./plugins/measurement-views"
+    },
+    {
+      "name": "yocto-builds",
+      "description": "Yocto metadata selection, build-failure diagnosis and build-to-image traceability.",
+      "version": "0.1.0",
+      "source": "./plugins/yocto-builds"
+    },
+    {
+      "name": "fuzz-testing",
+      "description": "C/C++ and Python fuzzing, harnesses, structured-input dictionaries and coverage obstacles.",
+      "version": "0.1.0",
+      "source": "./plugins/fuzz-testing"
+    },
+    {
+      "name": "gitlab-workflows",
+      "description": "GitLab issues, merge requests and CI/CD through the official glab workflow.",
+      "version": "0.1.0",
+      "source": "./plugins/gitlab-workflows"
+    },
+    {
+      "name": "cuda-diagnostics",
+      "description": "CUDA correctness diagnosis with NVIDIA Compute Sanitizer.",
+      "version": "0.1.0",
+      "source": "./plugins/cuda-diagnostics"
+    },
+    {
+      "name": "cuda-porting",
+      "version": "0.1.0",
+      "description": "CPU-to-GPU porting and version-aware CUDA Python kernel interoperability.",
+      "source": "./plugins/cuda-porting"
+    },
+    {
+      "name": "spec-to-code-compliance",
+      "version": "2.0.2",
+      "description": "Implementation comparison against the documentation that specifies it.",
+      "source": "./plugins/spec-to-code-compliance"
+    },
+    {
+      "name": "qemu-modeling",
+      "source": "./plugins/qemu-modeling",
+      "description": "QEMU register contracts, peripheral/board models, TCG, build, debugging and verification.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "cpu-performance",
+      "source": "./plugins/cpu-performance",
+      "description": "CPU profiling, C++ parallelism and numerical backend analysis.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "llm-kernels",
+      "source": "./plugins/llm-kernels",
+      "description": "CPU and CUDA kernels for the selected Hugging Face kernel ecosystem.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "formal-modeling",
+      "source": "./plugins/formal-modeling",
+      "description": "TLA+/TLC, bounded C/C++ checks, LLVM symbolic execution and relational models.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "diagram-authoring",
+      "source": "./plugins/diagram-authoring",
+      "description": "Editable draw.io diagrams and draw.io-to-Visio conversion.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "binary-execution",
+      "source": "./plugins/binary-execution",
+      "description": "Binary emulation, REA/Ghidra analysis, Wine execution, angr, DWARF and native debugging.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "engineering-methods",
+      "version": "0.1.0",
+      "description": "Project navigation, design, contracts, review, verification, language tooling and focused debugging.",
+      "source": "./plugins/engineering-methods"
+    },
+    {
+      "name": "knowledge-retention",
+      "version": "0.1.0",
+      "description": "Skill creation and extraction, verified lessons and maintained technical documentation.",
+      "source": "./plugins/knowledge-retention"
+    },
+    {
+      "name": "office-artifacts",
+      "version": "0.1.0",
+      "description": "Word documents, spreadsheets, presentations, OpenSlides and reusable artifact themes.",
+      "source": "./plugins/office-artifacts"
+    },
+    {
+      "name": "artifact-review",
+      "version": "0.1.0",
+      "description": "PDFs, notebooks, browser automation and screenshots.",
+      "source": "./plugins/artifact-review"
+    },
+    {
+      "name": "visual-design",
+      "version": "0.1.0",
+      "description": "Data-chart authoring, intentional interface design and design critique.",
+      "source": "./plugins/visual-design"
+    },
+    {
+      "name": "fpga-optimization",
+      "description": "Offline ISE/Vivado builds, resource optimization and timing closure.",
+      "version": "0.1.0",
+      "source": "./plugins/fpga-optimization"
+    },
+    {
+      "name": "tool-workflows",
+      "description": "Stateful tool operations, MCP/CLI development and hardware qualification.",
+      "version": "0.1.0",
+      "source": "./plugins/tool-workflows"
+    },
+    {
+      "name": "fpga-verification",
+      "version": "0.1.0",
+      "description": "RTL simulation, stream contracts, exact arithmetic, CDC and host/FPGA integration.",
+      "source": "./plugins/fpga-verification"
+    },
+    {
+      "name": "fpga-synthesis",
+      "version": "0.1.0",
+      "description": "Yosys synthesis, SymbiYosys tasks and sv2v translation.",
+      "source": "./plugins/fpga-synthesis"
+    },
+    {
+      "name": "fpga-soc",
+      "version": "0.1.0",
+      "description": "Migen gateware and official LiteX build, bring-up, CSR and LiteScope workflows.",
+      "source": "./plugins/fpga-soc"
+    },
+    {
+      "name": "static-analysis",
+      "version": "0.1.0",
+      "description": "Targeted CodeQL/Semgrep analysis and SARIF processing.",
+      "source": "./plugins/static-analysis"
+    },
+    {
+      "name": "github-workflows",
+      "description": "GitHub Actions failure diagnosis and PR review-comment workflows through gh.",
+      "version": "0.1.0",
+      "source": "./plugins/github-workflows"
+    },
+    {
+      "name": "data-analysis",
+      "description": "Engineering statistics and evidence-aware analysis review.",
+      "version": "0.1.0",
+      "source": "./plugins/data-analysis"
+    },
+    {
+      "name": "jetson-workflows",
+      "description": "Jetson runtime diagnostics, codec pipelines and image clock policy.",
+      "version": "0.1.0",
+      "source": "./plugins/jetson-workflows"
+    },
+    {
+      "name": "spatial-authoring",
+      "version": "0.1.0",
+      "description": "Editable Blender assets and verified 3D assembly, connector and interaction contracts.",
+      "source": "./plugins/spatial-authoring"
+    }
+  ]
+}

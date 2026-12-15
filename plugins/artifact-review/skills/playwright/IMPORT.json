@@ -1,0 +1,16 @@
+{
+  "url": "https://github.com/openai/skills",
+  "revision": "49f948faa9258a0c61caceaf225e179651397431",
+  "adaptations": [],
+  "derived_sources": [
+    {
+      "url": "https://github.com/anthropics/skills",
+      "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "source_path": "skills/webapp-testing",
+      "adaptations": [
+        "Merge server lifecycle into the existing Playwright workflow.",
+        "Use file logs, bound readiness/command time, reject pre-existing listeners and clean up owned POSIX process groups."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "url": "https://github.com/Tomer-Harari/claude-fpga-skills",
+  "revision": "93b18a85ac963c9c05c1275584cdb9dbb74e79c3",
+  "source_path": "skills/axi-stream-verification",
+  "adaptations": [
+    "Make acceptance edge/reset scope explicit and replace mandatory randomized-every-test quota with targeted stall coverage.",
+    "Scope AXI-specific rules to the actual claimed protocol."
+  ]
+}

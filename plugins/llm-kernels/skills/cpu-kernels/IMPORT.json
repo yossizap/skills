@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/huggingface/kernels",
+  "revision": "3a0e1df05cc0ed98e088a1da51f6d1ffb8edcc11",
+  "source_path": "cpu-kernels",
+  "adaptations": [
+    "Scope activation to kernel-builder; resolve external references against the pinned upstream."
+  ]
+}

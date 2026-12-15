@@ -1,0 +1,5 @@
+{
+  "name": "fpga-soc",
+  "version": "0.1.0",
+  "description": "Migen gateware and official LiteX build, bring-up, CSR and LiteScope workflows."
+}

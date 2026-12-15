@@ -1,0 +1,10 @@
+{
+  "url": "https://github.com/EDAPack/yosys-bin",
+  "revision": "e86f85011920447614fb64602d961bff205789c3",
+  "source_path": "skills/yosys",
+  "adaptations": [
+    "Correct frontend availability, slang invocation and CLI claims.",
+    "Require failing exit status for unresolved equivalence and separate synthesis from implementation.",
+    "Move upstream version into supported metadata for portable skill frontmatter."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "url": "https://github.com/Tomer-Harari/claude-fpga-skills",
+  "revision": "93b18a85ac963c9c05c1275584cdb9dbb74e79c3",
+  "source_path": "skills/bit-exact-verification",
+  "adaptations": [
+    "Separate conformance from characterization; do not canonize implementation defects.",
+    "Generalize image-specific observations into DSP arithmetic and boundary checks.",
+    "Consolidate duplicate entrypoints or narrow routing to distinct task ownership; preserve useful source references without automatic workflow stacking."
+  ]
+}

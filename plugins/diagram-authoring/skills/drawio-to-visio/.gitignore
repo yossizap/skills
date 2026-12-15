@@ -1,0 +1,8 @@
+.DS_Store
+.env
+.env.*
+__pycache__/
+*.py[cod]
+*.vsdx
+.drawio-to-visio-cache/
+node_modules/

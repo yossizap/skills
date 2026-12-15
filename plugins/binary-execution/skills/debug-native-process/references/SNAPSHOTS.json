@@ -1,0 +1,14 @@
+[
+  {
+    "file": "gdb-files.html",
+    "url": "https://sourceware.org/gdb/current/onlinedocs/gdb.html/Files.html",
+    "snapshot_date": "2026-12-10",
+    "sha256": "ed7a1aca28b22f7a4602a23ecc8775ac78ac7c2baaa066092dae31b136070134"
+  },
+  {
+    "file": "gdb-core.html",
+    "url": "https://sourceware.org/gdb/current/onlinedocs/gdb.html/Core-File-Generation.html",
+    "snapshot_date": "2026-12-10",
+    "sha256": "a4fd7c73e1be748e9fa88e5d4302241e75dcd945e14eade9e26cbf16f1157b48"
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "url": "https://github.com/apache/cassandra",
+  "revision": "e30baf268cbd273a4c201702e973c89c78302c39",
+  "source_path": "cassandra-scoped",
+  "adaptations": [],
+  "staged_runtime": "Pinned TLC JAR; see runtime-assets.json"
+}

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Execute stateful tools"
+  short_description: "Run MCP and API workflows with reliable recovery"

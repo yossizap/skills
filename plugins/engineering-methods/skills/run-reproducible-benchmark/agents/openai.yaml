@@ -1,0 +1,3 @@
+interface:
+  display_name: "Run reproducible benchmarks"
+  short_description: "Measure correctness, speed, capacity, and energy"

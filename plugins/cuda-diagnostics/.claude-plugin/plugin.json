@@ -1,0 +1,5 @@
+{
+  "name": "cuda-diagnostics",
+  "version": "0.1.0",
+  "description": "CUDA correctness diagnosis with NVIDIA Compute Sanitizer."
+}

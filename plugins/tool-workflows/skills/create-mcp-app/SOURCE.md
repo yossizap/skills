@@ -1,0 +1,5 @@
+# Sources and adaptation
+
+This is an original, concise workflow informed by the official [modelcontextprotocol/ext-apps create-mcp-app skill](https://github.com/modelcontextprotocol/ext-apps/blob/main/plugins/mcp-apps/skills/create-mcp-app/SKILL.md) and Anthropic's [build-mcp-app skill](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/mcp-server-dev/skills/build-mcp-app/SKILL.md). The app linkage, host lifecycle, resource MIME type and basic-host testing route follow the official ext-apps repository. The terminal-client fallback and widget selection questions were also informed by Anthropic's guidance. The wording, scope, progressive reference and checks here are newly written for this collection; no upstream code or template is copied.
+
+These sources describe different SDK major versions in their examples. This skill directs implementers to verify the installed package and matching primary source before using an import or scaffold. No upstream endorsement is implied.

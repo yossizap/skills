@@ -1,0 +1,22 @@
+[
+  {
+    "file": "viewer-static.min.js",
+    "source": "https://viewer.diagrams.net/js/viewer-static.min.js"
+  },
+  {
+    "file": "elk/drawio-elk.min.js",
+    "source": "https://viewer.diagrams.net/js/elk/drawio-elk.min.js"
+  },
+  {
+    "file": "mermaid/drawio-mermaid.min.js",
+    "source": "https://viewer.diagrams.net/js/mermaid/drawio-mermaid.min.js"
+  },
+  {
+    "file": "libavoid-js/libavoid.min.js",
+    "source": "https://viewer.diagrams.net/js/libavoid-js/libavoid.min.js"
+  },
+  {
+    "file": "libavoid-js/libavoid-routing.js",
+    "source": "https://viewer.diagrams.net/js/libavoid-js/libavoid-routing.js"
+  }
+]

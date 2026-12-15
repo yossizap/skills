@@ -1,0 +1,9 @@
+{
+  "url": "https://github.com/Tomer-Harari/claude-fpga-skills",
+  "revision": "93b18a85ac963c9c05c1275584cdb9dbb74e79c3",
+  "source_path": "skills/cocotb-testbench",
+  "adaptations": [
+    "Correct edge/ReadOnly handshake sampling guidance.",
+    "Separate specification oracles from implementation characterization and remove universal test quotas."
+  ]
+}

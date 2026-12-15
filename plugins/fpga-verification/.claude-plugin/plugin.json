@@ -1,0 +1,5 @@
+{
+  "name": "fpga-verification",
+  "version": "0.1.0",
+  "description": "RTL simulation, stream contracts, exact arithmetic, CDC and host/FPGA integration."
+}

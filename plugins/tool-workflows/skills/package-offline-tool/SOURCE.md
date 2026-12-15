@@ -1,0 +1,3 @@
+# Source and adaptations
+
+Original cross-ecosystem workflow for this collection, drafted with [create-agent-skill](../../../knowledge-retention/skills/create-agent-skill/SKILL.md). Python wheelhouse guidance follows the official [pip download](https://pip.pypa.io/en/stable/cli/pip_download/) and [offline install](https://pip.pypa.io/en/stable/user_guide/) documentation. Node staging follows [npm ci](https://docs.npmjs.com/cli/commands/npm-ci/). Optional MCPB distribution points to the upstream [bundle repository](https://github.com/modelcontextprotocol/mcpb), [manifest](https://github.com/modelcontextprotocol/mcpb/blob/main/MANIFEST.md), and [CLI](https://github.com/modelcontextprotocol/mcpb/blob/main/CLI.md). No upstream text or binary is bundled.

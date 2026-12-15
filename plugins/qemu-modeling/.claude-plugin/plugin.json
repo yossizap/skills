@@ -1,0 +1,5 @@
+{
+  "name": "qemu-modeling",
+  "version": "0.1.0",
+  "description": "QEMU register contracts, peripheral/board models, TCG, build, debugging and verification."
+}

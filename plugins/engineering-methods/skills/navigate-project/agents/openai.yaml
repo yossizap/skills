@@ -1,0 +1,3 @@
+interface:
+  display_name: "Navigate projects"
+  short_description: "Find owners, contracts, and task entry points"

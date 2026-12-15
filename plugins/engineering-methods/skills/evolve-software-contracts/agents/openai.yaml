@@ -1,0 +1,3 @@
+interface:
+  display_name: "Evolve software contracts"
+  short_description: "Align APIs, schemas, state, and build boundaries"

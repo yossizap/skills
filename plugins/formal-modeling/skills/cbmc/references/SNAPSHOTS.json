@@ -1,0 +1,14 @@
+[
+  {
+    "file": "cbmc-tutorial.html",
+    "url": "https://diffblue.github.io/cbmc/cprover-manual/md_cbmc-tutorial.html",
+    "snapshot_date": "2026-12-10",
+    "sha256": "c857e0d890853ac1193b6e72b00f902d3af65252e033a30ad8a26660834309e6"
+  },
+  {
+    "file": "cbmc-properties.html",
+    "url": "https://diffblue.github.io/cbmc/cprover-manual/md_properties.html",
+    "snapshot_date": "2026-12-10",
+    "sha256": "455df7bb4d4ddedb5b5bb37cad0c916891ee42daf12c8437959ee9c83166b51c"
+  }
+]

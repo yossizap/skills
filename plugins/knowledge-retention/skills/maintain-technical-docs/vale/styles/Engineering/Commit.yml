@@ -1,0 +1,10 @@
+extends: existence
+message: "Name the change directly with a concrete verb instead of '%s'."
+level: suggestion
+ignorecase: true
+tokens:
+  - 'implemented changes to'
+  - 'various (?:improvements|fixes|changes) to'
+  - 'enhanced the overall'
+  - 'made (?:some |several )?(?:changes|improvements) to'
+  - 'updated the code to'

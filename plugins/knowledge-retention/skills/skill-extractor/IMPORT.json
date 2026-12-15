@@ -1,0 +1,7 @@
+{
+  "url": "https://github.com/trailofbits/skills-curated",
+  "revision": "6d05be4889017b06fb15069f371afd220daffb62",
+  "adaptations": [
+    "Use OpenCode user and portable project skill locations; retain explicit invocation."
+  ]
+}

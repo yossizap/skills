@@ -1,0 +1,10 @@
+{
+  "url": "https://github.com/anthropics/skills",
+  "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+  "source_path": "skills/mcp-builder",
+  "adaptations": [
+    "Keep task-specific value; remove repeated approvals, automatic broad audits/tool migrations and host-specific dispatch.",
+    "Use actual installed versions and staged offline assets; no runtime/service qualification is implied.",
+    "Add interface selection, token accounting, revision-specific operations, offline packaging and a Python stdio probe. Preserve SDK examples as versioned references."
+  ]
+}

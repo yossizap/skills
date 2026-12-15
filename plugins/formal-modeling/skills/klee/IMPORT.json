@@ -1,0 +1,8 @@
+{
+  "origin": "Locally authored workflow grounded in official tool documentation",
+  "adaptations": [
+    "Task-scoped invocation with explicit assumptions and evidence limits.",
+    "No personal repository paths or automatic audit requirement."
+  ],
+  "reference_snapshot": "references/SNAPSHOTS.json"
+}

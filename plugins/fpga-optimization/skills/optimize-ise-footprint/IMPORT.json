@@ -1,0 +1,7 @@
+{
+  "origin": "local user skill export",
+  "adaptations": [
+    "Replace fixed UHD/board/document paths with owning-project discovery.",
+    "Preserve family-matched resource, fixed-point, define and routed-timing checks."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "origin": "local user skill export",
+  "adaptations": [],
+  "derived_sources": [
+    {
+      "url": "https://github.com/trailofbits/skills",
+      "revision": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "source_path": "plugins/differential-review/skills/differential-review",
+      "adaptations": [
+        "Merge baseline/history, deleted-behavior, caller impact and test-coverage decisions into the existing reviewer.",
+        "Drop mandatory report, full baseline audit, blanket risk escalation and separate overlapping entrypoint."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "name": "yocto-builds",
+  "version": "0.1.0",
+  "description": "Yocto metadata selection, build-failure diagnosis and build-to-image traceability."
+}

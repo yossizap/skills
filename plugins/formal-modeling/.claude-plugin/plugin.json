@@ -1,0 +1,5 @@
+{
+  "name": "formal-modeling",
+  "version": "0.1.0",
+  "description": "TLA+/TLC, bounded C/C++ checks, LLVM symbolic execution and relational models."
+}

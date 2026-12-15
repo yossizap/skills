@@ -1,0 +1,9 @@
+{
+  "origin": "Locally generalized FPGA workflow",
+  "source_skill": "qualify-n210-image",
+  "adaptations": [
+    "Removed board identities, personal repository paths and historical experiments.",
+    "Resolve maintained runners and release-matched tool references in the owning project.",
+    "No source repository or manual corpus dependency."
+  ]
+}

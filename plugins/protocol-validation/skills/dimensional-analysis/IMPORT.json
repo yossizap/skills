@@ -1,0 +1,10 @@
+{
+  "url": "https://github.com/trailofbits/skills",
+  "revision": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+  "source_path": "plugins/dimensional-analysis/skills/dimensional-analysis",
+  "adaptations": [
+    "Keep task-specific value; remove repeated approvals, automatic broad audits/tool migrations and host-specific dispatch.",
+    "Use actual installed versions and staged offline assets; no runtime/service qualification is implied.",
+    "Retain selected helpers/themes with provenance; modified content is not covered by upstream NVIDIA signatures or benchmark claims."
+  ]
+}

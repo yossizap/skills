@@ -1,0 +1,114 @@
+[
+  {
+    "file": "llms.txt",
+    "source": "https://openslides.dev/studio/llms.txt",
+    "retrieved": "2026-12-10",
+    "publisher_sha256": "fe56e57136341f1fa71dd762fd34628e1fe0c15d25376424b56a2b82e4c0ad4c",
+    "sha256": "6f50bad34126fecbc2c89b6b17724819161646056443c47f1de68e44fec7a854",
+    "adaptation": "Unstaged relative links resolved to publisher URLs."
+  },
+  {
+    "file": "llms/dialect.md",
+    "source": "https://openslides.dev/studio/llms/dialect.md",
+    "retrieved": "2026-12-10",
+    "publisher_sha256": "d1ac3868d67dac3f8f382e088ce39dd1a897ae35b7172d35ce67b4e1da47f6b7",
+    "sha256": "d1ac3868d67dac3f8f382e088ce39dd1a897ae35b7172d35ce67b4e1da47f6b7",
+    "adaptation": "Unstaged relative links resolved to publisher URLs."
+  },
+  {
+    "file": "llms/ops.md",
+    "source": "https://openslides.dev/studio/llms/ops.md",
+    "retrieved": "2026-12-10",
+    "publisher_sha256": "b22e89b24380059885afca00a65056421b592952c6b903d0e8ed156eabba426e",
+    "sha256": "b22e89b24380059885afca00a65056421b592952c6b903d0e8ed156eabba426e",
+    "adaptation": "Unstaged relative links resolved to publisher URLs."
+  },
+  {
+    "file": "llms/agents.md",
+    "source": "https://openslides.dev/studio/llms/agents.md",
+    "retrieved": "2026-12-10",
+    "publisher_sha256": "047dbff5fb77df23650f7745290d41db25e4739456d0abd7880388856d3d26ba",
+    "sha256": "047dbff5fb77df23650f7745290d41db25e4739456d0abd7880388856d3d26ba",
+    "adaptation": "Unstaged relative links resolved to publisher URLs."
+  },
+  {
+    "file": "llms/kits/board-update.md",
+    "source": "https://openslides.dev/studio/llms/kits/board-update.md",
+    "retrieved": "2026-12-10",
+    "publisher_sha256": "00aa5eb09e41aa6495bcd3b3a6ea80a2c6d95e629fb3f2288be4474cbc1d1b9e",
+    "sha256": "538281d62d62de6da09b3e887e8e696f45e0f0c65426658855b5d2e96b38c900",
+    "adaptation": "Unstaged relative links resolved to publisher URLs."
+  },
+  {
+    "file": "llms/kits/motion-film.md",
+    "source": "https://openslides.dev/studio/llms/kits/motion-film.md",
+    "retrieved": "2026-12-10",
+    "publisher_sha256": "98a88aa8b43832ae88d018daf228c98adcc39f5fe0ba3c5772c2b5ecfa272c0f",
+    "sha256": "a4d5799ac67d83545ec7af70b39ad68d349b74bffff5814ec89e6a215837a2cb",
+    "adaptation": "Unstaged relative links resolved to publisher URLs."
+  },
+  {
+    "file": "llms/kits/conference-talk.md",
+    "source": "https://openslides.dev/studio/llms/kits/conference-talk.md",
+    "retrieved": "2026-12-10",
+    "publisher_sha256": "7fcfaa62fd0d051dd6fa5e73cff0b1bc7df438c6784c5cd5f7976f0c90e5c39a",
+    "sha256": "6541940338cdb2d6ec08a41e5629b00b7cac4ce302f95d9aae2ee3a66ba8c356",
+    "adaptation": "Unstaged relative links resolved to publisher URLs."
+  },
+  {
+    "file": "llms/kits/case-study.md",
+    "source": "https://openslides.dev/studio/llms/kits/case-study.md",
+    "retrieved": "2026-12-10",
+    "publisher_sha256": "626e58f7a127fd8c8d4a9bc072dd2a9ad878598fb670762a5a49df573af95fdb",
+    "sha256": "6a224d9d3367acb6ba01cf929eea4ed796596a6d77d93159adc0a5b9c4e0046e",
+    "adaptation": "Unstaged relative links resolved to publisher URLs."
+  },
+  {
+    "file": "llms/kits/investor-pitch.md",
+    "source": "https://openslides.dev/studio/llms/kits/investor-pitch.md",
+    "retrieved": "2026-12-10",
+    "publisher_sha256": "81ec82939c02ca21b4df5a421e38ab384936985e30d896576e98363a0240277a",
+    "sha256": "3ffa843db0406ba9b5ed9b86747744cf5463972a82fbf9e268611b8bd369bf15",
+    "adaptation": "Unstaged relative links resolved to publisher URLs."
+  },
+  {
+    "file": "llms/kits/lecture-training.md",
+    "source": "https://openslides.dev/studio/llms/kits/lecture-training.md",
+    "retrieved": "2026-12-10",
+    "publisher_sha256": "298fd4a295e22cf9b56b41c23eec6fdbeac96183d2b1b51aff0876469cdf8b92",
+    "sha256": "9afb3fcf35aba5ba87f60f59b03c1088337565e84f622106448f1528a3349830",
+    "adaptation": "Unstaged relative links resolved to publisher URLs."
+  },
+  {
+    "file": "llms/kits/product-launch-keynote.md",
+    "source": "https://openslides.dev/studio/llms/kits/product-launch-keynote.md",
+    "retrieved": "2026-12-10",
+    "publisher_sha256": "cffd8e455734dae3da8e0013f9eae6a77b27aee9091effed9faf76786d33d721",
+    "sha256": "de45ee0ab173fec131dae540edee2a5fffea87c2f357367a79b8d6b75a4c0812",
+    "adaptation": "Unstaged relative links resolved to publisher URLs."
+  },
+  {
+    "file": "llms/kits/quarterly-business-review.md",
+    "source": "https://openslides.dev/studio/llms/kits/quarterly-business-review.md",
+    "retrieved": "2026-12-10",
+    "publisher_sha256": "7266b82f5e29de32e5308a3be34057acd2e2cb038c60cf7733a976217e31d298",
+    "sha256": "499bf46edc331f8f099aad2a3a60a3fbb0b19bb83edab6df15a28fa8b22b36b5",
+    "adaptation": "Unstaged relative links resolved to publisher URLs."
+  },
+  {
+    "file": "llms/kits/sales-deck.md",
+    "source": "https://openslides.dev/studio/llms/kits/sales-deck.md",
+    "retrieved": "2026-12-10",
+    "publisher_sha256": "73b0f62c9f7bd81438ab76e28bb96ab8abe749f004f678c112373d43fb6ab147",
+    "sha256": "ded2bbcc78941a55d6a9b555197a45cfb2a0c081e6f898cd32220d97f957f3d1",
+    "adaptation": "Unstaged relative links resolved to publisher URLs."
+  },
+  {
+    "file": "llms/kits/weekly-report.md",
+    "source": "https://openslides.dev/studio/llms/kits/weekly-report.md",
+    "retrieved": "2026-12-10",
+    "publisher_sha256": "65b4147ba02f7ae0144e059734058ed5f74edc6175eb7571cb290ed0f424960f",
+    "sha256": "65b4147ba02f7ae0144e059734058ed5f74edc6175eb7571cb290ed0f424960f",
+    "adaptation": "Unstaged relative links resolved to publisher URLs."
+  }
+]

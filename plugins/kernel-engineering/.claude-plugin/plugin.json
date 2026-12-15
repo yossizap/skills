@@ -1,0 +1,5 @@
+{
+  "name": "kernel-engineering",
+  "version": "0.1.0",
+  "description": "CPU, DSP and embedded CUDA code generation, optimization and pipeline profiling."
+}

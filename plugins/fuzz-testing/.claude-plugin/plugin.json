@@ -1,0 +1,5 @@
+{
+  "name": "fuzz-testing",
+  "version": "0.1.0",
+  "description": "C/C++ and Python fuzzing, harnesses, structured-input dictionaries and coverage obstacles."
+}

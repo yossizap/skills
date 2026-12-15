@@ -1,0 +1,17 @@
+{
+  "references": [
+    {
+      "file": "migen-fhdl.html",
+      "source": "https://m-labs.hk/migen/manual/fhdl.html",
+      "snapshot_date": "2026-12-10",
+      "sha256": "0f028ec2a994e03c86d52d58c1464b501bc16f985ed03114baba780709d2504e"
+    },
+    {
+      "file": "migen-simulation.html",
+      "source": "https://m-labs.hk/migen/manual/simulation.html",
+      "snapshot_date": "2026-12-10",
+      "sha256": "e3f495e0d7fb22fc03fb1663bf4e0c303b36da1cdefdb287954eda355140f13e"
+    }
+  ],
+  "scope": "Focused tool behavior references, not a device-family manual corpus."
+}

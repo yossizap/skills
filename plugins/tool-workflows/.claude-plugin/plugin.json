@@ -1,0 +1,5 @@
+{
+  "name": "tool-workflows",
+  "description": "Stateful tool operations, MCP/CLI development and hardware qualification.",
+  "version": "0.1.0"
+}

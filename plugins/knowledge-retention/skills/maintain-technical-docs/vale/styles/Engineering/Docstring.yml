@@ -1,0 +1,6 @@
+extends: existence
+message: "Start with the behavior or return value. Check whether '%s' can be dropped."
+level: suggestion
+ignorecase: true
+tokens:
+  - 'this (?:function|method|class|helper|routine) (?:is (?:responsible for|used to|designed to)|allows you to|provides a way to)'

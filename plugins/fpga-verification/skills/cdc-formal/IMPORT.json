@@ -1,0 +1,9 @@
+{
+  "url": "https://github.com/Tomer-Harari/claude-fpga-skills",
+  "revision": "93b18a85ac963c9c05c1275584cdb9dbb74e79c3",
+  "source_path": "skills/cdc-formal",
+  "adaptations": [
+    "Replace synchronized-clock CDC claims with explicit permitted clock scheduling and physical limits.",
+    "Correct Gray-pointer observation and next-pointer FIFO rules; remove arbitrary proof-depth prescriptions."
+  ]
+}

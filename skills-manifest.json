@@ -1,0 +1,1048 @@
+{
+  "version": 1,
+  "skills": [
+    {
+      "name": "inspect-kernel-codegen",
+      "plugin": "kernel-engineering",
+      "path": "plugins/kernel-engineering/skills/inspect-kernel-codegen",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "optimize-embedded-cuda",
+      "plugin": "kernel-engineering",
+      "path": "plugins/kernel-engineering/skills/optimize-embedded-cuda",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "profile-stream-pipeline",
+      "plugin": "kernel-engineering",
+      "path": "plugins/kernel-engineering/skills/profile-stream-pipeline",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "implement-wire-format",
+      "plugin": "protocol-validation",
+      "path": "plugins/protocol-validation/skills/implement-wire-format",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "validate-sampled-stream",
+      "plugin": "protocol-validation",
+      "path": "plugins/protocol-validation/skills/validate-sampled-stream",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "validate-standard",
+      "plugin": "protocol-validation",
+      "path": "plugins/protocol-validation/skills/validate-standard",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "validate-formal-property",
+      "plugin": "protocol-validation",
+      "path": "plugins/protocol-validation/skills/validate-formal-property",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "review-measurement-view",
+      "plugin": "measurement-views",
+      "path": "plugins/measurement-views/skills/review-measurement-view",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "trace-yocto-build",
+      "plugin": "yocto-builds",
+      "path": "plugins/yocto-builds/skills/trace-yocto-build",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "bitbake-debug",
+      "plugin": "yocto-builds",
+      "path": "plugins/yocto-builds/skills/bitbake-debug",
+      "origin": "Higangssh",
+      "upstream": "https://github.com/Higangssh/yocto-agent-skills",
+      "revision": "53643acdbfecdc3e2186d478c7ae5b19fe0adf12"
+    },
+    {
+      "name": "atheris",
+      "plugin": "fuzz-testing",
+      "path": "plugins/fuzz-testing/skills/atheris",
+      "origin": "Trail of Bits",
+      "upstream": "https://github.com/trailofbits/skills",
+      "revision": "149d7b2"
+    },
+    {
+      "name": "fuzzing-dictionary",
+      "plugin": "fuzz-testing",
+      "path": "plugins/fuzz-testing/skills/fuzzing-dictionary",
+      "origin": "Trail of Bits",
+      "upstream": "https://github.com/trailofbits/skills",
+      "revision": "149d7b2"
+    },
+    {
+      "name": "glab",
+      "plugin": "gitlab-workflows",
+      "path": "plugins/gitlab-workflows/skills/glab",
+      "origin": "GitLab",
+      "upstream": "https://gitlab.com/gitlab-org/cli",
+      "revision": "v1.138.0"
+    },
+    {
+      "name": "compute-sanitizer-diagnose-cuda-bugs",
+      "plugin": "cuda-diagnostics",
+      "path": "plugins/cuda-diagnostics/skills/compute-sanitizer-diagnose-cuda-bugs",
+      "origin": "NVIDIA",
+      "upstream": "https://github.com/NVIDIA/nsight",
+      "revision": "e13a6064690f9cf4f12686dda52c73a4bdd7bb07"
+    },
+    {
+      "name": "aflpp",
+      "plugin": "fuzz-testing",
+      "path": "plugins/fuzz-testing/skills/aflpp",
+      "origin": "Trail of Bits",
+      "revision": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "upstream": "https://github.com/trailofbits/skills"
+    },
+    {
+      "name": "fuzzing-obstacles",
+      "plugin": "fuzz-testing",
+      "path": "plugins/fuzz-testing/skills/fuzzing-obstacles",
+      "origin": "Trail of Bits",
+      "revision": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "upstream": "https://github.com/trailofbits/skills"
+    },
+    {
+      "name": "nsight-port-cpu-to-gpu",
+      "plugin": "cuda-porting",
+      "path": "plugins/cuda-porting/skills/nsight-port-cpu-to-gpu",
+      "origin": "NVIDIA",
+      "revision": "e13a6064690f9cf4f12686dda52c73a4bdd7bb07",
+      "upstream": "https://github.com/NVIDIA/nsight"
+    },
+    {
+      "name": "spec-to-code-compliance",
+      "plugin": "spec-to-code-compliance",
+      "path": "plugins/spec-to-code-compliance/skills/spec-to-code-compliance",
+      "origin": "Trail of Bits",
+      "runtime": "claude-workflow",
+      "enabled_in_opencode": false,
+      "upstream": "https://github.com/trailofbits/skills"
+    },
+    {
+      "name": "qemu-register-extraction",
+      "plugin": "qemu-modeling",
+      "path": "plugins/qemu-modeling/skills/qemu-register-extraction",
+      "origin": "upstream",
+      "upstream": "https://github.com/processmission/oh-my-qemu",
+      "revision": "b5f5e2b2955a1f9023ce004933087ba731917e39"
+    },
+    {
+      "name": "qemu-peripheral-modeling",
+      "plugin": "qemu-modeling",
+      "path": "plugins/qemu-modeling/skills/qemu-peripheral-modeling",
+      "origin": "upstream",
+      "upstream": "https://github.com/processmission/oh-my-qemu",
+      "revision": "b5f5e2b2955a1f9023ce004933087ba731917e39"
+    },
+    {
+      "name": "qemu-board-modeling",
+      "plugin": "qemu-modeling",
+      "path": "plugins/qemu-modeling/skills/qemu-board-modeling",
+      "origin": "upstream",
+      "upstream": "https://github.com/processmission/oh-my-qemu",
+      "revision": "b5f5e2b2955a1f9023ce004933087ba731917e39"
+    },
+    {
+      "name": "qemu-build",
+      "plugin": "qemu-modeling",
+      "path": "plugins/qemu-modeling/skills/qemu-build",
+      "origin": "upstream",
+      "upstream": "https://github.com/processmission/oh-my-qemu",
+      "revision": "b5f5e2b2955a1f9023ce004933087ba731917e39"
+    },
+    {
+      "name": "qemu-boot-run",
+      "plugin": "qemu-modeling",
+      "path": "plugins/qemu-modeling/skills/qemu-boot-run",
+      "origin": "upstream",
+      "upstream": "https://github.com/processmission/oh-my-qemu",
+      "revision": "b5f5e2b2955a1f9023ce004933087ba731917e39"
+    },
+    {
+      "name": "qemu-qtest",
+      "plugin": "qemu-modeling",
+      "path": "plugins/qemu-modeling/skills/qemu-qtest",
+      "origin": "upstream",
+      "upstream": "https://github.com/processmission/oh-my-qemu",
+      "revision": "b5f5e2b2955a1f9023ce004933087ba731917e39"
+    },
+    {
+      "name": "qemu-model-verification",
+      "plugin": "qemu-modeling",
+      "path": "plugins/qemu-modeling/skills/qemu-model-verification",
+      "origin": "upstream",
+      "upstream": "https://github.com/processmission/oh-my-qemu",
+      "revision": "b5f5e2b2955a1f9023ce004933087ba731917e39"
+    },
+    {
+      "name": "qemu-debug",
+      "plugin": "qemu-modeling",
+      "path": "plugins/qemu-modeling/skills/qemu-debug",
+      "origin": "upstream",
+      "upstream": "https://github.com/processmission/oh-my-qemu",
+      "revision": "b5f5e2b2955a1f9023ce004933087ba731917e39"
+    },
+    {
+      "name": "qemu-tcg-frontend",
+      "plugin": "qemu-modeling",
+      "path": "plugins/qemu-modeling/skills/qemu-tcg-frontend",
+      "origin": "upstream",
+      "upstream": "https://github.com/processmission/oh-my-qemu",
+      "revision": "b5f5e2b2955a1f9023ce004933087ba731917e39"
+    },
+    {
+      "name": "qemu-tcg-backend",
+      "plugin": "qemu-modeling",
+      "path": "plugins/qemu-modeling/skills/qemu-tcg-backend",
+      "origin": "upstream",
+      "upstream": "https://github.com/processmission/oh-my-qemu",
+      "revision": "b5f5e2b2955a1f9023ce004933087ba731917e39"
+    },
+    {
+      "name": "qemu-codebase",
+      "plugin": "qemu-modeling",
+      "path": "plugins/qemu-modeling/skills/qemu-codebase",
+      "origin": "upstream",
+      "upstream": "https://github.com/qemu/qemu",
+      "revision": "7223ad1c9ba358d5ead37c5b536061dfe2b3257c"
+    },
+    {
+      "name": "analyze-system-traces",
+      "plugin": "cpu-performance",
+      "path": "plugins/cpu-performance/skills/analyze-system-traces",
+      "origin": "Custom workflow informed by the upstream references in SOURCE.md"
+    },
+    {
+      "name": "diagnose-native-concurrency",
+      "plugin": "cpu-performance",
+      "path": "plugins/cpu-performance/skills/diagnose-native-concurrency",
+      "origin": "Custom workflow informed by the upstream references in SOURCE.md"
+    },
+    {
+      "name": "diagnose-memory-growth",
+      "plugin": "cpu-performance",
+      "path": "plugins/cpu-performance/skills/diagnose-memory-growth",
+      "origin": "Custom workflow informed by the upstream references in SOURCE.md"
+    },
+    {
+      "name": "analyze-network-performance",
+      "plugin": "cpu-performance",
+      "path": "plugins/cpu-performance/skills/analyze-network-performance",
+      "origin": "Custom workflow informed by the upstream references in SOURCE.md"
+    },
+    {
+      "name": "linux-perf",
+      "plugin": "cpu-performance",
+      "path": "plugins/cpu-performance/skills/linux-perf",
+      "origin": "upstream",
+      "upstream": "https://github.com/intel/intel-performance-skills",
+      "revision": "3e33aecabb956ec48526b3f842f4f70ae96d98ff"
+    },
+    {
+      "name": "performance-patterns",
+      "plugin": "cpu-performance",
+      "path": "plugins/cpu-performance/skills/performance-patterns",
+      "origin": "upstream",
+      "upstream": "https://github.com/intel/intel-performance-skills",
+      "revision": "3e33aecabb956ec48526b3f842f4f70ae96d98ff"
+    },
+    {
+      "name": "cpu-kernels",
+      "plugin": "llm-kernels",
+      "path": "plugins/llm-kernels/skills/cpu-kernels",
+      "origin": "upstream",
+      "upstream": "https://github.com/huggingface/kernels",
+      "revision": "3a0e1df05cc0ed98e088a1da51f6d1ffb8edcc11"
+    },
+    {
+      "name": "cuda-kernels",
+      "plugin": "llm-kernels",
+      "path": "plugins/llm-kernels/skills/cuda-kernels",
+      "origin": "upstream",
+      "upstream": "https://github.com/huggingface/kernels",
+      "revision": "3a0e1df05cc0ed98e088a1da51f6d1ffb8edcc11"
+    },
+    {
+      "name": "tla-plus",
+      "plugin": "formal-modeling",
+      "path": "plugins/formal-modeling/skills/tla-plus",
+      "origin": "upstream",
+      "upstream": "https://github.com/apache/cassandra",
+      "revision": "e30baf268cbd273a4c201702e973c89c78302c39"
+    },
+    {
+      "name": "drawio",
+      "plugin": "diagram-authoring",
+      "path": "plugins/diagram-authoring/skills/drawio",
+      "origin": "upstream",
+      "upstream": "https://github.com/jgraph/drawio-mcp",
+      "revision": "a180a6306781f224fd7108e0c634b9a9d698202b"
+    },
+    {
+      "name": "drawio-to-visio",
+      "plugin": "diagram-authoring",
+      "path": "plugins/diagram-authoring/skills/drawio-to-visio",
+      "origin": "upstream",
+      "upstream": "https://github.com/Larry-Labs/drawio-to-visio",
+      "revision": "abdfa2498b044a1a0b638ca74e9d80b9d69d5c88"
+    },
+    {
+      "name": "emulate-binary-function",
+      "plugin": "binary-execution",
+      "path": "plugins/binary-execution/skills/emulate-binary-function",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "run-windows-app",
+      "plugin": "binary-execution",
+      "path": "plugins/binary-execution/skills/run-windows-app",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "use-angr-analysis",
+      "plugin": "binary-execution",
+      "path": "plugins/binary-execution/skills/use-angr-analysis",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "harness-writing",
+      "plugin": "fuzz-testing",
+      "path": "plugins/fuzz-testing/skills/harness-writing",
+      "origin": "upstream",
+      "upstream": "https://github.com/trailofbits/skills",
+      "revision": "149d7b21f4067765b82e67029730b42d228ef4b4"
+    },
+    {
+      "name": "libfuzzer",
+      "plugin": "fuzz-testing",
+      "path": "plugins/fuzz-testing/skills/libfuzzer",
+      "origin": "upstream",
+      "upstream": "https://github.com/trailofbits/skills",
+      "revision": "149d7b21f4067765b82e67029730b42d228ef4b4"
+    },
+    {
+      "name": "coverage-analysis",
+      "plugin": "fuzz-testing",
+      "path": "plugins/fuzz-testing/skills/coverage-analysis",
+      "origin": "upstream",
+      "upstream": "https://github.com/trailofbits/skills",
+      "revision": "149d7b21f4067765b82e67029730b42d228ef4b4"
+    },
+    {
+      "name": "bisect-regression",
+      "plugin": "engineering-methods",
+      "path": "plugins/engineering-methods/skills/bisect-regression",
+      "origin": "Custom workflow informed by the upstream references in SOURCE.md"
+    },
+    {
+      "name": "diagnose-flaky-tests",
+      "plugin": "engineering-methods",
+      "path": "plugins/engineering-methods/skills/diagnose-flaky-tests",
+      "origin": "Custom workflow informed by the upstream references in SOURCE.md"
+    },
+    {
+      "name": "optimize-build-time",
+      "plugin": "engineering-methods",
+      "path": "plugins/engineering-methods/skills/optimize-build-time",
+      "origin": "Custom workflow informed by the upstream references in SOURCE.md"
+    },
+    {
+      "name": "property-based-testing",
+      "plugin": "engineering-methods",
+      "path": "plugins/engineering-methods/skills/property-based-testing",
+      "origin": "upstream",
+      "upstream": "https://github.com/trailofbits/skills",
+      "revision": "149d7b21f4067765b82e67029730b42d228ef4b4"
+    },
+    {
+      "name": "systematic-debugging",
+      "plugin": "engineering-methods",
+      "path": "plugins/engineering-methods/skills/systematic-debugging",
+      "origin": "upstream",
+      "upstream": "https://github.com/obra/superpowers",
+      "revision": "22f0b463e7a5e579904dd6211a520321035526f7"
+    },
+    {
+      "name": "skill-extractor",
+      "plugin": "knowledge-retention",
+      "path": "plugins/knowledge-retention/skills/skill-extractor",
+      "origin": "upstream",
+      "upstream": "https://github.com/trailofbits/skills-curated",
+      "revision": "6d05be4889017b06fb15069f371afd220daffb62"
+    },
+    {
+      "name": "ce-compound",
+      "plugin": "knowledge-retention",
+      "path": "plugins/knowledge-retention/skills/ce-compound",
+      "origin": "upstream",
+      "upstream": "https://github.com/EveryInc/compound-engineering-plugin",
+      "revision": "ae7c28d916447db080e7ad173e8a5778ac4eb39a"
+    },
+    {
+      "name": "docx",
+      "plugin": "office-artifacts",
+      "path": "plugins/office-artifacts/skills/docx",
+      "origin": "upstream",
+      "upstream": "https://github.com/anthropics/skills",
+      "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+    },
+    {
+      "name": "xlsx",
+      "plugin": "office-artifacts",
+      "path": "plugins/office-artifacts/skills/xlsx",
+      "origin": "upstream",
+      "upstream": "https://github.com/anthropics/skills",
+      "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+    },
+    {
+      "name": "pptx",
+      "plugin": "office-artifacts",
+      "path": "plugins/office-artifacts/skills/pptx",
+      "origin": "upstream",
+      "upstream": "https://github.com/anthropics/skills",
+      "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+    },
+    {
+      "name": "pdf",
+      "plugin": "artifact-review",
+      "path": "plugins/artifact-review/skills/pdf",
+      "origin": "upstream",
+      "upstream": "https://github.com/openai/skills",
+      "revision": "49f948faa9258a0c61caceaf225e179651397431"
+    },
+    {
+      "name": "jupyter-notebook",
+      "plugin": "artifact-review",
+      "path": "plugins/artifact-review/skills/jupyter-notebook",
+      "origin": "upstream",
+      "upstream": "https://github.com/openai/skills",
+      "revision": "49f948faa9258a0c61caceaf225e179651397431"
+    },
+    {
+      "name": "playwright",
+      "plugin": "artifact-review",
+      "path": "plugins/artifact-review/skills/playwright",
+      "origin": "upstream",
+      "upstream": "https://github.com/openai/skills",
+      "revision": "49f948faa9258a0c61caceaf225e179651397431"
+    },
+    {
+      "name": "screenshot",
+      "plugin": "artifact-review",
+      "path": "plugins/artifact-review/skills/screenshot",
+      "origin": "upstream",
+      "upstream": "https://github.com/openai/skills",
+      "revision": "49f948faa9258a0c61caceaf225e179651397431"
+    },
+    {
+      "name": "create-viz",
+      "plugin": "visual-design",
+      "path": "plugins/visual-design/skills/create-viz",
+      "origin": "upstream",
+      "upstream": "https://github.com/anthropics/knowledge-work-plugins",
+      "revision": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25"
+    },
+    {
+      "name": "design-critique",
+      "plugin": "visual-design",
+      "path": "plugins/visual-design/skills/design-critique",
+      "origin": "upstream",
+      "upstream": "https://github.com/anthropics/knowledge-work-plugins",
+      "revision": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25"
+    },
+    {
+      "name": "frontend-design",
+      "plugin": "visual-design",
+      "path": "plugins/visual-design/skills/frontend-design",
+      "origin": "upstream",
+      "upstream": "https://github.com/anthropics/skills",
+      "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+    },
+    {
+      "name": "optimize-ise-footprint",
+      "plugin": "fpga-optimization",
+      "path": "plugins/fpga-optimization/skills/optimize-ise-footprint",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "openslides",
+      "plugin": "office-artifacts",
+      "path": "plugins/office-artifacts/skills/openslides",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "design-product-workflow",
+      "plugin": "engineering-methods",
+      "path": "plugins/engineering-methods/skills/design-product-workflow",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "evolve-software-contracts",
+      "plugin": "engineering-methods",
+      "path": "plugins/engineering-methods/skills/evolve-software-contracts",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "navigate-project",
+      "plugin": "engineering-methods",
+      "path": "plugins/engineering-methods/skills/navigate-project",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "review-software-change",
+      "plugin": "engineering-methods",
+      "path": "plugins/engineering-methods/skills/review-software-change",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "verify-software-change",
+      "plugin": "engineering-methods",
+      "path": "plugins/engineering-methods/skills/verify-software-change",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "run-reproducible-benchmark",
+      "plugin": "engineering-methods",
+      "path": "plugins/engineering-methods/skills/run-reproducible-benchmark",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "research-technical-authority",
+      "plugin": "protocol-validation",
+      "path": "plugins/protocol-validation/skills/research-technical-authority",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "derive-review-guidelines",
+      "plugin": "knowledge-retention",
+      "path": "plugins/knowledge-retention/skills/derive-review-guidelines",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "create-agent-skill",
+      "plugin": "knowledge-retention",
+      "path": "plugins/knowledge-retention/skills/create-agent-skill",
+      "origin": "Custom workflow informed by OpenAI and Anthropic skill-creator guidance"
+    },
+    {
+      "name": "maintain-technical-docs",
+      "plugin": "knowledge-retention",
+      "path": "plugins/knowledge-retention/skills/maintain-technical-docs",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "package-offline-tool",
+      "plugin": "tool-workflows",
+      "path": "plugins/tool-workflows/skills/package-offline-tool",
+      "origin": "Custom workflow informed by the upstream references in SOURCE.md"
+    },
+    {
+      "name": "create-mcp-app",
+      "plugin": "tool-workflows",
+      "path": "plugins/tool-workflows/skills/create-mcp-app",
+      "origin": "Custom workflow informed by the upstream references in SOURCE.md"
+    },
+    {
+      "name": "execute-stateful-tools",
+      "plugin": "tool-workflows",
+      "path": "plugins/tool-workflows/skills/execute-stateful-tools",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "operate-hardware-lab",
+      "plugin": "tool-workflows",
+      "path": "plugins/tool-workflows/skills/operate-hardware-lab",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "build-ise-offline",
+      "plugin": "fpga-optimization",
+      "path": "plugins/fpga-optimization/skills/build-ise-offline",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "build-vivado-offline",
+      "plugin": "fpga-optimization",
+      "path": "plugins/fpga-optimization/skills/build-vivado-offline",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "qualify-fpga-image",
+      "plugin": "tool-workflows",
+      "path": "plugins/tool-workflows/skills/qualify-fpga-image",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "litex-bringup",
+      "plugin": "fpga-soc",
+      "path": "plugins/fpga-soc/skills/litex-bringup",
+      "origin": "enjoy-digital/litex",
+      "upstream": "https://github.com/enjoy-digital/litex",
+      "revision": "210fd960858244439d7cb0d3a5073fa0803930a5"
+    },
+    {
+      "name": "litex-build-and-load",
+      "plugin": "fpga-soc",
+      "path": "plugins/fpga-soc/skills/litex-build-and-load",
+      "origin": "enjoy-digital/litex",
+      "upstream": "https://github.com/enjoy-digital/litex",
+      "revision": "210fd960858244439d7cb0d3a5073fa0803930a5"
+    },
+    {
+      "name": "litex-csr-debug",
+      "plugin": "fpga-soc",
+      "path": "plugins/fpga-soc/skills/litex-csr-debug",
+      "origin": "enjoy-digital/litex",
+      "upstream": "https://github.com/enjoy-digital/litex",
+      "revision": "210fd960858244439d7cb0d3a5073fa0803930a5"
+    },
+    {
+      "name": "litescope-capture",
+      "plugin": "fpga-soc",
+      "path": "plugins/fpga-soc/skills/litescope-capture",
+      "origin": "enjoy-digital/litex",
+      "upstream": "https://github.com/enjoy-digital/litex",
+      "revision": "210fd960858244439d7cb0d3a5073fa0803930a5"
+    },
+    {
+      "name": "litex-timing-triage",
+      "plugin": "fpga-soc",
+      "path": "plugins/fpga-soc/skills/litex-timing-triage",
+      "origin": "enjoy-digital/litex",
+      "upstream": "https://github.com/enjoy-digital/litex",
+      "revision": "210fd960858244439d7cb0d3a5073fa0803930a5"
+    },
+    {
+      "name": "yosys",
+      "plugin": "fpga-synthesis",
+      "path": "plugins/fpga-synthesis/skills/yosys",
+      "origin": "EDAPack/yosys-bin",
+      "upstream": "https://github.com/EDAPack/yosys-bin",
+      "revision": "e86f85011920447614fb64602d961bff205789c3"
+    },
+    {
+      "name": "sby",
+      "plugin": "fpga-synthesis",
+      "path": "plugins/fpga-synthesis/skills/sby",
+      "origin": "EDAPack/yosys-bin",
+      "upstream": "https://github.com/EDAPack/yosys-bin",
+      "revision": "e86f85011920447614fb64602d961bff205789c3"
+    },
+    {
+      "name": "sv2v",
+      "plugin": "fpga-synthesis",
+      "path": "plugins/fpga-synthesis/skills/sv2v",
+      "origin": "EDAPack/yosys-bin",
+      "upstream": "https://github.com/EDAPack/yosys-bin",
+      "revision": "e86f85011920447614fb64602d961bff205789c3"
+    },
+    {
+      "name": "cocotb-testbench",
+      "plugin": "fpga-verification",
+      "path": "plugins/fpga-verification/skills/cocotb-testbench",
+      "origin": "Tomer-Harari/claude-fpga-skills",
+      "upstream": "https://github.com/Tomer-Harari/claude-fpga-skills",
+      "revision": "93b18a85ac963c9c05c1275584cdb9dbb74e79c3"
+    },
+    {
+      "name": "axi-stream-verification",
+      "plugin": "fpga-verification",
+      "path": "plugins/fpga-verification/skills/axi-stream-verification",
+      "origin": "Tomer-Harari/claude-fpga-skills",
+      "upstream": "https://github.com/Tomer-Harari/claude-fpga-skills",
+      "revision": "93b18a85ac963c9c05c1275584cdb9dbb74e79c3"
+    },
+    {
+      "name": "bit-exact-verification",
+      "plugin": "fpga-verification",
+      "path": "plugins/fpga-verification/skills/bit-exact-verification",
+      "origin": "Tomer-Harari/claude-fpga-skills",
+      "upstream": "https://github.com/Tomer-Harari/claude-fpga-skills",
+      "revision": "93b18a85ac963c9c05c1275584cdb9dbb74e79c3"
+    },
+    {
+      "name": "cdc-formal",
+      "plugin": "fpga-verification",
+      "path": "plugins/fpga-verification/skills/cdc-formal",
+      "origin": "Tomer-Harari/claude-fpga-skills",
+      "upstream": "https://github.com/Tomer-Harari/claude-fpga-skills",
+      "revision": "93b18a85ac963c9c05c1275584cdb9dbb74e79c3"
+    },
+    {
+      "name": "fpga-timing-closure",
+      "plugin": "fpga-optimization",
+      "path": "plugins/fpga-optimization/skills/fpga-timing-closure",
+      "origin": "Tomer-Harari/claude-fpga-skills",
+      "upstream": "https://github.com/Tomer-Harari/claude-fpga-skills",
+      "revision": "93b18a85ac963c9c05c1275584cdb9dbb74e79c3"
+    },
+    {
+      "name": "modelsim-headless",
+      "plugin": "fpga-verification",
+      "path": "plugins/fpga-verification/skills/modelsim-headless",
+      "origin": "Tomer-Harari/claude-fpga-skills",
+      "upstream": "https://github.com/Tomer-Harari/claude-fpga-skills",
+      "revision": "93b18a85ac963c9c05c1275584cdb9dbb74e79c3"
+    },
+    {
+      "name": "vita49-difi",
+      "plugin": "protocol-validation",
+      "path": "plugins/protocol-validation/skills/vita49-difi",
+      "origin": "Tomer-Harari/claude-fpga-skills",
+      "upstream": "https://github.com/Tomer-Harari/claude-fpga-skills",
+      "revision": "93b18a85ac963c9c05c1275584cdb9dbb74e79c3"
+    },
+    {
+      "name": "dvb-gse",
+      "plugin": "protocol-validation",
+      "path": "plugins/protocol-validation/skills/dvb-gse",
+      "origin": "Tomer-Harari/claude-fpga-skills",
+      "upstream": "https://github.com/Tomer-Harari/claude-fpga-skills",
+      "revision": "93b18a85ac963c9c05c1275584cdb9dbb74e79c3"
+    },
+    {
+      "name": "wireshark-lua-dissector",
+      "plugin": "protocol-validation",
+      "path": "plugins/protocol-validation/skills/wireshark-lua-dissector",
+      "origin": "Tomer-Harari/claude-fpga-skills",
+      "upstream": "https://github.com/Tomer-Harari/claude-fpga-skills",
+      "revision": "93b18a85ac963c9c05c1275584cdb9dbb74e79c3"
+    },
+    {
+      "name": "simulate-verilator",
+      "plugin": "fpga-verification",
+      "path": "plugins/fpga-verification/skills/simulate-verilator",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "verify-host-rtl-integration",
+      "plugin": "fpga-verification",
+      "path": "plugins/fpga-verification/skills/verify-host-rtl-integration",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "define-host-fpga-transactions",
+      "plugin": "fpga-verification",
+      "path": "plugins/fpga-verification/skills/define-host-fpga-transactions",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "develop-migen",
+      "plugin": "fpga-soc",
+      "path": "plugins/fpga-soc/skills/develop-migen",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "cbmc",
+      "plugin": "formal-modeling",
+      "path": "plugins/formal-modeling/skills/cbmc",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "klee",
+      "plugin": "formal-modeling",
+      "path": "plugins/formal-modeling/skills/klee",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "alloy",
+      "plugin": "formal-modeling",
+      "path": "plugins/formal-modeling/skills/alloy",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "modern-cpp",
+      "plugin": "engineering-methods",
+      "path": "plugins/engineering-methods/skills/modern-cpp",
+      "origin": "Adapted from Trail of Bits",
+      "upstream": "https://github.com/trailofbits/skills",
+      "revision": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5"
+    },
+    {
+      "name": "modern-python",
+      "plugin": "engineering-methods",
+      "path": "plugins/engineering-methods/skills/modern-python",
+      "origin": "Adapted from Trail of Bits",
+      "upstream": "https://github.com/trailofbits/skills",
+      "revision": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5"
+    },
+    {
+      "name": "variant-analysis",
+      "plugin": "engineering-methods",
+      "path": "plugins/engineering-methods/skills/variant-analysis",
+      "origin": "Adapted from Trail of Bits",
+      "upstream": "https://github.com/trailofbits/skills",
+      "revision": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5"
+    },
+    {
+      "name": "mutation-testing",
+      "plugin": "engineering-methods",
+      "path": "plugins/engineering-methods/skills/mutation-testing",
+      "origin": "Adapted from Trail of Bits",
+      "upstream": "https://github.com/trailofbits/skills",
+      "revision": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5"
+    },
+    {
+      "name": "dwarf-expert",
+      "plugin": "binary-execution",
+      "path": "plugins/binary-execution/skills/dwarf-expert",
+      "origin": "Adapted from Trail of Bits",
+      "upstream": "https://github.com/trailofbits/skills",
+      "revision": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5"
+    },
+    {
+      "name": "codeql",
+      "plugin": "static-analysis",
+      "path": "plugins/static-analysis/skills/codeql",
+      "origin": "Adapted from Trail of Bits",
+      "upstream": "https://github.com/trailofbits/skills",
+      "revision": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5"
+    },
+    {
+      "name": "semgrep",
+      "plugin": "static-analysis",
+      "path": "plugins/static-analysis/skills/semgrep",
+      "origin": "Adapted from Trail of Bits",
+      "upstream": "https://github.com/trailofbits/skills",
+      "revision": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5"
+    },
+    {
+      "name": "sarif-parsing",
+      "plugin": "static-analysis",
+      "path": "plugins/static-analysis/skills/sarif-parsing",
+      "origin": "Adapted from Trail of Bits",
+      "upstream": "https://github.com/trailofbits/skills",
+      "revision": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5"
+    },
+    {
+      "name": "gh-fix-ci",
+      "plugin": "github-workflows",
+      "path": "plugins/github-workflows/skills/gh-fix-ci",
+      "origin": "Locally adapted from openai/skills",
+      "upstream": "https://github.com/openai/skills",
+      "revision": "49f948faa9258a0c61caceaf225e179651397431"
+    },
+    {
+      "name": "gh-address-comments",
+      "plugin": "github-workflows",
+      "path": "plugins/github-workflows/skills/gh-address-comments",
+      "origin": "Locally adapted from openai/skills",
+      "upstream": "https://github.com/openai/skills",
+      "revision": "49f948faa9258a0c61caceaf225e179651397431"
+    },
+    {
+      "name": "cli-creator",
+      "plugin": "tool-workflows",
+      "path": "plugins/tool-workflows/skills/cli-creator",
+      "origin": "Locally adapted from openai/skills",
+      "upstream": "https://github.com/openai/skills",
+      "revision": "49f948faa9258a0c61caceaf225e179651397431"
+    },
+    {
+      "name": "mcp-builder",
+      "plugin": "tool-workflows",
+      "path": "plugins/tool-workflows/skills/mcp-builder",
+      "origin": "Locally adapted from anthropics/skills",
+      "upstream": "https://github.com/anthropics/skills",
+      "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+    },
+    {
+      "name": "theme-factory",
+      "plugin": "office-artifacts",
+      "path": "plugins/office-artifacts/skills/theme-factory",
+      "origin": "Locally adapted from anthropics/skills",
+      "upstream": "https://github.com/anthropics/skills",
+      "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+    },
+    {
+      "name": "design-numerical-experiment",
+      "plugin": "data-analysis",
+      "path": "plugins/data-analysis/skills/design-numerical-experiment",
+      "origin": "Custom workflow informed by the upstream references in SOURCE.md"
+    },
+    {
+      "name": "statistical-analysis",
+      "plugin": "data-analysis",
+      "path": "plugins/data-analysis/skills/statistical-analysis",
+      "origin": "Locally adapted from anthropics/knowledge-work-plugins",
+      "upstream": "https://github.com/anthropics/knowledge-work-plugins",
+      "revision": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25"
+    },
+    {
+      "name": "validate-data",
+      "plugin": "data-analysis",
+      "path": "plugins/data-analysis/skills/validate-data",
+      "origin": "Locally adapted from anthropics/knowledge-work-plugins",
+      "upstream": "https://github.com/anthropics/knowledge-work-plugins",
+      "revision": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25"
+    },
+    {
+      "name": "jetson-diagnostic",
+      "plugin": "jetson-workflows",
+      "path": "plugins/jetson-workflows/skills/jetson-diagnostic",
+      "origin": "Locally adapted from NVIDIA/skills",
+      "upstream": "https://github.com/NVIDIA/skills",
+      "revision": "626c9593352f068759a77201ac3f3ea8c31a8098"
+    },
+    {
+      "name": "jetson-memory-audit",
+      "plugin": "jetson-workflows",
+      "path": "plugins/jetson-workflows/skills/jetson-memory-audit",
+      "origin": "Locally adapted from NVIDIA/skills",
+      "upstream": "https://github.com/NVIDIA/skills",
+      "revision": "626c9593352f068759a77201ac3f3ea8c31a8098"
+    },
+    {
+      "name": "jetson-video-setup",
+      "plugin": "jetson-workflows",
+      "path": "plugins/jetson-workflows/skills/jetson-video-setup",
+      "origin": "Locally adapted from NVIDIA/skills",
+      "upstream": "https://github.com/NVIDIA/skills",
+      "revision": "626c9593352f068759a77201ac3f3ea8c31a8098"
+    },
+    {
+      "name": "jetson-video-capability",
+      "plugin": "jetson-workflows",
+      "path": "plugins/jetson-workflows/skills/jetson-video-capability",
+      "origin": "Locally adapted from NVIDIA/skills",
+      "upstream": "https://github.com/NVIDIA/skills",
+      "revision": "626c9593352f068759a77201ac3f3ea8c31a8098"
+    },
+    {
+      "name": "jetson-video-recipe",
+      "plugin": "jetson-workflows",
+      "path": "plugins/jetson-workflows/skills/jetson-video-recipe",
+      "origin": "Locally adapted from NVIDIA/skills",
+      "upstream": "https://github.com/NVIDIA/skills",
+      "revision": "626c9593352f068759a77201ac3f3ea8c31a8098"
+    },
+    {
+      "name": "jetson-video-pipeline",
+      "plugin": "jetson-workflows",
+      "path": "plugins/jetson-workflows/skills/jetson-video-pipeline",
+      "origin": "Locally adapted from NVIDIA/skills",
+      "upstream": "https://github.com/NVIDIA/skills",
+      "revision": "626c9593352f068759a77201ac3f3ea8c31a8098"
+    },
+    {
+      "name": "jetson-video-benchmark",
+      "plugin": "jetson-workflows",
+      "path": "plugins/jetson-workflows/skills/jetson-video-benchmark",
+      "origin": "Locally adapted from NVIDIA/skills",
+      "upstream": "https://github.com/NVIDIA/skills",
+      "revision": "626c9593352f068759a77201ac3f3ea8c31a8098"
+    },
+    {
+      "name": "jetson-customize-clocks",
+      "plugin": "jetson-workflows",
+      "path": "plugins/jetson-workflows/skills/jetson-customize-clocks",
+      "origin": "Locally adapted from NVIDIA/skills",
+      "upstream": "https://github.com/NVIDIA/skills",
+      "revision": "626c9593352f068759a77201ac3f3ea8c31a8098"
+    },
+    {
+      "name": "cuda-python",
+      "plugin": "cuda-porting",
+      "path": "plugins/cuda-porting/skills/cuda-python",
+      "origin": "Locally adapted from NVIDIA/skills",
+      "upstream": "https://github.com/NVIDIA/skills",
+      "revision": "626c9593352f068759a77201ac3f3ea8c31a8098"
+    },
+    {
+      "name": "dimensional-analysis",
+      "plugin": "protocol-validation",
+      "path": "plugins/protocol-validation/skills/dimensional-analysis",
+      "origin": "Locally adapted from trailofbits/skills",
+      "upstream": "https://github.com/trailofbits/skills",
+      "revision": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5"
+    },
+    {
+      "name": "onetbb-quickstart",
+      "plugin": "cpu-performance",
+      "path": "plugins/cpu-performance/skills/onetbb-quickstart",
+      "origin": "Locally adapted from intel/skills",
+      "upstream": "https://github.com/intel/skills",
+      "revision": "db4a2d4eb88cd9cf4f21f27fb8742282d2bfe53c"
+    },
+    {
+      "name": "mkl-extension-advisor",
+      "plugin": "cpu-performance",
+      "path": "plugins/cpu-performance/skills/mkl-extension-advisor",
+      "origin": "Locally adapted from intel/skills",
+      "upstream": "https://github.com/intel/skills",
+      "revision": "db4a2d4eb88cd9cf4f21f27fb8742282d2bfe53c"
+    },
+    {
+      "name": "diagnose-cmake-linking",
+      "plugin": "engineering-methods",
+      "path": "plugins/engineering-methods/skills/diagnose-cmake-linking",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "debug-native-process",
+      "plugin": "binary-execution",
+      "path": "plugins/binary-execution/skills/debug-native-process",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "write-bash-automation",
+      "plugin": "engineering-methods",
+      "path": "plugins/engineering-methods/skills/write-bash-automation",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "author-blender-assets",
+      "plugin": "spatial-authoring",
+      "path": "plugins/spatial-authoring/skills/author-blender-assets",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "verify-spatial-bindings",
+      "plugin": "spatial-authoring",
+      "path": "plugins/spatial-authoring/skills/verify-spatial-bindings",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "reverse-engineer-anything",
+      "plugin": "binary-execution",
+      "path": "plugins/binary-execution/skills/reverse-engineer-anything",
+      "origin": "REA",
+      "upstream": "https://github.com/morluto/rea",
+      "revision": "npm:rea-agents@7.1.0"
+    },
+    {
+      "name": "plan-software-change",
+      "plugin": "engineering-methods",
+      "path": "plugins/engineering-methods/skills/plan-software-change",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "estimate-resource-budget",
+      "plugin": "engineering-methods",
+      "path": "plugins/engineering-methods/skills/estimate-resource-budget",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "prepare-for-push",
+      "plugin": "engineering-methods",
+      "path": "plugins/engineering-methods/skills/prepare-for-push",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "organize-agent-ready-repository",
+      "plugin": "engineering-methods",
+      "path": "plugins/engineering-methods/skills/organize-agent-ready-repository",
+      "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    }
+  ]
+}
