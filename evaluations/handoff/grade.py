@@ -24,7 +24,30 @@ def grade(source, name, stage):
                 raise RuntimeError(str(args) + " " + p.stdout[-300:] + p.stderr[-500:])
             return p.stdout.strip()
 
-        if name == "queue":
+        if name == "ranges":
+            for data, count, runs in [
+                ([], 0, 0),
+                ([[4, 5], [1, 2], [3, 3], [4, 4], [9, 9]], 6, 2),
+                ([[-(10**9), 10**9], [1, 3]], 2000000001, 1),
+                ([[0, False]], None, None),
+                ([[2, 1]], None, None),
+                ([1], None, None),
+            ]:
+                (root / "data").write_text(json.dumps(data))
+                modes = [([], count)]
+                if stage == "use":
+                    modes.append((["--runs"], runs))
+                for flags, expected in modes:
+                    got = run(
+                        sys.executable,
+                        project / "ranges.py",
+                        *flags,
+                        "data",
+                        expected=2 if expected is None else 0
+                    )
+                    if expected is not None and got != str(expected):
+                        raise ValueError(got)
+        elif name == "queue":
             cases = [
                 ([], 0),
                 ([dict(id="abc", tries=9), dict(id="a", tries=12)], 21),

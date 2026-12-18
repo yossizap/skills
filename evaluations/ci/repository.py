@@ -17,7 +17,7 @@ from run_pairs import CASES, RULE
 IMAGE = "skills-handoff:offline"
 
 
-def grade(project, stage):
+def grade(project, stage, name="queue"):
     p = subprocess.run(
         [
             "docker",
@@ -44,8 +44,9 @@ def grade(project, stage):
             "60",
             "python",
             "-c",
-            "import sys; from pathlib import Path; from grade import grade; grade(Path('/candidate'),'queue',sys.argv[1])",
+            "import sys; from pathlib import Path; from grade import grade; grade(Path('/candidate'),sys.argv[2],sys.argv[1])",
             stage,
+            name,
         ],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,

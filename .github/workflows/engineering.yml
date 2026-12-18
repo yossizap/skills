@@ -1,0 +1,33 @@
+name: CPU engineering trials
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [4b, 9b]
+        task: [queue, cli, library, ranges]
+    env:
+      CPU_MODEL: ${{ matrix.model }}
+      TASK: ${{ matrix.task }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Evaluate all conditions
+        run: |
+            docker build -t skills-handoff:offline - < evaluations/ci/Dockerfile
+            bash evaluations/ci/cpu.sh handoff "$TASK" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ${{ matrix.model }}-${{ matrix.task }}
+          path: '*.jsonl'
+          retention-days: 14
