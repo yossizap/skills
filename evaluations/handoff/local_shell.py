@@ -105,7 +105,15 @@ def action(text):
     return "retry", ""
 
 
-def trial(dest, task, instructions, thinking, image="skills-handoff:offline", turns=12):
+def trial(
+    dest,
+    task,
+    instructions,
+    thinking,
+    image="skills-handoff:offline",
+    turns=12,
+    limit=6144,
+):
     project = dest / "out"
     scratch = dest / "scratch"
     scratch.mkdir()
@@ -124,7 +132,7 @@ def trial(dest, task, instructions, thinking, image="skills-handoff:offline", tu
     calls = []
     previous = None
     for step in range(turns):
-        result = generate(messages, thinking)
+        result = generate(messages, thinking, limit)
         answer = result.pop("answer")
         calls.append(result)
         messages.append(dict(role="assistant", content=answer))

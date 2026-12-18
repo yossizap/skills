@@ -12,12 +12,16 @@ fetch https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/7dabda4d13d51
 tar -xzf "$work/llama.tgz" -C "$work"
 server=$(find "$work" -name llama-server -type f -print -quit)
 export LD_LIBRARY_PATH="$(dirname "$server")"
-"$server" -m "$work/model.gguf" -t 4 -ngl 0 -np 1 -c 8192 --host 127.0.0.1 --port 18475 >"$work/server.log" 2>&1 &
+"$server" -m "$work/model.gguf" -t 4 -ngl 0 -np 1 -c 16384 --host 127.0.0.1 --port 18475 >"$work/server.log" 2>&1 &
 pid=$!
 for _ in {1..60}; do
   if ! kill -0 "$pid"; then tail "$work/server.log"; exit 1; fi
   if curl -fs http://127.0.0.1:18475/health >/dev/null; then
-    python3 evaluations/ci/live.py --engine cpu "$@"
+    if [[ ${1:-} = repository ]]; then
+      python3 evaluations/ci/repository.py
+    else
+      python3 evaluations/ci/live.py --engine cpu "$@"
+    fi
     exit 0
   fi
   sleep 1
