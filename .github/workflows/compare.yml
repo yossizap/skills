@@ -3,12 +3,16 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["plugins/**", "profiles/**", "evaluations/ci/live.py", ".github/workflows/compare.yml"]
+    paths: ["plugins/**", "profiles/**", "evaluations/ci/live.py", "evaluations/ci/cpu.sh", "evaluations/ci/repository.py", "evaluations/handoff/local_shell.py"]
+concurrency:
+  group: cpu-comparison-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   compare:
     strategy:
+      max-parallel: 2
       fail-fast: false
       matrix:
         model: [4b, 9b]

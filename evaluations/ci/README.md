@@ -86,7 +86,7 @@ to check the saved answers and token totals without model access.
 ## Qwen3.5 comparisons
 
 [CPU comparison](../../.github/workflows/compare.yml) runs on main pushes
-that change plugins, profiles, the decision runner or that workflow. It covers
+that change plugins, profiles, the decision runner or CPU harness. It covers
 15 A/B decisions in both orders for all four conditions and a fixed repository
 repair with a builder in both arms. Every push still runs deterministic checks.
 
