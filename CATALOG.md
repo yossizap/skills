@@ -1,6 +1,6 @@
 # Skill catalog
 
-144 skills in 30 bundles. All remain packaged; spec-to-code-compliance retains its Claude-specific integration. Use the [task-routing guide](docs/routing.md) to choose a workflow and the [installation options](README.md#installation-and-host-behavior) to select bundles or hosting platforms.
+148 skills in 31 bundles. All remain packaged; spec-to-code-compliance retains its Claude-specific integration. Use the [task-routing guide](docs/routing.md) to choose a workflow and the [installation options](README.md#installation-and-host-behavior) to select bundles or hosting platforms.
 
 | Bundle | Skills |
 |---|---|
@@ -34,3 +34,4 @@
 | [data-analysis](plugins/data-analysis/README.md) | [design-numerical-experiment](plugins/data-analysis/skills/design-numerical-experiment/SKILL.md), [statistical-analysis](plugins/data-analysis/skills/statistical-analysis/SKILL.md), [validate-data](plugins/data-analysis/skills/validate-data/SKILL.md) |
 | [jetson-workflows](plugins/jetson-workflows/README.md) | [jetson-diagnostic](plugins/jetson-workflows/skills/jetson-diagnostic/SKILL.md), [jetson-memory-audit](plugins/jetson-workflows/skills/jetson-memory-audit/SKILL.md), [jetson-video-setup](plugins/jetson-workflows/skills/jetson-video-setup/SKILL.md), [jetson-video-capability](plugins/jetson-workflows/skills/jetson-video-capability/SKILL.md), [jetson-video-recipe](plugins/jetson-workflows/skills/jetson-video-recipe/SKILL.md), [jetson-video-pipeline](plugins/jetson-workflows/skills/jetson-video-pipeline/SKILL.md), [jetson-video-benchmark](plugins/jetson-workflows/skills/jetson-video-benchmark/SKILL.md), [jetson-customize-clocks](plugins/jetson-workflows/skills/jetson-customize-clocks/SKILL.md) |
 | [spatial-authoring](plugins/spatial-authoring/README.md) | [author-blender-assets](plugins/spatial-authoring/skills/author-blender-assets/SKILL.md), [verify-spatial-bindings](plugins/spatial-authoring/skills/verify-spatial-bindings/SKILL.md) |
+| [pcb-engineering](plugins/pcb-engineering/README.md) | [plan-pcb-floorplan](plugins/pcb-engineering/skills/plan-pcb-floorplan/SKILL.md), [review-pcb-mechanical-fit](plugins/pcb-engineering/skills/review-pcb-mechanical-fit/SKILL.md), [review-schematic-readability](plugins/pcb-engineering/skills/review-schematic-readability/SKILL.md), [verify-pcb-routing-evidence](plugins/pcb-engineering/skills/verify-pcb-routing-evidence/SKILL.md) |

@@ -187,6 +187,12 @@
       "version": "0.1.0",
       "description": "Editable Blender assets and verified 3D assembly, connector and interaction contracts.",
       "source": "./plugins/spatial-authoring"
+    },
+    {
+      "name": "pcb-engineering",
+      "version": "0.1.0",
+      "description": "PCB floorplanning, schematic readability, mechanical fit and routing verification.",
+      "source": "./plugins/pcb-engineering"
     }
   ]
 }

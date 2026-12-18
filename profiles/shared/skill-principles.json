@@ -634,6 +634,26 @@
       "Wén zhì bīn bīn",
       "文质彬彬",
       "Keep headings and tables editable. Inspect pagination after the final render."
+    ],
+    "task-plan-pcb-floorplan": [
+      "Fán shì yù zé lì, bù yù zé fèi",
+      "凡事豫则立，不豫则废",
+      "Reserve the route and its return before committing a block to a position."
+    ],
+    "task-review-pcb-mechanical-fit": [
+      "Jiàn wēi zhī zhù",
+      "见微知著",
+      "Check the narrowest point through the entire motion, including the path between clear endpoints."
+    ],
+    "task-review-schematic-readability": [
+      "Wén zhì bīn bīn",
+      "文质彬彬",
+      "Make the circuit traceable from pin to pin and prove the redraw preserved the connections."
+    ],
+    "task-verify-pcb-routing-evidence": [
+      "Shí shì qiú shì",
+      "实事求是",
+      "Trace each claimed closure to its terminals and check what the edit broke elsewhere."
     ]
   },
   "skills": {
@@ -780,6 +800,10 @@
     "wireshark-lua-dissector": "task-wireshark-lua-dissector",
     "write-bash-automation": "task-write-bash-automation",
     "xlsx": "task-xlsx",
-    "yosys": "task-yosys"
+    "yosys": "task-yosys",
+    "plan-pcb-floorplan": "task-plan-pcb-floorplan",
+    "review-pcb-mechanical-fit": "task-review-pcb-mechanical-fit",
+    "review-schematic-readability": "task-review-schematic-readability",
+    "verify-pcb-routing-evidence": "task-verify-pcb-routing-evidence"
   }
 }
