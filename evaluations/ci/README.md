@@ -104,6 +104,20 @@ gh run download RUN_ID -D measurements
 python3 evaluations/ci/compare_results.py measurements all
 ```
 
+If one engineering job times out, inspect its uploaded `results.jsonl` for
+missing arms. Retry one incomplete arm from the same source run:
+
+```sh
+gh workflow run engineering-retry.yml --ref main -f source_run=RUN_ID -f model=9b -f task=cli -f arm=skills
+```
+
+The retry runs only that arm on a CPU runner, replaces any partial rows for it,
+and uploads `merged/results.jsonl` with the original completed arms. The merge
+fails if the selected arm was already complete, any other arm is missing, or
+the rows have duplicate or inconsistent case coverage. Put the merged file at
+`measurements/MODEL-TASK/results.jsonl` when assembling a full report from the
+other jobs' artifacts.
+
 Use the same scope for dispatch and reporting. Use `projects` for the four
 handoffs, `problems` for the other tasks. Use separate folders for unrelated
 runs. The report rejects missing arms, duplicate observations and mismatched
