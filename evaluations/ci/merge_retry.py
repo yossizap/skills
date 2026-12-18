@@ -9,7 +9,8 @@ from live import ARMS
 
 
 def key(row, model, task):
-    if row.get("model") != model or row.get("arm") not in ARMS:
+    if (row.get("model") != model or row.get("arm") not in ARMS
+            or type(row.get("accepted")) is not bool):
         raise ValueError("Mismatched model or arm")
     if task in PROJECTS:
         if row.get("case") != task or row.get("stage") not in ("create", "use"):
@@ -27,6 +28,12 @@ def merge(source, retry, model, task, arm, output):
     new = [json.loads(line) for line in Path(retry).read_text().splitlines()]
     if any(row["arm"] != arm for row in new):
         raise ValueError("Retry contains another arm")
+    original_keys = [key(row, model, task) for row in old]
+    if len(original_keys) != len(set(original_keys)):
+        raise ValueError("Duplicate original observation")
+    expected = PROJECTS.get(task, PROBLEMS.get(task))
+    if sum(a == arm for a, _ in original_keys) >= expected:
+        raise ValueError("Selected arm is already complete")
     rows = {}
     for row in [r for r in old if r["arm"] != arm] + new:
         k = key(row, model, task)
@@ -34,7 +41,6 @@ def merge(source, retry, model, task, arm, output):
             raise ValueError(f"Duplicate observation: {k}")
         rows[k] = row
     cases = {case for _, case in rows}
-    expected = PROJECTS.get(task, PROBLEMS.get(task))
     if len(cases) != expected or set(rows) != {(a, c) for a in ARMS for c in cases}:
         raise ValueError("Incomplete arm or case coverage")
     target = Path(output)
