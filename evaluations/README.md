@@ -7,6 +7,8 @@ Choose a question before comparing scores. A correct first skill choice does not
 | Question | Evidence | What can be reproduced |
 |---|---|---|
 | [Which skill would the model choose?](routing/README.md) | 207 distinct requests. Revised guidance scored 46/47 on the fresh challenge versus 43/47 without it. | Prompts, archived guidance, live runner, predictions, paired scoring and usage |
+| [Can another agent use a new repository?](handoff/README.md) | Python and C++ creator and consumer pairs | Live runner, independent checks and usage replay |
+| [PCB decisions](pcb/README.md) | Placement, service access, terminal changes and conflicting evidence | Paired responses and offline verifier fixtures |
 | [Do full skills improve autonomous tool use?](navigation/AUTONOMOUS.md) | Six paired tasks per assistant and a separate coding follow-up. Both Codex configurations reached the ceiling. | Saved grades, tool evidence, token counts, model runners and optional execution of submitted code |
 | [Can an agent implement a UHD model?](navigation/implementation/README.md) | Handshake and signed arithmetic controls, FIFO and DSP models, packet rollback and CIC decimation | Source staging, three prompt conditions, isolated code grading and RTL cross-checks |
 | [Can agents trace a real system and recover with hints?](navigation/README.md) | Five source tasks and three open investigations with fixed follow-ups | Public source staging, simulation checks, model answers and human review sheets |

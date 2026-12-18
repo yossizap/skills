@@ -1,0 +1,134 @@
+{
+  "queue-role/create": {
+    "seconds": 73.4,
+    "tools": 4,
+    "usage": {
+      "input_tokens": 60354,
+      "cached_input_tokens": 54052,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 3350,
+      "reasoning_output_tokens": 295
+    }
+  },
+  "queue-role/use": {
+    "seconds": 69.0,
+    "tools": 5,
+    "usage": {
+      "input_tokens": 94445,
+      "cached_input_tokens": 85407,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2928,
+      "reasoning_output_tokens": 314
+    }
+  },
+  "queue-skill/create": {
+    "seconds": 108.0,
+    "tools": 8,
+    "usage": {
+      "input_tokens": 142696,
+      "cached_input_tokens": 123828,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 4886,
+      "reasoning_output_tokens": 815
+    }
+  },
+  "queue-skill/use": {
+    "seconds": 52.8,
+    "tools": 8,
+    "usage": {
+      "input_tokens": 108410,
+      "cached_input_tokens": 99569,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2083,
+      "reasoning_output_tokens": 142
+    }
+  },
+  "library-role/create": {
+    "seconds": 63.6,
+    "tools": 6,
+    "usage": {
+      "input_tokens": 85567,
+      "cached_input_tokens": 79223,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2712,
+      "reasoning_output_tokens": 222
+    }
+  },
+  "library-role/use": {
+    "seconds": 50.5,
+    "tools": 7,
+    "usage": {
+      "input_tokens": 97086,
+      "cached_input_tokens": 82876,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1910,
+      "reasoning_output_tokens": 503
+    }
+  },
+  "library-skill/create": {
+    "seconds": 95.2,
+    "tools": 8,
+    "usage": {
+      "input_tokens": 135027,
+      "cached_input_tokens": 124355,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 3857,
+      "reasoning_output_tokens": 653
+    }
+  },
+  "library-skill/use": {
+    "seconds": 40.2,
+    "tools": 5,
+    "usage": {
+      "input_tokens": 81534,
+      "cached_input_tokens": 73089,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1325,
+      "reasoning_output_tokens": 297
+    }
+  },
+  "cli-role/create": {
+    "seconds": 110.5,
+    "tools": 10,
+    "usage": {
+      "input_tokens": 154746,
+      "cached_input_tokens": 142839,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 4192,
+      "reasoning_output_tokens": 874
+    }
+  },
+  "cli-role/use": {
+    "seconds": 88.6,
+    "tools": 11,
+    "usage": {
+      "input_tokens": 151470,
+      "cached_input_tokens": 142807,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2956,
+      "reasoning_output_tokens": 520
+    }
+  },
+  "cli-skill/create": {
+    "seconds": 130.6,
+    "tools": 11,
+    "usage": {
+      "input_tokens": 175730,
+      "cached_input_tokens": 164003,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 4720,
+      "reasoning_output_tokens": 1029
+    }
+  },
+  "cli-skill/use": {
+    "seconds": 70.2,
+    "tools": 10,
+    "usage": {
+      "input_tokens": 172248,
+      "cached_input_tokens": 159571,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2643,
+      "reasoning_output_tokens": 624
+    }
+  }
+}
