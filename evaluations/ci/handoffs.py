@@ -33,11 +33,16 @@ def guidance(arm, skill, role="builder"):
 
 
 def main(name):
+    selected_arm = os.environ.get("CPU_ARM")
+    if selected_arm and selected_arm not in ARMS:
+        raise ValueError(f"Invalid CPU_ARM: {selected_arm}")
     skill, create, use = PROJECTS[name]
     order = list(ARMS)
     offset = list(PROJECTS).index(name)
     with open("results.jsonl", "x") as out:
         for arm in order[offset:] + order[:offset]:
+            if selected_arm and arm != selected_arm:
+                continue
             with tempfile.TemporaryDirectory() as tmp:
                 dest = Path(tmp)
                 project = dest / "out"
