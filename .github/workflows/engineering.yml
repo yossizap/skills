@@ -13,6 +13,7 @@ permissions:
 jobs:
   compare:
     strategy:
+      max-parallel: 10
       fail-fast: false
       matrix:
         model: [4b, 9b]
