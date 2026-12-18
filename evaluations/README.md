@@ -4,6 +4,8 @@ Original evaluation code is [Apache-2.0](LICENSE-CODE). Original fixtures and do
 
 Choose a question before comparing scores. A correct first skill choice does not establish that the resulting implementation works.
 
+[GitHub Actions](ci/README.md) runs offline checks on pushes and provides manual CPU inference trials.
+
 | Question | Evidence | What can be reproduced |
 |---|---|---|
 | [Which skill would the model choose?](routing/README.md) | 207 distinct requests. Revised guidance scored 46/47 on the fresh challenge versus 43/47 without it. | Prompts, archived guidance, live runner, predictions, paired scoring and usage |

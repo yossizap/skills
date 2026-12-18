@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """Compare published inventories and archived measurements without inference."""
+import csv
 import json
 import subprocess
 
@@ -23,6 +24,30 @@ def snapshot(ref):
         front = read(item["path"] + "/SKILL.md").split("---", 2)[1]
         descriptions.append(front)
     stats["Skill front matter bytes"] = len("".join(descriptions).encode())
+    base = "evaluations/routing/"
+    if git("ls-tree", "--name-only", ref, base + "results/challenge.tsv"):
+        seen = {
+            line.split("\t", 2)[2].casefold()
+            for name in ("a.tsv", "b.tsv")
+            for line in read(base + name).splitlines()
+        }
+        prompts = read(base + "challenge.tsv").splitlines()
+        scores = []
+        for r in csv.DictReader(
+            read(base + "results/challenge.tsv").splitlines(), delimiter="\t"
+        ):
+            if prompts[int(r["id"][9:]) - 1].split("\t", 2)[2].casefold() in seen:
+                continue
+            scores.append(
+                tuple(r[k] in r["expected"].split("|") for k in ("baseline", "routed"))
+            )
+        stats["Archived routing baseline"] = f"{sum(a for a,b in scores)}/{len(scores)}"
+        stats["Archived routing with guidance"] = (
+            f"{sum(b for a,b in scores)}/{len(scores)}"
+        )
+        stats["Archived routing gains / losses"] = (
+            f"{scores.count((False,True))} / {scores.count((True,False))}"
+        )
     path = "evaluations/handoff/maintenance.json"
     if git("ls-tree", "--name-only", ref, path):
         rows = json.loads(read(path))
