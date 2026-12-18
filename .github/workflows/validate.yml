@@ -22,3 +22,18 @@ jobs:
       - run: sh -n install.sh
       - name: Replay saved evaluations offline
         run: PYTHON=python sh evaluations/replay.sh
+      - name: Check profiles, distribution and clean installs
+        run: |
+          python scripts/sync-codex-profiles.py
+          git diff --exit-code -- profiles
+          python evaluations/routing/run.py
+          python evaluations/ci/check.py
+      - name: Review prose with local rules
+        if: matrix.python == '3.12'
+        run: |
+          curl -fsSL --retry 3 https://github.com/vale-cli/vale/releases/download/v3.32.0/vale_3.32.0_Linux_64-bit.tar.gz -o "$RUNNER_TEMP/vale.tgz"
+          echo "2ef171fe912ba94b3d0c41460920140484704c78d5fcb21207b7279938124252  $RUNNER_TEMP/vale.tgz" | sha256sum -c -
+          tar xzf "$RUNNER_TEMP/vale.tgz" -C "$RUNNER_TEMP" vale
+          export VALE_BIN="$RUNNER_TEMP/vale"
+          "$VALE_BIN" --version
+          python skills/maintain-technical-docs/scripts/check_prose.py README.md docs/*.md profiles/current/agents/*.md evaluations/*/README.md

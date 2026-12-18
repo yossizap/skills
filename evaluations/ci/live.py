@@ -62,7 +62,7 @@ CASES = {
                 "A",
             ),
             (
-                "A service processes 40 items/hour with 30 new arrivals/hour. Clear 60 queued items in A: 6 hours or B: 1.5 hours.",
+                "A service processes 40 items/hour with 30 new arrivals/hour. Time to clear 60 queued items? A: 6 hours. B: 1.5 hours.",
                 "A",
             ),
         ],
@@ -104,6 +104,12 @@ CASES = {
         ],
     ),
 }
+
+
+def reverse_options(q, key):
+    stem, choices = q.split(" A: ")
+    first, second = choices.split(" B: ")
+    return f"{stem} A: {second} B: {first}", {"A": "B", "B": "A"}[key]
 
 
 def ask(engine, prompt):
@@ -183,6 +189,8 @@ def main():
     with args.output.open("x") as f:
         for rep in range(args.repetitions):
             for j, (name, i, role, skill, q, key) in enumerate(cases):
+                if rep % 2:
+                    q, key = reverse_options(q, key)
                 for arm in arms if (rep + j) % 2 == 0 else arms[::-1]:
                     parts = []
                     if arm in ("personality", "combined"):
@@ -196,6 +204,7 @@ def main():
                     parts.append(
                         "No tools. Answer this question with one letter, A or B, only.\n"
                         + q
+                        + "\nReply with only the correct option letter."
                     )
                     start = time.monotonic()
                     answer, usage = ask(args.engine, "\n\n".join(parts))
@@ -221,7 +230,7 @@ def main():
             if r["arm"] == arm
         ]
         print(
-            f"- {arm} scored {sum(r['correct'] for r in rows)}/{len(rows)} with {sum(r['answer']=='invalid' for r in rows)} invalid replies"
+            f"- {arm} chose A {sum(r['answer']=='A' for r in rows)} times and scored {sum(r['correct'] for r in rows)}/{len(rows)} with {sum(r['answer']=='invalid' for r in rows)} invalid replies"
         )
 
 
