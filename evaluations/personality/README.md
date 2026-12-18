@@ -50,3 +50,5 @@ Routing and exact editing passed in all 24 cells per mode (three cases in each g
 The paired quote comparison is mixed: `compact` versus `no_quotes` had one win and two losses with thinking on, and no differences with thinking off. It does not isolate a reliable quote effect. This is one local 9B model run over fourteen reused cases without tools, so it covers neither broader tasks nor live profile selection. Thinking-on requests used a 512-token reasoning budget and a 2,048-token total generation limit; the earlier CI trials used thinking off with an 80-token answer limit for these non-code tasks and 1,536 tokens for code. Scores across those runs are therefore not directly matched.
 
 The [autonomous maintenance follow-up](maintenance.md) tests the maintained builder role on three restored projects with the task skill held fixed.
+
+The [builder transfer and lead review](transfer.md) compare the prior and revised role profiles on matched maintenance and evidence-review cases.
