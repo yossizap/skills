@@ -8,3 +8,6 @@ tokens:
   - 'enhanced the overall'
   - 'made (?:some |several )?(?:changes|improvements) to'
   - 'updated the code to'
+  - '(?:complete|implement|finish|add) phase [0-9]+'
+  - '(?:apply|address) (?:design )?review (?:round [0-9]+|feedback|findings)'
+  - '(?:apply|implement) (?:the )?(?:latest|requested) changes'

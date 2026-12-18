@@ -9,6 +9,8 @@ When two explanations fit the same failure, change one condition that makes thei
 
 # Investigate an unexplained failure
 
+Before blaming application code, verify the executable path and version, local help, working directory, arguments, environment and exit status. Capture stderr and confirm the output was produced by this run. Run a known-good input through the same entry point. If it fails too, isolate invocation and setup first. Compare wrapper and direct calls with identical inputs before assigning a cause.
+
 Use the most specific available starting point. A stable revision boundary calls for `bisect-regression`, intermittent tests at one revision for `diagnose-flaky-tests`, and measured CPU dispatch or vectorization issues for `performance-patterns`.
 
 Use the owning build/debug/tool workflow for concrete operations. This method adds structure when the cause is uncertain, multiple components interact, or repeated plausible fixes have failed. Reuse established diagnosis and evidence; stop expanding the investigation once they support a scoped correction and verification.

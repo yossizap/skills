@@ -9,6 +9,8 @@ Check an old caller against the new contract and a new caller during a partial r
 
 # Evolve software contracts
 
+When an external effect and its local record commit separately, stop between them. Specify what a retry can observe, how it reconciles an ambiguous result and which operation is safe to repeat. Test a restart at that boundary.
+
 Name the changed contract and its owning module before editing. Trace an input
 through validation, execution, serialization, consumers, and focused tests.
 Keep policy with the workflow that owns it; keep storage, transport, execution,
@@ -30,6 +32,8 @@ Check asymmetric producers and consumers independently; a successful round trip 
 compatibility change. Do not introduce a framework or interface hierarchy for
 one implementation; add a shared abstraction when maintained consumers or a
 demonstrated correctness defect justify it.
+
+Choose an input that distinguishes the requested change from the old behavior. Exercise it through the real caller and keep a regression check. For a distributed package, install to a clean prefix and invoke the public entry point outside the checkout. Confirm which artifact the consumer loaded.
 
 Verify the smallest observable contract and its failure behavior, then the
 owning integration gate. Use the repository's test policy to determine scope.

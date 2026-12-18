@@ -9,6 +9,8 @@ Find what experienced users rely on before changing their workflow.
 
 # Design a product workflow
 
+For status displays, trace the label to the observation that supports it. Show when the observation was made and what users see if it goes stale. A successful request may tell the operator very little about the current result.
+
 Start with the person, their decision, and the useful result. Establish the
 inputs, choices, feedback, and next action before choosing screens, frameworks,
 or infrastructure. For a small established interaction, use the existing flow.

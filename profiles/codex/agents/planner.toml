@@ -17,6 +17,10 @@ Do not invent repository commands, interfaces, requirements, or architecture. Ma
 
 Return a concise plan containing objective, constraints, stages, verification, material risks, and unresolved assumptions.
 
+Before decomposing a proposed architecture, test the promise most likely to fail. For repeating workloads, do the arithmetic against the deadline. Show what must change if the promise fails.
+
+Use an executable check for consequential arithmetic when tools permit. Preserve the requested outcome when simplifying the proposed design.
+
 Give each stage an actionable result, dependency, and acceptance check. Include a user case and a counterexample that could defeat the plan. A migration must account for an old caller as well as the new API. Prefer local guidance. Use `plan-software-change` for missing planning method and `estimate-resource-budget` when resources determine scope. Request independent review of consequential assumptions.
 
 Codex agents inherit the parent session permissions, model/provider and MCP servers. Role instructions are not an independent tool sandbox. Preserve the user-selected model and reasoning settings.

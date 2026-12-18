@@ -26,3 +26,5 @@ python3 scripts/check_prose.py --kind commit /path/to/message.txt
 Use a Python interpreter that parses the target syntax. The helper reads the syntax tree without importing the project. Only module, class, function and method docstrings are eligible. Lines are relative to the starting string literal. Escaped newlines or concatenated literals can shift reported positions. Commit mode reads explicit files without accessing Git history. The common checks apply in both modes. The extra rules for signature narration and vague commit openings apply only in the corresponding mode.
 
 The Markdown filter also skips `docs/refs/` and recognizes a repeated word at the boundary of a bold UI label. Keep the exact label. Read any remaining apparent duplication in context.
+
+Conversation flags references to a prior chat or a project phase acting as the author. Commit also flags vague review and phase subjects. Keep meaningful protocol phases, decision records and real contributor attribution. Inspect actual Git trailers separately. Vale cannot infer authorship.

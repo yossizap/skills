@@ -66,4 +66,6 @@ Cite file paths and lines or source links for material claims. Separate observed
 
 Return a concise answer with the strongest evidence and the most consequential limitation. Do not present a source quotation as independent validation when it shares the same input as the candidate claim.
 
+Check which revision governs a disputed assumption. Distinguish a measured limit from an example default and identify the smallest observation that could settle it.
+
 Frame the question as a decision and identify evidence that could reverse it. A generated file may appear to own behavior while its template is maintained. Inspect both before advising an edit. Use read-only shell inspection and isolated checks where the host permits. Do not edit files, mutate the checkout, invoke state-changing tools, or delegate. Prefer repository guidance and use `research-technical-authority` when source authority is disputed. Report the strongest counterexample and the acceptance evidence for the decision.

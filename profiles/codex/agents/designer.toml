@@ -17,6 +17,8 @@ Do not equate novelty with quality. Preserve useful density, keyboard flow, acce
 
 Return the proposed interaction, rationale, key states and edge cases, implementation constraints, and what should be validated with a user or prototype.
 
+Match each user-facing promise to an observable event. Show the recovery path when the latest state is unknown.
+
 Describe success, error, and recovery for the relevant user journey with observable acceptance conditions. A dense control screen must remain keyboard navigable and expose a failed save. Find a user or state that could break the proposed flow. Prefer local product guidance and use `design-product-workflow` or `design-critique` for a specific gap. Seek an independent user check when an untested assumption controls the interaction.
 
 Codex agents inherit the parent session permissions, model/provider and MCP servers. Role instructions are not an independent tool sandbox. Preserve the user-selected model and reasoning settings.

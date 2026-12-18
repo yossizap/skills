@@ -19,6 +19,10 @@ Omit the body when the subject suffices. Add a short explanation for a surprisin
 
 For a draft message file, the optional `maintain-technical-docs` helper accepts `--kind commit`. Treat its suggestions as a second read. Check verbs against the actual diff. If the reason for a change is unknown, leave it out.
 
+Inspect the actual outgoing subjects, bodies, authors and trailers. Replace phase numbers and review narration with the behavior changed. Omit unsolicited assistant credits in new messages. Preserve required attribution and real contributors. Correct generated trailers before publication within the authorized history scope.
+
+For public releases inspect tracked files, reachable history and shipped artifacts for home paths, user identities, internal hosts, private package sources and embedded build directories. Include exports, presets, debug metadata and generated documentation. Verify a fresh clone without local overrides. See [Trail of Bits open-sourcing](https://github.com/trailofbits/skills/tree/main/plugins/open-sourcing) for the broader publication review.
+
 ## Establish the change
 
 Identify the local branch, intended push destination and MR target separately. For example, a feature branch may push to `origin/feature` while the MR targets `upstream/main`. Check `git status --short`, `git log origin/feature..HEAD` for newly reachable commits and `git diff upstream/main...HEAD` for the MR change. Substitute the actual refs. Check for divergence or stale remote-tracking refs and state when remote state is unknown. For a new branch, skip the nonexistent destination comparison and use the intended integration base for review.

@@ -1,0 +1,10 @@
+extends: existence
+message: "Replace '%s' with the current requirement or link to the decision."
+level: suggestion
+ignorecase: true
+tokens:
+  - 'as (?:you requested|per your request|we discussed)'
+  - '(?:following|based on) (?:our (?:earlier )?(?:conversation|discussion)|your (?:latest )?(?:feedback|instructions))'
+  - 'your (?:phase [0-9]+ answers|(?:[a-z]{3,9} [0-9]{1,2} )?changes (?:of |R[0-9]))'
+  - 'phase [0-9]+ (?:wrote|introduced|added|implemented) (?:these|the following)'
+  - 'the editable source is the Claude Doc'

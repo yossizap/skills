@@ -11,6 +11,8 @@ Compare the claimed behavior with a check that would fail if the claim were fals
 
 Use this for executing focused checks against changed behavior. Use `review-software-change` for findings from a diff and `prepare-for-push` for a branch readiness decision.
 
+Identify what the old implementation would do on the new case. When practical, run that check on both versions in isolation. Confirm the old failure is for the intended reason. If the existing suite passes unchanged, demonstrate the requested behavior separately through the actual entry point.
+
 Inspect the changed behavior and the repository's test index/runner. Map each
 claim to the smallest existing check that can establish it, then the relevant
 maintained gate. Reuse named suites rather than copying their path selections
