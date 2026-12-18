@@ -1043,6 +1043,30 @@
       "plugin": "engineering-methods",
       "path": "plugins/engineering-methods/skills/organize-agent-ready-repository",
       "origin": "Custom personal workflow, generalized for reusable engineering tasks"
+    },
+    {
+      "name": "plan-pcb-floorplan",
+      "plugin": "pcb-engineering",
+      "path": "plugins/pcb-engineering/skills/plan-pcb-floorplan",
+      "origin": "Adapted from a contributed PCB workflow"
+    },
+    {
+      "name": "review-pcb-mechanical-fit",
+      "plugin": "pcb-engineering",
+      "path": "plugins/pcb-engineering/skills/review-pcb-mechanical-fit",
+      "origin": "Adapted from a contributed PCB workflow"
+    },
+    {
+      "name": "review-schematic-readability",
+      "plugin": "pcb-engineering",
+      "path": "plugins/pcb-engineering/skills/review-schematic-readability",
+      "origin": "Adapted from a contributed PCB workflow"
+    },
+    {
+      "name": "verify-pcb-routing-evidence",
+      "plugin": "pcb-engineering",
+      "path": "plugins/pcb-engineering/skills/verify-pcb-routing-evidence",
+      "origin": "Adapted from a contributed PCB workflow"
     }
   ]
 }

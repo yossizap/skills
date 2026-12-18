@@ -1,0 +1,8 @@
+{"skill": "plan-pcb-floorplan", "assisted": 0, "expected": [-60, 3, 0], "result": {"model": "gpt-5.6-sol", "answer": "[-60,3,1]", "tokens": [11756, 125, 9216], "seconds": 6.59}}
+{"skill": "plan-pcb-floorplan", "assisted": 1, "expected": [-60, 3, 0], "result": {"model": "gpt-5.6-sol", "answer": "[-60,3,0]", "tokens": [12040, 115, 9216], "seconds": 6.17}}
+{"skill": "review-pcb-mechanical-fit", "assisted": 1, "expected": [-100, 0], "result": {"model": "gpt-5.6-sol", "answer": "[-100,0]", "tokens": [12059, 70, 9216], "seconds": 5.43}}
+{"skill": "review-pcb-mechanical-fit", "assisted": 0, "expected": [-100, 0], "result": {"model": "gpt-5.6-sol", "answer": "[-100,0]", "tokens": [11755, 66, 9216], "seconds": 5.25}}
+{"skill": "review-schematic-readability", "assisted": 0, "expected": [2, 2, 0], "result": {"model": "gpt-5.6-sol", "answer": "[2,2,0]", "tokens": [11730, 49, 9216], "seconds": 5.01}}
+{"skill": "review-schematic-readability", "assisted": 1, "expected": [2, 2, 0], "result": {"model": "gpt-5.6-sol", "answer": "[2,2,0]", "tokens": [12054, 50, 9216], "seconds": 6.51}}
+{"skill": "verify-pcb-routing-evidence", "assisted": 1, "expected": [1, -3, 0], "result": {"model": "gpt-5.6-sol", "answer": "[1,-3,0,0]", "tokens": [12080, 146, 9216], "seconds": 6.93}}
+{"skill": "verify-pcb-routing-evidence", "assisted": 0, "expected": [1, -3, 0], "result": {"model": "gpt-5.6-sol", "answer": "[1,-3,1,0]", "tokens": [11740, 169, 9216], "seconds": 8.34}}

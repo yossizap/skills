@@ -1,0 +1,5 @@
+{
+  "name": "pcb-engineering",
+  "version": "0.1.0",
+  "description": "PCB floorplanning, schematic readability, mechanical fit and routing verification."
+}

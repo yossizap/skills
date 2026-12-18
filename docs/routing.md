@@ -8,6 +8,7 @@ The [short host instructions](../profiles/shared/routing.md) cover frequent coll
 
 | Same topic | First decision |
 |---|---|
+| PCB | Placement → `plan-pcb-floorplan`. Assembly → `review-pcb-mechanical-fit`. Circuit drawing → `review-schematic-readability`. Routed copper → `verify-pcb-routing-evidence`. |
 | Numbers | Size a resource with `estimate-resource-budget`. Check physical units with `dimensional-analysis`. Establish tolerance with `design-numerical-experiment`. Compare exact fixed-point outputs with `bit-exact-verification`. |
 | Evidence | Plan or acquire trials with `run-reproducible-benchmark`. Infer an effect from collected observations with `statistical-analysis`. Check someone else's conclusions with `validate-data`. |
 | A stalled worker | Attach or read a core with `debug-native-process`. Explain a lock or scheduling dependency with `diagnose-native-concurrency`. Inspect the wider timeline with `analyze-system-traces`. |

@@ -4,11 +4,11 @@
 [![Hosts](https://img.shields.io/badge/hosts-Codex%20%7C%20OpenCode%20%7C%20OMP%20%7C%20Claude-blue)](docs/compatibility.md)
 [![Evaluations](https://img.shields.io/badge/evaluations-offline%20replay-blue)](evaluations/README.md)
 
-[Release notes for v0.1.0](CHANGELOG.md) · [Benchmark results and methods](evaluations/README.md)
+[Release notes](CHANGELOG.md) · [Benchmark results and methods](evaluations/README.md)
 
-Engineering and research workflows for **Codex, OpenCode, Oh My Pi and Claude Code**. The collection covers C/C++, Python, Bash, FPGA, DSP, CUDA, reverse engineering and document production, with both adapted upstream skills and original workflows.
+Engineering and research workflows for **Codex, OpenCode, Oh My Pi and Claude Code**. The collection covers C/C++, Python, Bash, FPGA, PCB design, DSP, CUDA, reverse engineering and document production, with both adapted upstream skills and original workflows.
 
-**144 skills in 30 topic bundles**, using the Trail of Bits marketplace layout. Skills are instructions and supporting resources; they do not automatically install compilers, applications, model providers or MCP servers.
+**148 skills in 31 topic bundles**, using the Trail of Bits marketplace layout. Skills are instructions and supporting resources; they do not automatically install compilers, applications, model providers or MCP servers.
 
 ## Find your task
 
@@ -21,13 +21,13 @@ Engineering and research workflows for **Codex, OpenCode, Oh My Pi and Claude Co
 
 ## Installation and host behavior
 
-Requires Python 3.8+, Git and a Unix-like environment (Linux, macOS or WSL). Install all portable skills for one host:
+Requires Python 3.8+, Git and a Unix-like environment. CI runs on Linux. To install all portable skills for one host, run
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/yossizap/skills/main/install.sh | sh -s -- --host opencode
 ```
 
-Use `--host codex`, `--host omp`, `--host claude` or `--host all` instead. This URL becomes available once this repository is published to `yossizap/skills`.
+Use `--host codex`, `--host omp`, `--host claude` or `--host all` instead.
 
 For a reviewed local checkout or offline transfer:
 
@@ -49,7 +49,7 @@ The installer links complete skill directories into the host's discovery locatio
 | Oh My Pi | `~/.omp/agent/skills` | Native authored-skill location; profile-specific agent directories can use `PI_CODING_AGENT_DIR` |
 | Claude Code | `~/.claude/skills` | Respects `CLAUDE_CONFIG_DIR`; standalone skills or native marketplace |
 
-The host-specific spec-to-code-compliance workflow is installed only for Claude; the other 143 skills use directory discovery. Its upstream Workflow/Task requirements still need a compatible Claude environment.
+The host-specific spec-to-code-compliance workflow is installed only for Claude; the other 147 skills use directory discovery. Its upstream Workflow/Task requirements still need a compatible Claude environment.
 
 ### Hosting platform selection
 
@@ -134,6 +134,7 @@ Update the retained checkout with Git, then rerun the local installer to add new
 | [formal-modeling](plugins/formal-modeling/README.md) | TLA+/TLC, bounded C/C++ checks, LLVM symbolic execution and relational models. | 4 |
 | [diagram-authoring](plugins/diagram-authoring/README.md) | Editable draw.io diagrams and draw.io-to-Visio conversion. | 2 |
 | [binary-execution](plugins/binary-execution/README.md) | Binary emulation, REA/Ghidra analysis, Wine execution, angr, DWARF and native debugging. | 6 |
+| [pcb-engineering](plugins/pcb-engineering/README.md) | PCB floorplanning, schematic readability, mechanical fit and routing verification. | 4 |
 | [engineering-methods](plugins/engineering-methods/README.md) | Project navigation, design, contracts, review, verification, language tooling and focused debugging. | 21 |
 | [knowledge-retention](plugins/knowledge-retention/README.md) | Skill creation and extraction, verified lessons and maintained technical documentation. | 5 |
 | [office-artifacts](plugins/office-artifacts/README.md) | Word documents, spreadsheets, presentations, OpenSlides and reusable artifact themes. | 5 |
