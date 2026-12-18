@@ -1,0 +1,80 @@
+name: Live decision probes
+on:
+  workflow_dispatch:
+    inputs:
+      engine:
+        type: choice
+        options: [cpu, copilot, codex]
+        default: cpu
+      suite:
+        type: choice
+        options: [all, routing, writing, architecture, maintenance, handoff]
+        default: all
+      condition:
+        type: choice
+        options: [pair, all, baseline, skills, personality, combined]
+        default: pair
+      scope:
+        type: choice
+        options: [smoke, standard, extended]
+        default: smoke
+      repetitions:
+        type: number
+        default: 1
+      budget:
+        description: Maximum prompt calls (1 to 180)
+        type: number
+        default: 10
+      allow_metered:
+        description: Allow spending provider credits on a non-CPU engine
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Require explicit consent for provider usage
+        if: inputs.engine != 'cpu'
+        env:
+          ALLOWED: ${{ inputs.allow_metered }}
+        run: test "$ALLOWED" = true && test "$GITHUB_REF" = refs/heads/main
+      - name: Install selected provider CLI
+        if: inputs.engine != 'cpu'
+        env:
+          ENGINE: ${{ inputs.engine }}
+        run: |
+          if [ "$ENGINE" = codex ]; then
+            npm install -g @openai/codex@0.179.0
+          else
+            npm install -g @github/copilot@1.0.128
+          fi
+      - name: Score responses
+        env:
+          ENGINE: ${{ inputs.engine }}
+          SUITE: ${{ inputs.suite }}
+          CONDITION: ${{ inputs.condition }}
+          SCOPE: ${{ inputs.scope }}
+          REPETITIONS: ${{ inputs.repetitions }}
+          BUDGET: ${{ inputs.budget }}
+          ALLOW_METERED: ${{ inputs.allow_metered && 'yes' || 'no' }}
+          COPILOT_GITHUB_TOKEN: ${{ inputs.engine == 'copilot' && secrets.COPILOT_GITHUB_TOKEN || '' }}
+          CODEX_API_KEY: ${{ inputs.engine == 'codex' && secrets.CODEX_API_KEY || '' }}
+        run: |
+          args=(--suite "$SUITE" --condition "$CONDITION" --scope "$SCOPE" --repetitions "$REPETITIONS" --budget "$BUDGET" --output live.jsonl)
+          if [ "$ENGINE" = cpu ]; then
+            bash evaluations/ci/cpu.sh "${args[@]}" > summary.md
+          else
+            python3 evaluations/ci/live.py --engine "$ENGINE" "${args[@]}" > summary.md
+          fi
+          cat summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: live-decisions
+          path: live.jsonl
+          retention-days: 7
