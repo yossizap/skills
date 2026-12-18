@@ -1,5 +1,16 @@
 # Release notes
 
+## Unreleased
+
+- Add four PCB workflows for placement, mechanical fit, schematic readability and routing evidence.
+- Check design feasibility, verify changes through installed consumers and keep shared guidance separate from project instructions.
+- Expand offline Vale suggestions for commit subjects and maintained documentation.
+- Add [handoff and maintenance trials](evaluations/handoff/README.md) and [PCB decision checks](evaluations/pcb/README.md).
+
+## v0.2.0
+
+Run Linux validation on Ubuntu 24.04 with Python 3.8 and 3.12.
+
 ## v0.1.0
 
 First packaged release of Engineering Skills. The [catalog](CATALOG.md) contains 144 skills in 30 bundles. The local installer supports Codex, OpenCode, Oh My Pi and Claude Code. The Claude-specific `spec-to-code-compliance` bundle retains upstream version 2.0.2. OpenCode and Codex also have seven selectable roles.

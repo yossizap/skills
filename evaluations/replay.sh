@@ -28,3 +28,5 @@ python=${PYTHON:-python3}
 "$python" evaluations/navigation/local_stages.py
 "$python" evaluations/navigation/diagnostic.py
 "$python" evaluations/cues/scope.py evaluations/cues/results/scope.jsonl
+"$python" evaluations/pcb/score.py
+"$python" evaluations/handoff/report.py
