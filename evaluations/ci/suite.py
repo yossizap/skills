@@ -233,6 +233,9 @@ def tasks(group, folder):
 
 
 def main(group):
+    selected_arm = os.environ.get("CPU_ARM")
+    if selected_arm and selected_arm not in ARMS:
+        raise ValueError(f"Invalid CPU_ARM: {selected_arm}")
     with tempfile.TemporaryDirectory() as tmp, open("results.jsonl", "x") as out:
         for i, (name, skill, prompt, key) in enumerate(tasks(group, Path(tmp))):
             code = group.startswith("code")
@@ -244,6 +247,8 @@ def main(group):
                 "navigation": "researcher",
             }.get(group, "builder")
             for arm in ARMS[i % 4 :] + ARMS[: i % 4]:
+                if selected_arm and arm != selected_arm:
+                    continue
                 if group == "routing":
                     context = guidance(
                         (
