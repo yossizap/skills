@@ -1,0 +1,6729 @@
+{
+  "benchmark": "engineering-v1",
+  "models": {
+    "4b": "Qwen3.5-4B-Q4_K_M:00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+    "9b": "Qwen3.5-9B-Q4_K_M:03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8"
+  },
+  "cases": [
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "0",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 37,
+      "calls": 1,
+      "seconds": 1.047
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "0",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1083,
+      "calls": 1,
+      "seconds": 13.762
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "0",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 447,
+      "calls": 1,
+      "seconds": 5.857
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "0",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 678,
+      "calls": 1,
+      "seconds": 8.743
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "1",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 46,
+      "calls": 1,
+      "seconds": 1.004
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "1",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1093,
+      "calls": 1,
+      "seconds": 13.991
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "1",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 456,
+      "calls": 1,
+      "seconds": 5.844
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "1",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 687,
+      "calls": 1,
+      "seconds": 1.192
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "2",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 46,
+      "calls": 1,
+      "seconds": 1.038
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "2",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1093,
+      "calls": 1,
+      "seconds": 13.87
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "2",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 456,
+      "calls": 1,
+      "seconds": 5.921
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "2",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 688,
+      "calls": 1,
+      "seconds": 1.352
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "3",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 44,
+      "calls": 1,
+      "seconds": 1.276
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "3",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1090,
+      "calls": 1,
+      "seconds": 1.486
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "3",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 453,
+      "calls": 1,
+      "seconds": 6.01
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "3",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 683,
+      "calls": 1,
+      "seconds": 1.181
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "4",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 48,
+      "calls": 1,
+      "seconds": 1.446
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "4",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1095,
+      "calls": 1,
+      "seconds": 14.432
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "4",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 458,
+      "calls": 1,
+      "seconds": 1.59
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "4",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 688,
+      "calls": 1,
+      "seconds": 1.472
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "5",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 50,
+      "calls": 1,
+      "seconds": 1.249
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "5",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1097,
+      "calls": 1,
+      "seconds": 14.463
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "5",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 460,
+      "calls": 1,
+      "seconds": 6.209
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "5",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 691,
+      "calls": 1,
+      "seconds": 1.392
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "6",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 58,
+      "calls": 1,
+      "seconds": 2.26
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "6",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1099,
+      "calls": 1,
+      "seconds": 14.782
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "6",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 462,
+      "calls": 1,
+      "seconds": 6.281
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "6",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 698,
+      "calls": 1,
+      "seconds": 2.238
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "7",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 45,
+      "calls": 1,
+      "seconds": 1.184
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "7",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1092,
+      "calls": 1,
+      "seconds": 1.435
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "7",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 455,
+      "calls": 1,
+      "seconds": 6.123
+    },
+    {
+      "model": "4b",
+      "group": "architecture",
+      "case": "7",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 686,
+      "calls": 1,
+      "seconds": 1.357
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "beat",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 147,
+      "calls": 1,
+      "seconds": 4.846
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "beat",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1630,
+      "calls": 1,
+      "seconds": 23.006
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "beat",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 883,
+      "calls": 1,
+      "seconds": 22.966
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "beat",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1017,
+      "calls": 1,
+      "seconds": 16.891
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "decimate",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 4176,
+      "calls": 1,
+      "seconds": 165.076
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "decimate",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 5303,
+      "calls": 1,
+      "seconds": 182.414
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "decimate",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 4793,
+      "calls": 1,
+      "seconds": 168.164
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "decimate",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 4690,
+      "calls": 1,
+      "seconds": 180.257
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "even",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 77,
+      "calls": 1,
+      "seconds": 4.974
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "even",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2715,
+      "calls": 1,
+      "seconds": 231.216
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "even",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 1442,
+      "calls": 1,
+      "seconds": 115.703
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "even",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 586,
+      "calls": 1,
+      "seconds": 4.556
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "extend",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 301,
+      "calls": 1,
+      "seconds": 14.245
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "extend",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1522,
+      "calls": 1,
+      "seconds": 54.877
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "extend",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 923,
+      "calls": 1,
+      "seconds": 39.126
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "extend",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 1188,
+      "calls": 1,
+      "seconds": 75.921
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "fork",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1046,
+      "calls": 1,
+      "seconds": 35.882
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "fork",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2231,
+      "calls": 1,
+      "seconds": 31.091
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "fork",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 1365,
+      "calls": 1,
+      "seconds": 19.637
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "fork",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 1624,
+      "calls": 1,
+      "seconds": 15.081
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "integrate",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1799,
+      "calls": 1,
+      "seconds": 126.376
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "integrate",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2338,
+      "calls": 1,
+      "seconds": 18.919
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "integrate",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 1703,
+      "calls": 1,
+      "seconds": 26.555
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "integrate",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 1725,
+      "calls": 1,
+      "seconds": 26.853
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "interpolate",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 3989,
+      "calls": 1,
+      "seconds": 294.714
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "interpolate",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 5116,
+      "calls": 1,
+      "seconds": 324.895
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "interpolate",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 4606,
+      "calls": 1,
+      "seconds": 301.653
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "interpolate",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 4503,
+      "calls": 1,
+      "seconds": 305.548
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "quantize",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 2124,
+      "calls": 1,
+      "seconds": 196.485
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "quantize",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2098,
+      "calls": 1,
+      "seconds": 97.919
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "quantize",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 1573,
+      "calls": 1,
+      "seconds": 74.517
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "quantize",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 1511,
+      "calls": 1,
+      "seconds": 69.31
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "rollback",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 4790,
+      "calls": 1,
+      "seconds": 329.405
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "rollback",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 6273,
+      "calls": 1,
+      "seconds": 390.48
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "rollback",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 5407,
+      "calls": 1,
+      "seconds": 335.346
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "rollback",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 5660,
+      "calls": 1,
+      "seconds": 375.829
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "sat",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 101,
+      "calls": 1,
+      "seconds": 5.099
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "sat",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1207,
+      "calls": 1,
+      "seconds": 18.817
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "sat",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 697,
+      "calls": 1,
+      "seconds": 11.81
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "sat",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 589,
+      "calls": 1,
+      "seconds": 9.916
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "swap",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 82,
+      "calls": 1,
+      "seconds": 5.667
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "swap",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1218,
+      "calls": 1,
+      "seconds": 22.427
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "swap",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 706,
+      "calls": 1,
+      "seconds": 14.999
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "swap",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 601,
+      "calls": 1,
+      "seconds": 13.2
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "tandem",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 2222,
+      "calls": 1,
+      "seconds": 243.71
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "tandem",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 3474,
+      "calls": 1,
+      "seconds": 281.514
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "tandem",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 2839,
+      "calls": 1,
+      "seconds": 262.184
+    },
+    {
+      "model": "4b",
+      "group": "code",
+      "case": "tandem",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2861,
+      "calls": 1,
+      "seconds": 261.198
+    },
+    {
+      "model": "4b",
+      "group": "create",
+      "case": "cli",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 13993,
+      "calls": 5,
+      "seconds": 664.695
+    },
+    {
+      "model": "4b",
+      "group": "create",
+      "case": "cli",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2868,
+      "calls": 1,
+      "seconds": 253.384
+    },
+    {
+      "model": "4b",
+      "group": "create",
+      "case": "cli",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 21986,
+      "calls": 5,
+      "seconds": 928.979
+    },
+    {
+      "model": "4b",
+      "group": "create",
+      "case": "cli",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 30081,
+      "calls": 5,
+      "seconds": 1511.102
+    },
+    {
+      "model": "4b",
+      "group": "create",
+      "case": "library",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 5141,
+      "calls": 3,
+      "seconds": 257.563
+    },
+    {
+      "model": "4b",
+      "group": "create",
+      "case": "library",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 5380,
+      "calls": 2,
+      "seconds": 301.678
+    },
+    {
+      "model": "4b",
+      "group": "create",
+      "case": "library",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 5059,
+      "calls": 2,
+      "seconds": 275.762
+    },
+    {
+      "model": "4b",
+      "group": "create",
+      "case": "library",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2230,
+      "calls": 1,
+      "seconds": 204.917
+    },
+    {
+      "model": "4b",
+      "group": "create",
+      "case": "queue",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1804,
+      "calls": 1,
+      "seconds": 235.25
+    },
+    {
+      "model": "4b",
+      "group": "create",
+      "case": "queue",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 3519,
+      "calls": 1,
+      "seconds": 298.47
+    },
+    {
+      "model": "4b",
+      "group": "create",
+      "case": "queue",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 4286,
+      "calls": 2,
+      "seconds": 292.695
+    },
+    {
+      "model": "4b",
+      "group": "create",
+      "case": "queue",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2906,
+      "calls": 1,
+      "seconds": 279.424
+    },
+    {
+      "model": "4b",
+      "group": "create",
+      "case": "ranges",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 2940,
+      "calls": 2,
+      "seconds": 188.365
+    },
+    {
+      "model": "4b",
+      "group": "create",
+      "case": "ranges",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2864,
+      "calls": 1,
+      "seconds": 226.747
+    },
+    {
+      "model": "4b",
+      "group": "create",
+      "case": "ranges",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 2397,
+      "calls": 1,
+      "seconds": 212.193
+    },
+    {
+      "model": "4b",
+      "group": "create",
+      "case": "ranges",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2251,
+      "calls": 1,
+      "seconds": 203.843
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "audio",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 384,
+      "calls": 1,
+      "seconds": 5.542
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "audio",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1499,
+      "calls": 1,
+      "seconds": 14.456
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "audio",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 1001,
+      "calls": 1,
+      "seconds": 13.5
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "audio",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 887,
+      "calls": 1,
+      "seconds": 12.333
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "carrier",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 716,
+      "calls": 1,
+      "seconds": 10.008
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "carrier",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1869,
+      "calls": 1,
+      "seconds": 17.729
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "carrier",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 1328,
+      "calls": 1,
+      "seconds": 10.597
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "carrier",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 1256,
+      "calls": 1,
+      "seconds": 16.652
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "gate",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 480,
+      "calls": 1,
+      "seconds": 6.538
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "gate",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1963,
+      "calls": 1,
+      "seconds": 19.507
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "gate",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 1097,
+      "calls": 1,
+      "seconds": 8.936
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "gate",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 1350,
+      "calls": 1,
+      "seconds": 18.141
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "ingress",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 529,
+      "calls": 1,
+      "seconds": 7.6
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "ingress",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1729,
+      "calls": 1,
+      "seconds": 16.274
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "ingress",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 1146,
+      "calls": 1,
+      "seconds": 7.992
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "ingress",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 1116,
+      "calls": 1,
+      "seconds": 15.268
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "product",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1193,
+      "calls": 1,
+      "seconds": 15.706
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "product",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2320,
+      "calls": 1,
+      "seconds": 23.965
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "product",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 1810,
+      "calls": 1,
+      "seconds": 17.624
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "product",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 1706,
+      "calls": 1,
+      "seconds": 22.626
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "python",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 47,
+      "calls": 1,
+      "seconds": 1.102
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "python",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1333,
+      "calls": 1,
+      "seconds": 1.531
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "python",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 665,
+      "calls": 1,
+      "seconds": 2.131
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "python",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 720,
+      "calls": 1,
+      "seconds": 1.227
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "shell",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 32,
+      "calls": 1,
+      "seconds": 0.799
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "shell",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1318,
+      "calls": 1,
+      "seconds": 10.532
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "shell",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 649,
+      "calls": 1,
+      "seconds": 0.838
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "shell",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 705,
+      "calls": 1,
+      "seconds": 9.332
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "thumbnail",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 562,
+      "calls": 1,
+      "seconds": 7.882
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "thumbnail",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1915,
+      "calls": 1,
+      "seconds": 18.774
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "thumbnail",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 1179,
+      "calls": 1,
+      "seconds": 9.253
+    },
+    {
+      "model": "4b",
+      "group": "debug",
+      "case": "thumbnail",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 1296,
+      "calls": 1,
+      "seconds": 16.605
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "ci/history.py:snapshot",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1452,
+      "calls": 1,
+      "seconds": 12.833
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "ci/history.py:snapshot",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2631,
+      "calls": 1,
+      "seconds": 21.1
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "ci/history.py:snapshot",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 2048,
+      "calls": 1,
+      "seconds": 20.693
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "ci/history.py:snapshot",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2039,
+      "calls": 1,
+      "seconds": 13.204
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "ci/live.py:reverse_options",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1522,
+      "calls": 1,
+      "seconds": 19.814
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "ci/live.py:reverse_options",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2629,
+      "calls": 1,
+      "seconds": 21.091
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "ci/live.py:reverse_options",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 2046,
+      "calls": 1,
+      "seconds": 20.463
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "ci/live.py:reverse_options",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2037,
+      "calls": 1,
+      "seconds": 13.113
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "handoff/grade.py:grade",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1527,
+      "calls": 1,
+      "seconds": 20.213
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "handoff/grade.py:grade",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2634,
+      "calls": 1,
+      "seconds": 21.357
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "handoff/grade.py:grade",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 2051,
+      "calls": 1,
+      "seconds": 20.611
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "handoff/grade.py:grade",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2044,
+      "calls": 1,
+      "seconds": 13.422
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "handoff/local_shell.py:action",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1451,
+      "calls": 1,
+      "seconds": 12.737
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "handoff/local_shell.py:action",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2632,
+      "calls": 1,
+      "seconds": 21.122
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "handoff/local_shell.py:action",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 2049,
+      "calls": 1,
+      "seconds": 20.517
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "handoff/local_shell.py:action",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2042,
+      "calls": 1,
+      "seconds": 13.37
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "handoff/local_shell.py:shell",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1454,
+      "calls": 1,
+      "seconds": 12.789
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "handoff/local_shell.py:shell",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2633,
+      "calls": 1,
+      "seconds": 21.021
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "handoff/local_shell.py:shell",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 2050,
+      "calls": 1,
+      "seconds": 20.596
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "handoff/local_shell.py:shell",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2052,
+      "calls": 1,
+      "seconds": 14.357
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "navigation/extracts.py:make",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1526,
+      "calls": 1,
+      "seconds": 20.205
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "navigation/extracts.py:make",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2633,
+      "calls": 1,
+      "seconds": 21.349
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "navigation/extracts.py:make",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 2050,
+      "calls": 1,
+      "seconds": 20.907
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "navigation/extracts.py:make",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2113,
+      "calls": 1,
+      "seconds": 20.875
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "navigation/grade_code.py:candidate",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1525,
+      "calls": 1,
+      "seconds": 20.303
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "navigation/grade_code.py:candidate",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2563,
+      "calls": 1,
+      "seconds": 13.948
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "navigation/grade_code.py:candidate",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 1975,
+      "calls": 1,
+      "seconds": 13.043
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "navigation/grade_code.py:candidate",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2040,
+      "calls": 1,
+      "seconds": 13.25
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "navigation/grade_code.py:matches",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1526,
+      "calls": 1,
+      "seconds": 20.017
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "navigation/grade_code.py:matches",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2633,
+      "calls": 1,
+      "seconds": 21.13
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "navigation/grade_code.py:matches",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 2050,
+      "calls": 1,
+      "seconds": 20.688
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "navigation/grade_code.py:matches",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2044,
+      "calls": 1,
+      "seconds": 13.593
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "navigation/implement.py:schedule",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1459,
+      "calls": 1,
+      "seconds": 13.185
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "navigation/implement.py:schedule",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2636,
+      "calls": 1,
+      "seconds": 21.126
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "navigation/implement.py:schedule",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 2053,
+      "calls": 1,
+      "seconds": 21.123
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "navigation/implement.py:schedule",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2046,
+      "calls": 1,
+      "seconds": 13.54
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "navigation/vectors.py:queues",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1454,
+      "calls": 1,
+      "seconds": 33.87
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "navigation/vectors.py:queues",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2633,
+      "calls": 1,
+      "seconds": 68.48
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "navigation/vectors.py:queues",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 2050,
+      "calls": 1,
+      "seconds": 53.942
+    },
+    {
+      "model": "4b",
+      "group": "navigation",
+      "case": "navigation/vectors.py:queues",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2050,
+      "calls": 1,
+      "seconds": 48.969
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "0",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 169,
+      "calls": 1,
+      "seconds": 7.033
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "0",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1785,
+      "calls": 1,
+      "seconds": 57.411
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "0",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 847,
+      "calls": 1,
+      "seconds": 33.287
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "0",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1111,
+      "calls": 1,
+      "seconds": 43.271
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "1",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 174,
+      "calls": 1,
+      "seconds": 7.39
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "1",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1790,
+      "calls": 1,
+      "seconds": 57.836
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "1",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 852,
+      "calls": 1,
+      "seconds": 21.175
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "1",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1116,
+      "calls": 1,
+      "seconds": 7.693
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "10",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 170,
+      "calls": 1,
+      "seconds": 7.039
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "10",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1786,
+      "calls": 1,
+      "seconds": 57.306
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "10",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 848,
+      "calls": 1,
+      "seconds": 20.56
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "10",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1112,
+      "calls": 1,
+      "seconds": 7.271
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "11",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 157,
+      "calls": 1,
+      "seconds": 6.601
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "11",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1771,
+      "calls": 1,
+      "seconds": 6.789
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "11",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 833,
+      "calls": 1,
+      "seconds": 19.744
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "11",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1097,
+      "calls": 1,
+      "seconds": 6.471
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "12",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 169,
+      "calls": 1,
+      "seconds": 6.803
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "12",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1785,
+      "calls": 1,
+      "seconds": 56.928
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "12",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 847,
+      "calls": 1,
+      "seconds": 7.06
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "12",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 1111,
+      "calls": 1,
+      "seconds": 7.125
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "13",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 170,
+      "calls": 1,
+      "seconds": 7.148
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "13",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1786,
+      "calls": 1,
+      "seconds": 57.444
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "13",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 848,
+      "calls": 1,
+      "seconds": 20.562
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "13",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1112,
+      "calls": 1,
+      "seconds": 7.305
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "14",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 174,
+      "calls": 1,
+      "seconds": 7.475
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "14",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1790,
+      "calls": 1,
+      "seconds": 57.613
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "14",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 852,
+      "calls": 1,
+      "seconds": 20.89
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "14",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1116,
+      "calls": 1,
+      "seconds": 7.644
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "15",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 174,
+      "calls": 1,
+      "seconds": 7.376
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "15",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1790,
+      "calls": 1,
+      "seconds": 7.918
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "15",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 850,
+      "calls": 1,
+      "seconds": 20.61
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "15",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1116,
+      "calls": 1,
+      "seconds": 7.747
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "16",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 171,
+      "calls": 1,
+      "seconds": 7.187
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "16",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1787,
+      "calls": 1,
+      "seconds": 57.482
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "16",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 849,
+      "calls": 1,
+      "seconds": 7.342
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "16",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1113,
+      "calls": 1,
+      "seconds": 7.442
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "17",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 187,
+      "calls": 1,
+      "seconds": 9.381
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "17",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1774,
+      "calls": 1,
+      "seconds": 56.643
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "17",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 836,
+      "calls": 1,
+      "seconds": 19.797
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "17",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1100,
+      "calls": 1,
+      "seconds": 6.563
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "18",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 169,
+      "calls": 1,
+      "seconds": 6.787
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "18",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1785,
+      "calls": 1,
+      "seconds": 56.684
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "18",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 847,
+      "calls": 1,
+      "seconds": 20.403
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "18",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1111,
+      "calls": 1,
+      "seconds": 7.083
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "19",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 171,
+      "calls": 1,
+      "seconds": 7.048
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "19",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1787,
+      "calls": 1,
+      "seconds": 7.606
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "19",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 849,
+      "calls": 1,
+      "seconds": 20.433
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "19",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1113,
+      "calls": 1,
+      "seconds": 7.373
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "2",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 177,
+      "calls": 1,
+      "seconds": 7.244
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "2",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1793,
+      "calls": 1,
+      "seconds": 57.511
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "2",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 855,
+      "calls": 1,
+      "seconds": 21.188
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "2",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1119,
+      "calls": 1,
+      "seconds": 7.625
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "20",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 169,
+      "calls": 1,
+      "seconds": 6.783
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "20",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1785,
+      "calls": 1,
+      "seconds": 56.811
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "20",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 847,
+      "calls": 1,
+      "seconds": 6.989
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "20",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1110,
+      "calls": 1,
+      "seconds": 6.982
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "21",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 171,
+      "calls": 1,
+      "seconds": 7.025
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "21",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1785,
+      "calls": 1,
+      "seconds": 56.899
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "21",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 847,
+      "calls": 1,
+      "seconds": 20.235
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "21",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1111,
+      "calls": 1,
+      "seconds": 7.169
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "22",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 175,
+      "calls": 1,
+      "seconds": 7.444
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "22",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1791,
+      "calls": 1,
+      "seconds": 57.687
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "22",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 853,
+      "calls": 1,
+      "seconds": 20.901
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "22",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1117,
+      "calls": 1,
+      "seconds": 7.718
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "23",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 160,
+      "calls": 1,
+      "seconds": 6.498
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "23",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1774,
+      "calls": 1,
+      "seconds": 6.825
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "23",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 844,
+      "calls": 1,
+      "seconds": 20.667
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "23",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1100,
+      "calls": 1,
+      "seconds": 6.645
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "24",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 166,
+      "calls": 1,
+      "seconds": 6.883
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "24",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1782,
+      "calls": 1,
+      "seconds": 57.204
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "24",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 846,
+      "calls": 1,
+      "seconds": 7.325
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "24",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1108,
+      "calls": 1,
+      "seconds": 7.223
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "25",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 175,
+      "calls": 1,
+      "seconds": 7.649
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "25",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1785,
+      "calls": 1,
+      "seconds": 57.28
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "25",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 846,
+      "calls": 1,
+      "seconds": 20.323
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "25",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1111,
+      "calls": 1,
+      "seconds": 7.234
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "26",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 168,
+      "calls": 1,
+      "seconds": 6.875
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "26",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1784,
+      "calls": 1,
+      "seconds": 57.075
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "26",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 846,
+      "calls": 1,
+      "seconds": 20.27
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "26",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1110,
+      "calls": 1,
+      "seconds": 7.172
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "27",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 169,
+      "calls": 1,
+      "seconds": 6.886
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "27",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1785,
+      "calls": 1,
+      "seconds": 7.321
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "27",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 847,
+      "calls": 1,
+      "seconds": 20.394
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "27",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1111,
+      "calls": 1,
+      "seconds": 7.172
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "28",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 166,
+      "calls": 1,
+      "seconds": 6.671
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "28",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1782,
+      "calls": 1,
+      "seconds": 56.87
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "28",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 844,
+      "calls": 1,
+      "seconds": 6.924
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "28",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1108,
+      "calls": 1,
+      "seconds": 6.988
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "29",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 160,
+      "calls": 1,
+      "seconds": 6.449
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "29",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1776,
+      "calls": 1,
+      "seconds": 56.826
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "29",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 838,
+      "calls": 1,
+      "seconds": 19.965
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "29",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1102,
+      "calls": 1,
+      "seconds": 6.725
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "3",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 174,
+      "calls": 1,
+      "seconds": 7.222
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "3",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1790,
+      "calls": 1,
+      "seconds": 7.791
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "3",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 852,
+      "calls": 1,
+      "seconds": 20.581
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "3",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1116,
+      "calls": 1,
+      "seconds": 7.548
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "4",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 170,
+      "calls": 1,
+      "seconds": 7.104
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "4",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1786,
+      "calls": 1,
+      "seconds": 57.039
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "4",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 848,
+      "calls": 1,
+      "seconds": 7.372
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "4",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1112,
+      "calls": 1,
+      "seconds": 7.493
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "5",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 155,
+      "calls": 1,
+      "seconds": 6.23
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "5",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1771,
+      "calls": 1,
+      "seconds": 56.377
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "5",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 833,
+      "calls": 1,
+      "seconds": 19.747
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "5",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1097,
+      "calls": 1,
+      "seconds": 6.645
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "6",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 173,
+      "calls": 1,
+      "seconds": 7.378
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "6",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1787,
+      "calls": 1,
+      "seconds": 57.226
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "6",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 851,
+      "calls": 1,
+      "seconds": 20.83
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "6",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1113,
+      "calls": 1,
+      "seconds": 7.464
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "7",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 168,
+      "calls": 1,
+      "seconds": 6.746
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "7",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1784,
+      "calls": 1,
+      "seconds": 7.163
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "7",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 846,
+      "calls": 1,
+      "seconds": 20.114
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "7",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1110,
+      "calls": 1,
+      "seconds": 7.049
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "8",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 168,
+      "calls": 1,
+      "seconds": 6.728
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "8",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1784,
+      "calls": 1,
+      "seconds": 56.776
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "8",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 846,
+      "calls": 1,
+      "seconds": 6.959
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "8",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1110,
+      "calls": 1,
+      "seconds": 7.005
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "9",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 169,
+      "calls": 1,
+      "seconds": 7.172
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "9",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1785,
+      "calls": 1,
+      "seconds": 57.305
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "9",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 847,
+      "calls": 1,
+      "seconds": 20.487
+    },
+    {
+      "model": "4b",
+      "group": "routing",
+      "case": "9",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1111,
+      "calls": 1,
+      "seconds": 7.419
+    },
+    {
+      "model": "4b",
+      "group": "use",
+      "case": "cli",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 12275,
+      "calls": 5,
+      "seconds": 514.342
+    },
+    {
+      "model": "4b",
+      "group": "use",
+      "case": "cli",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2921,
+      "calls": 1,
+      "seconds": 253.314
+    },
+    {
+      "model": "4b",
+      "group": "use",
+      "case": "cli",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 6993,
+      "calls": 5,
+      "seconds": 39.107
+    },
+    {
+      "model": "4b",
+      "group": "use",
+      "case": "cli",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 8038,
+      "calls": 3,
+      "seconds": 317.592
+    },
+    {
+      "model": "4b",
+      "group": "use",
+      "case": "library",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 5119,
+      "calls": 4,
+      "seconds": 159.247
+    },
+    {
+      "model": "4b",
+      "group": "use",
+      "case": "library",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 8582,
+      "calls": 5,
+      "seconds": 109.391
+    },
+    {
+      "model": "4b",
+      "group": "use",
+      "case": "library",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 9763,
+      "calls": 5,
+      "seconds": 193.401
+    },
+    {
+      "model": "4b",
+      "group": "use",
+      "case": "library",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 3752,
+      "calls": 2,
+      "seconds": 225.26
+    },
+    {
+      "model": "4b",
+      "group": "use",
+      "case": "queue",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 14471,
+      "calls": 5,
+      "seconds": 643.698
+    },
+    {
+      "model": "4b",
+      "group": "use",
+      "case": "queue",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 4666,
+      "calls": 3,
+      "seconds": 55.281
+    },
+    {
+      "model": "4b",
+      "group": "use",
+      "case": "queue",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 5733,
+      "calls": 5,
+      "seconds": 53.639
+    },
+    {
+      "model": "4b",
+      "group": "use",
+      "case": "queue",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 4200,
+      "calls": 4,
+      "seconds": 79.614
+    },
+    {
+      "model": "4b",
+      "group": "use",
+      "case": "ranges",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 15076,
+      "calls": 4,
+      "seconds": 744.9
+    },
+    {
+      "model": "4b",
+      "group": "use",
+      "case": "ranges",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 14426,
+      "calls": 5,
+      "seconds": 575.322
+    },
+    {
+      "model": "4b",
+      "group": "use",
+      "case": "ranges",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 6017,
+      "calls": 5,
+      "seconds": 51.787
+    },
+    {
+      "model": "4b",
+      "group": "use",
+      "case": "ranges",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2294,
+      "calls": 1,
+      "seconds": 206.893
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "0",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 53,
+      "calls": 1,
+      "seconds": 2.151
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "0",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1607,
+      "calls": 1,
+      "seconds": 35.492
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "0",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 670,
+      "calls": 1,
+      "seconds": 16.575
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "0",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 994,
+      "calls": 1,
+      "seconds": 23.853
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "1",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 52,
+      "calls": 1,
+      "seconds": 2.192
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "1",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1605,
+      "calls": 1,
+      "seconds": 35.023
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "1",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 669,
+      "calls": 1,
+      "seconds": 13.243
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "1",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 992,
+      "calls": 1,
+      "seconds": 2.244
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "13",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 50,
+      "calls": 1,
+      "seconds": 1.986
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "13",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1604,
+      "calls": 1,
+      "seconds": 35.678
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "13",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 667,
+      "calls": 1,
+      "seconds": 12.948
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "13",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 991,
+      "calls": 1,
+      "seconds": 2.238
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "15",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 43,
+      "calls": 1,
+      "seconds": 1.41
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "15",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1597,
+      "calls": 1,
+      "seconds": 34.462
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "15",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 660,
+      "calls": 1,
+      "seconds": 12.31
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "15",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 984,
+      "calls": 1,
+      "seconds": 1.496
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "18",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 54,
+      "calls": 1,
+      "seconds": 2.305
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "18",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1608,
+      "calls": 1,
+      "seconds": 2.624
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "18",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 671,
+      "calls": 1,
+      "seconds": 13.269
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "18",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 995,
+      "calls": 1,
+      "seconds": 2.475
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "6",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 51,
+      "calls": 1,
+      "seconds": 2.14
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "6",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1605,
+      "calls": 1,
+      "seconds": 35.225
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "6",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 668,
+      "calls": 1,
+      "seconds": 12.93
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "6",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 992,
+      "calls": 1,
+      "seconds": 2.248
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "7",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 49,
+      "calls": 1,
+      "seconds": 1.965
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "7",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1603,
+      "calls": 1,
+      "seconds": 2.205
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "7",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 667,
+      "calls": 1,
+      "seconds": 13.035
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "7",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 990,
+      "calls": 1,
+      "seconds": 2.124
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "8",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 49,
+      "calls": 1,
+      "seconds": 1.908
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "8",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1603,
+      "calls": 1,
+      "seconds": 35.032
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "8",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 668,
+      "calls": 1,
+      "seconds": 2.319
+    },
+    {
+      "model": "4b",
+      "group": "writing",
+      "case": "8",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 990,
+      "calls": 1,
+      "seconds": 2.176
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "0",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 36,
+      "calls": 1,
+      "seconds": 2.09
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "0",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1084,
+      "calls": 1,
+      "seconds": 46.584
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "0",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 447,
+      "calls": 1,
+      "seconds": 19.627
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "0",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 677,
+      "calls": 1,
+      "seconds": 29.486
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "1",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 46,
+      "calls": 1,
+      "seconds": 2.604
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "1",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1093,
+      "calls": 1,
+      "seconds": 46.737
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "1",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 456,
+      "calls": 1,
+      "seconds": 19.834
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "1",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 687,
+      "calls": 1,
+      "seconds": 2.852
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "2",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 46,
+      "calls": 1,
+      "seconds": 2.669
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "2",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1093,
+      "calls": 1,
+      "seconds": 46.911
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "2",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 457,
+      "calls": 1,
+      "seconds": 20.08
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "2",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 687,
+      "calls": 1,
+      "seconds": 2.736
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "3",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 42,
+      "calls": 1,
+      "seconds": 2.448
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "3",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1089,
+      "calls": 1,
+      "seconds": 2.611
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "3",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 452,
+      "calls": 1,
+      "seconds": 19.884
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "3",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 683,
+      "calls": 1,
+      "seconds": 2.546
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "4",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 46,
+      "calls": 1,
+      "seconds": 2.845
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "4",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1095,
+      "calls": 1,
+      "seconds": 47.334
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "4",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 457,
+      "calls": 1,
+      "seconds": 3.057
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "4",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 689,
+      "calls": 1,
+      "seconds": 3.175
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "5",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 50,
+      "calls": 1,
+      "seconds": 3.085
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "5",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1097,
+      "calls": 1,
+      "seconds": 46.839
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "5",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 460,
+      "calls": 1,
+      "seconds": 20.224
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "5",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 691,
+      "calls": 1,
+      "seconds": 3.061
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "6",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 52,
+      "calls": 1,
+      "seconds": 3.205
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "6",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1099,
+      "calls": 1,
+      "seconds": 47.188
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "6",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 462,
+      "calls": 1,
+      "seconds": 20.305
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "6",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 693,
+      "calls": 1,
+      "seconds": 3.315
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "7",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 44,
+      "calls": 1,
+      "seconds": 2.542
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "7",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1092,
+      "calls": 1,
+      "seconds": 2.867
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "7",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 455,
+      "calls": 1,
+      "seconds": 20.023
+    },
+    {
+      "model": "9b",
+      "group": "architecture",
+      "case": "7",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 686,
+      "calls": 1,
+      "seconds": 2.779
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "beat",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 1581,
+      "calls": 1,
+      "seconds": 372.006
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "beat",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1653,
+      "calls": 1,
+      "seconds": 83.747
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "beat",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 965,
+      "calls": 1,
+      "seconds": 96.353
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "beat",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1017,
+      "calls": 1,
+      "seconds": 58.195
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "decimate",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 4176,
+      "calls": 1,
+      "seconds": 541.339
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "decimate",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 5113,
+      "calls": 1,
+      "seconds": 558.919
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "decimate",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 4793,
+      "calls": 1,
+      "seconds": 580.676
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "decimate",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 4690,
+      "calls": 1,
+      "seconds": 574.297
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "even",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 77,
+      "calls": 1,
+      "seconds": 6.835
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "even",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2715,
+      "calls": 1,
+      "seconds": 292.576
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "even",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 925,
+      "calls": 1,
+      "seconds": 75.773
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "even",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1849,
+      "calls": 1,
+      "seconds": 260.191
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "extend",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 652,
+      "calls": 1,
+      "seconds": 79.745
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "extend",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1638,
+      "calls": 1,
+      "seconds": 88.405
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "extend",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 1658,
+      "calls": 1,
+      "seconds": 176.364
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "extend",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 992,
+      "calls": 1,
+      "seconds": 71.272
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "fork",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 2224,
+      "calls": 1,
+      "seconds": 420.847
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "fork",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 3707,
+      "calls": 1,
+      "seconds": 500.257
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "fork",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 2841,
+      "calls": 1,
+      "seconds": 449.551
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "fork",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 3094,
+      "calls": 1,
+      "seconds": 433.409
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "integrate",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 2410,
+      "calls": 1,
+      "seconds": 408.551
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "integrate",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2986,
+      "calls": 1,
+      "seconds": 224.385
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "integrate",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 3225,
+      "calls": 1,
+      "seconds": 494.8
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "integrate",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 3247,
+      "calls": 1,
+      "seconds": 496.491
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "interpolate",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 3989,
+      "calls": 1,
+      "seconds": 527.051
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "interpolate",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 5116,
+      "calls": 1,
+      "seconds": 572.203
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "interpolate",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 4606,
+      "calls": 1,
+      "seconds": 551.441
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "interpolate",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 4503,
+      "calls": 1,
+      "seconds": 552.242
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "quantize",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1650,
+      "calls": 1,
+      "seconds": 216.94
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "quantize",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2983,
+      "calls": 1,
+      "seconds": 262.977
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "quantize",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 2741,
+      "calls": 1,
+      "seconds": 309.429
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "quantize",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2543,
+      "calls": 1,
+      "seconds": 291.479
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "rollback",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 4790,
+      "calls": 1,
+      "seconds": 441.527
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "rollback",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 6273,
+      "calls": 1,
+      "seconds": 523.69
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "rollback",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 5407,
+      "calls": 1,
+      "seconds": 483.78
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "rollback",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 5660,
+      "calls": 1,
+      "seconds": 483.874
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "sat",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 66,
+      "calls": 1,
+      "seconds": 7.437
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "sat",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1207,
+      "calls": 1,
+      "seconds": 64.261
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "sat",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 688,
+      "calls": 1,
+      "seconds": 38.641
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "sat",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 589,
+      "calls": 1,
+      "seconds": 34.31
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "swap",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 97,
+      "calls": 1,
+      "seconds": 15.311
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "swap",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1210,
+      "calls": 1,
+      "seconds": 42.422
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "swap",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 708,
+      "calls": 1,
+      "seconds": 30.269
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "swap",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 600,
+      "calls": 1,
+      "seconds": 26.275
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "tandem",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 2222,
+      "calls": 1,
+      "seconds": 450.077
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "tandem",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 3474,
+      "calls": 1,
+      "seconds": 500.22
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "tandem",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 2839,
+      "calls": 1,
+      "seconds": 473.22
+    },
+    {
+      "model": "9b",
+      "group": "code",
+      "case": "tandem",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2861,
+      "calls": 1,
+      "seconds": 474.658
+    },
+    {
+      "model": "9b",
+      "group": "create",
+      "case": "cli",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 4763,
+      "calls": 3,
+      "seconds": 457.653
+    },
+    {
+      "model": "9b",
+      "group": "create",
+      "case": "cli",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 19039,
+      "calls": 4,
+      "seconds": 1393.646
+    },
+    {
+      "model": "9b",
+      "group": "create",
+      "case": "cli",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 19488,
+      "calls": 5,
+      "seconds": 1192.495
+    },
+    {
+      "model": "9b",
+      "group": "create",
+      "case": "cli",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 18103,
+      "calls": 5,
+      "seconds": 1214.206
+    },
+    {
+      "model": "9b",
+      "group": "create",
+      "case": "library",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 16499,
+      "calls": 5,
+      "seconds": 493.511
+    },
+    {
+      "model": "9b",
+      "group": "create",
+      "case": "library",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 31505,
+      "calls": 5,
+      "seconds": 989.933
+    },
+    {
+      "model": "9b",
+      "group": "create",
+      "case": "library",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 29808,
+      "calls": 5,
+      "seconds": 1111.256
+    },
+    {
+      "model": "9b",
+      "group": "create",
+      "case": "library",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2230,
+      "calls": 1,
+      "seconds": 244.177
+    },
+    {
+      "model": "9b",
+      "group": "create",
+      "case": "queue",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1804,
+      "calls": 1,
+      "seconds": 397.527
+    },
+    {
+      "model": "9b",
+      "group": "create",
+      "case": "queue",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 3519,
+      "calls": 1,
+      "seconds": 483.609
+    },
+    {
+      "model": "9b",
+      "group": "create",
+      "case": "queue",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 19000,
+      "calls": 5,
+      "seconds": 1313.954
+    },
+    {
+      "model": "9b",
+      "group": "create",
+      "case": "queue",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2906,
+      "calls": 1,
+      "seconds": 460.291
+    },
+    {
+      "model": "9b",
+      "group": "create",
+      "case": "ranges",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1784,
+      "calls": 1,
+      "seconds": 243.729
+    },
+    {
+      "model": "9b",
+      "group": "create",
+      "case": "ranges",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2864,
+      "calls": 1,
+      "seconds": 272.997
+    },
+    {
+      "model": "9b",
+      "group": "create",
+      "case": "ranges",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 2397,
+      "calls": 1,
+      "seconds": 266.753
+    },
+    {
+      "model": "9b",
+      "group": "create",
+      "case": "ranges",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2251,
+      "calls": 1,
+      "seconds": 265.049
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "audio",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 384,
+      "calls": 1,
+      "seconds": 17.083
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "audio",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1499,
+      "calls": 1,
+      "seconds": 44.481
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "audio",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 1001,
+      "calls": 1,
+      "seconds": 43.41
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "audio",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 886,
+      "calls": 1,
+      "seconds": 38.592
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "carrier",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 716,
+      "calls": 1,
+      "seconds": 31.124
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "carrier",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1874,
+      "calls": 1,
+      "seconds": 56.931
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "carrier",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 1333,
+      "calls": 1,
+      "seconds": 34.302
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "carrier",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 1261,
+      "calls": 1,
+      "seconds": 54.859
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "gate",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 480,
+      "calls": 1,
+      "seconds": 21.003
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "gate",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1963,
+      "calls": 1,
+      "seconds": 60.625
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "gate",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 1097,
+      "calls": 1,
+      "seconds": 27.716
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "gate",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 1350,
+      "calls": 1,
+      "seconds": 58.44
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "ingress",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 529,
+      "calls": 1,
+      "seconds": 23.514
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "ingress",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1729,
+      "calls": 1,
+      "seconds": 50.826
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "ingress",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 1146,
+      "calls": 1,
+      "seconds": 23.937
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "ingress",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 1116,
+      "calls": 1,
+      "seconds": 48.756
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "product",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1193,
+      "calls": 1,
+      "seconds": 51.542
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "product",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2320,
+      "calls": 1,
+      "seconds": 76.862
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "product",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 1815,
+      "calls": 1,
+      "seconds": 55.369
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "product",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 1707,
+      "calls": 1,
+      "seconds": 73.308
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "python",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 47,
+      "calls": 1,
+      "seconds": 2.748
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "python",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1333,
+      "calls": 1,
+      "seconds": 3.097
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "python",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 664,
+      "calls": 1,
+      "seconds": 5.396
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "python",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 720,
+      "calls": 1,
+      "seconds": 2.832
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "shell",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 32,
+      "calls": 1,
+      "seconds": 2.256
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "shell",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1318,
+      "calls": 1,
+      "seconds": 32.613
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "shell",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 649,
+      "calls": 1,
+      "seconds": 2.3
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "shell",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 705,
+      "calls": 1,
+      "seconds": 30.791
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "thumbnail",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 561,
+      "calls": 1,
+      "seconds": 24.672
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "thumbnail",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1914,
+      "calls": 1,
+      "seconds": 58.48
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "thumbnail",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 1178,
+      "calls": 1,
+      "seconds": 27.179
+    },
+    {
+      "model": "9b",
+      "group": "debug",
+      "case": "thumbnail",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 1301,
+      "calls": 1,
+      "seconds": 55.916
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "ci/history.py:snapshot",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1452,
+      "calls": 1,
+      "seconds": 32.377
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "ci/history.py:snapshot",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2559,
+      "calls": 1,
+      "seconds": 33.259
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "ci/history.py:snapshot",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 1976,
+      "calls": 1,
+      "seconds": 32.71
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "ci/history.py:snapshot",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2038,
+      "calls": 1,
+      "seconds": 32.436
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "ci/live.py:reverse_options",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1522,
+      "calls": 1,
+      "seconds": 52.363
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "ci/live.py:reverse_options",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2557,
+      "calls": 1,
+      "seconds": 33.054
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "ci/live.py:reverse_options",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 1974,
+      "calls": 1,
+      "seconds": 32.525
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "ci/live.py:reverse_options",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2043,
+      "calls": 1,
+      "seconds": 34.362
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "handoff/grade.py:grade",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1455,
+      "calls": 1,
+      "seconds": 32.447
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "handoff/grade.py:grade",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2562,
+      "calls": 1,
+      "seconds": 33.409
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "handoff/grade.py:grade",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 1979,
+      "calls": 1,
+      "seconds": 32.858
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "handoff/grade.py:grade",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2040,
+      "calls": 1,
+      "seconds": 32.356
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "handoff/local_shell.py:action",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1464,
+      "calls": 1,
+      "seconds": 35.115
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "handoff/local_shell.py:action",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2560,
+      "calls": 1,
+      "seconds": 33.077
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "handoff/local_shell.py:action",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 1977,
+      "calls": 1,
+      "seconds": 32.445
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "handoff/local_shell.py:action",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2040,
+      "calls": 1,
+      "seconds": 32.63
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "handoff/local_shell.py:shell",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1465,
+      "calls": 1,
+      "seconds": 35.396
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "handoff/local_shell.py:shell",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2561,
+      "calls": 1,
+      "seconds": 33.409
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "handoff/local_shell.py:shell",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 1978,
+      "calls": 1,
+      "seconds": 32.817
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "handoff/local_shell.py:shell",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2041,
+      "calls": 1,
+      "seconds": 33.009
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "navigation/extracts.py:make",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1465,
+      "calls": 1,
+      "seconds": 35.637
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "navigation/extracts.py:make",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2572,
+      "calls": 1,
+      "seconds": 36.445
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "navigation/extracts.py:make",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 1989,
+      "calls": 1,
+      "seconds": 35.907
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "navigation/extracts.py:make",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2113,
+      "calls": 1,
+      "seconds": 53.538
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "navigation/grade_code.py:candidate",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1464,
+      "calls": 1,
+      "seconds": 35.496
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "navigation/grade_code.py:candidate",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2560,
+      "calls": 1,
+      "seconds": 33.287
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "navigation/grade_code.py:candidate",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 1977,
+      "calls": 1,
+      "seconds": 32.683
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "navigation/grade_code.py:candidate",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2040,
+      "calls": 1,
+      "seconds": 32.573
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "navigation/grade_code.py:matches",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 1454,
+      "calls": 1,
+      "seconds": 32.162
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "navigation/grade_code.py:matches",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2561,
+      "calls": 1,
+      "seconds": 33.406
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "navigation/grade_code.py:matches",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 1978,
+      "calls": 1,
+      "seconds": 32.544
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "navigation/grade_code.py:matches",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2041,
+      "calls": 1,
+      "seconds": 32.619
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "navigation/implement.py:schedule",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1468,
+      "calls": 1,
+      "seconds": 35.914
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "navigation/implement.py:schedule",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2564,
+      "calls": 1,
+      "seconds": 33.569
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "navigation/implement.py:schedule",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 1981,
+      "calls": 1,
+      "seconds": 33.158
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "navigation/implement.py:schedule",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2045,
+      "calls": 1,
+      "seconds": 33.676
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "navigation/vectors.py:queues",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1455,
+      "calls": 1,
+      "seconds": 85.914
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "navigation/vectors.py:queues",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 2572,
+      "calls": 1,
+      "seconds": 154.578
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "navigation/vectors.py:queues",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 1978,
+      "calls": 1,
+      "seconds": 117.099
+    },
+    {
+      "model": "9b",
+      "group": "navigation",
+      "case": "navigation/vectors.py:queues",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2042,
+      "calls": 1,
+      "seconds": 121.104
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "0",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 169,
+      "calls": 1,
+      "seconds": 4.516
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "0",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1785,
+      "calls": 1,
+      "seconds": 36.037
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "0",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 847,
+      "calls": 1,
+      "seconds": 21.124
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "0",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1111,
+      "calls": 1,
+      "seconds": 27.771
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "1",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 174,
+      "calls": 1,
+      "seconds": 5.207
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "1",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1790,
+      "calls": 1,
+      "seconds": 36.782
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "1",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 852,
+      "calls": 1,
+      "seconds": 14.187
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "1",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1116,
+      "calls": 1,
+      "seconds": 5.433
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "10",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 170,
+      "calls": 1,
+      "seconds": 4.878
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "10",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1786,
+      "calls": 1,
+      "seconds": 36.587
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "10",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 848,
+      "calls": 1,
+      "seconds": 13.3
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "10",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1112,
+      "calls": 1,
+      "seconds": 5.09
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "11",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 155,
+      "calls": 1,
+      "seconds": 4.249
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "11",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1771,
+      "calls": 1,
+      "seconds": 4.65
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "11",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 833,
+      "calls": 1,
+      "seconds": 12.86
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "11",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1097,
+      "calls": 1,
+      "seconds": 4.467
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "12",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 169,
+      "calls": 1,
+      "seconds": 4.948
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "12",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1785,
+      "calls": 1,
+      "seconds": 36.765
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "12",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 847,
+      "calls": 1,
+      "seconds": 4.993
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "12",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 1111,
+      "calls": 1,
+      "seconds": 5.088
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "13",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 170,
+      "calls": 1,
+      "seconds": 4.902
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "13",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1786,
+      "calls": 1,
+      "seconds": 35.966
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "13",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 848,
+      "calls": 1,
+      "seconds": 13.492
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "13",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1112,
+      "calls": 1,
+      "seconds": 5.021
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "14",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 174,
+      "calls": 1,
+      "seconds": 5.176
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "14",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1790,
+      "calls": 1,
+      "seconds": 36.983
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "14",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 852,
+      "calls": 1,
+      "seconds": 13.716
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "14",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1116,
+      "calls": 1,
+      "seconds": 5.391
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "15",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 174,
+      "calls": 1,
+      "seconds": 5.249
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "15",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1790,
+      "calls": 1,
+      "seconds": 5.503
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "15",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 852,
+      "calls": 1,
+      "seconds": 13.538
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "15",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1116,
+      "calls": 1,
+      "seconds": 5.354
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "16",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 171,
+      "calls": 1,
+      "seconds": 4.898
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "16",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1787,
+      "calls": 1,
+      "seconds": 35.931
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "16",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 849,
+      "calls": 1,
+      "seconds": 5.036
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "16",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1113,
+      "calls": 1,
+      "seconds": 5.059
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "17",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 158,
+      "calls": 1,
+      "seconds": 4.294
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "17",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1774,
+      "calls": 1,
+      "seconds": 35.647
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "17",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 836,
+      "calls": 1,
+      "seconds": 12.77
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "17",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1100,
+      "calls": 1,
+      "seconds": 4.32
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "18",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 169,
+      "calls": 1,
+      "seconds": 4.848
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "18",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1785,
+      "calls": 1,
+      "seconds": 36.447
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "18",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 847,
+      "calls": 1,
+      "seconds": 13.333
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "18",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1111,
+      "calls": 1,
+      "seconds": 4.984
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "19",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 166,
+      "calls": 1,
+      "seconds": 4.427
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "19",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1787,
+      "calls": 1,
+      "seconds": 5.435
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "19",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 844,
+      "calls": 1,
+      "seconds": 12.976
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "19",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1113,
+      "calls": 1,
+      "seconds": 5.299
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "2",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 177,
+      "calls": 1,
+      "seconds": 4.911
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "2",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1793,
+      "calls": 1,
+      "seconds": 35.866
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "2",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 855,
+      "calls": 1,
+      "seconds": 13.785
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "2",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1119,
+      "calls": 1,
+      "seconds": 5.052
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "20",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 168,
+      "calls": 1,
+      "seconds": 4.682
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "20",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1784,
+      "calls": 1,
+      "seconds": 36.01
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "20",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 846,
+      "calls": 1,
+      "seconds": 4.845
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "20",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1110,
+      "calls": 1,
+      "seconds": 4.86
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "21",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 169,
+      "calls": 1,
+      "seconds": 4.88
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "21",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1785,
+      "calls": 1,
+      "seconds": 36.062
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "21",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 847,
+      "calls": 1,
+      "seconds": 13.386
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "21",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1111,
+      "calls": 1,
+      "seconds": 4.984
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "22",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 175,
+      "calls": 1,
+      "seconds": 5.341
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "22",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1791,
+      "calls": 1,
+      "seconds": 36.887
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "22",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 853,
+      "calls": 1,
+      "seconds": 13.869
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "22",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1117,
+      "calls": 1,
+      "seconds": 5.576
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "23",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 158,
+      "calls": 1,
+      "seconds": 4.256
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "23",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1776,
+      "calls": 1,
+      "seconds": 4.862
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "23",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 836,
+      "calls": 1,
+      "seconds": 13.04
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "23",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 1102,
+      "calls": 1,
+      "seconds": 4.822
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "24",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 163,
+      "calls": 1,
+      "seconds": 4.374
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "24",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1782,
+      "calls": 1,
+      "seconds": 36.598
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "24",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 841,
+      "calls": 1,
+      "seconds": 4.775
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "24",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1108,
+      "calls": 1,
+      "seconds": 5.156
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "25",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 170,
+      "calls": 1,
+      "seconds": 5.127
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "25",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1785,
+      "calls": 1,
+      "seconds": 36.592
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "25",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 853,
+      "calls": 1,
+      "seconds": 14.249
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "25",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1111,
+      "calls": 1,
+      "seconds": 5.212
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "26",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 168,
+      "calls": 1,
+      "seconds": 4.723
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "26",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1784,
+      "calls": 1,
+      "seconds": 36.177
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "26",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 846,
+      "calls": 1,
+      "seconds": 13.305
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "26",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1110,
+      "calls": 1,
+      "seconds": 4.817
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "27",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 169,
+      "calls": 1,
+      "seconds": 4.94
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "27",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1785,
+      "calls": 1,
+      "seconds": 5.183
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "27",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 847,
+      "calls": 1,
+      "seconds": 13.471
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "27",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1111,
+      "calls": 1,
+      "seconds": 4.994
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "28",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 165,
+      "calls": 1,
+      "seconds": 4.44
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "28",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1782,
+      "calls": 1,
+      "seconds": 36.788
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "28",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 843,
+      "calls": 1,
+      "seconds": 4.743
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "28",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1108,
+      "calls": 1,
+      "seconds": 4.805
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "29",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 160,
+      "calls": 1,
+      "seconds": 4.474
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "29",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1776,
+      "calls": 1,
+      "seconds": 37.018
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "29",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 838,
+      "calls": 1,
+      "seconds": 13.116
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "29",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1102,
+      "calls": 1,
+      "seconds": 4.417
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "3",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 174,
+      "calls": 1,
+      "seconds": 4.804
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "3",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1790,
+      "calls": 1,
+      "seconds": 5.13
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "3",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 852,
+      "calls": 1,
+      "seconds": 13.034
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "3",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1116,
+      "calls": 1,
+      "seconds": 4.965
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "4",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 170,
+      "calls": 1,
+      "seconds": 5.122
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "4",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1786,
+      "calls": 1,
+      "seconds": 36.076
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "4",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 848,
+      "calls": 1,
+      "seconds": 5.35
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "4",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1112,
+      "calls": 1,
+      "seconds": 5.467
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "5",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 155,
+      "calls": 1,
+      "seconds": 4.048
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "5",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1771,
+      "calls": 1,
+      "seconds": 34.617
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "5",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 833,
+      "calls": 1,
+      "seconds": 12.528
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "5",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1097,
+      "calls": 1,
+      "seconds": 4.285
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "6",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 171,
+      "calls": 1,
+      "seconds": 4.812
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "6",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1787,
+      "calls": 1,
+      "seconds": 35.348
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "6",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 849,
+      "calls": 1,
+      "seconds": 13.15
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "6",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1113,
+      "calls": 1,
+      "seconds": 5.062
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "7",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 168,
+      "calls": 1,
+      "seconds": 4.64
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "7",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1784,
+      "calls": 1,
+      "seconds": 4.646
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "7",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 846,
+      "calls": 1,
+      "seconds": 12.805
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "7",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1110,
+      "calls": 1,
+      "seconds": 4.74
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "8",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 168,
+      "calls": 1,
+      "seconds": 4.626
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "8",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1784,
+      "calls": 1,
+      "seconds": 35.042
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "8",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 847,
+      "calls": 1,
+      "seconds": 4.674
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "8",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1110,
+      "calls": 1,
+      "seconds": 4.743
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "9",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 169,
+      "calls": 1,
+      "seconds": 5.159
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "9",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1785,
+      "calls": 1,
+      "seconds": 35.756
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "9",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 847,
+      "calls": 1,
+      "seconds": 13.41
+    },
+    {
+      "model": "9b",
+      "group": "routing",
+      "case": "9",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 1111,
+      "calls": 1,
+      "seconds": 5.237
+    },
+    {
+      "model": "9b",
+      "group": "use",
+      "case": "cli",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 11185,
+      "calls": 5,
+      "seconds": 933.567
+    },
+    {
+      "model": "9b",
+      "group": "use",
+      "case": "cli",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 17948,
+      "calls": 5,
+      "seconds": 754.885
+    },
+    {
+      "model": "9b",
+      "group": "use",
+      "case": "cli",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 8609,
+      "calls": 5,
+      "seconds": 208.433
+    },
+    {
+      "model": "9b",
+      "group": "use",
+      "case": "cli",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2308,
+      "calls": 1,
+      "seconds": 384.113
+    },
+    {
+      "model": "9b",
+      "group": "use",
+      "case": "library",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 11954,
+      "calls": 5,
+      "seconds": 235.393
+    },
+    {
+      "model": "9b",
+      "group": "use",
+      "case": "library",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 11431,
+      "calls": 4,
+      "seconds": 224.398
+    },
+    {
+      "model": "9b",
+      "group": "use",
+      "case": "library",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 26081,
+      "calls": 5,
+      "seconds": 506.233
+    },
+    {
+      "model": "9b",
+      "group": "use",
+      "case": "library",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 6536,
+      "calls": 5,
+      "seconds": 128.551
+    },
+    {
+      "model": "9b",
+      "group": "use",
+      "case": "queue",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 1772,
+      "calls": 1,
+      "seconds": 390.01
+    },
+    {
+      "model": "9b",
+      "group": "use",
+      "case": "queue",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 4755,
+      "calls": 2,
+      "seconds": 507.452
+    },
+    {
+      "model": "9b",
+      "group": "use",
+      "case": "queue",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 10978,
+      "calls": 5,
+      "seconds": 434.788
+    },
+    {
+      "model": "9b",
+      "group": "use",
+      "case": "queue",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 2313,
+      "calls": 1,
+      "seconds": 427.871
+    },
+    {
+      "model": "9b",
+      "group": "use",
+      "case": "ranges",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 11325,
+      "calls": 5,
+      "seconds": 414.142
+    },
+    {
+      "model": "9b",
+      "group": "use",
+      "case": "ranges",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 7984,
+      "calls": 4,
+      "seconds": 320.84
+    },
+    {
+      "model": "9b",
+      "group": "use",
+      "case": "ranges",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 3396,
+      "calls": 2,
+      "seconds": 258.025
+    },
+    {
+      "model": "9b",
+      "group": "use",
+      "case": "ranges",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 10725,
+      "calls": 5,
+      "seconds": 515.349
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "0",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 53,
+      "calls": 1,
+      "seconds": 3.848
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "0",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1607,
+      "calls": 1,
+      "seconds": 64.06
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "0",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 671,
+      "calls": 1,
+      "seconds": 30.283
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "0",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 994,
+      "calls": 1,
+      "seconds": 43.619
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "1",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 51,
+      "calls": 1,
+      "seconds": 3.868
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "1",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1605,
+      "calls": 1,
+      "seconds": 63.98
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "1",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 669,
+      "calls": 1,
+      "seconds": 24.063
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "1",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 992,
+      "calls": 1,
+      "seconds": 4.02
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "13",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 50,
+      "calls": 1,
+      "seconds": 3.748
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "13",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1604,
+      "calls": 1,
+      "seconds": 63.661
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "13",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 667,
+      "calls": 1,
+      "seconds": 23.591
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "13",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 991,
+      "calls": 1,
+      "seconds": 4.046
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "15",
+      "arm": "baseline",
+      "accepted": false,
+      "tokens": 43,
+      "calls": 1,
+      "seconds": 2.489
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "15",
+      "arm": "combined",
+      "accepted": false,
+      "tokens": 1597,
+      "calls": 1,
+      "seconds": 63.038
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "15",
+      "arm": "personality",
+      "accepted": false,
+      "tokens": 660,
+      "calls": 1,
+      "seconds": 22.382
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "15",
+      "arm": "skills",
+      "accepted": false,
+      "tokens": 1012,
+      "calls": 1,
+      "seconds": 7.599
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "18",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 54,
+      "calls": 1,
+      "seconds": 4.154
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "18",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1608,
+      "calls": 1,
+      "seconds": 4.532
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "18",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 671,
+      "calls": 1,
+      "seconds": 24.062
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "18",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 995,
+      "calls": 1,
+      "seconds": 4.463
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "6",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 51,
+      "calls": 1,
+      "seconds": 3.941
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "6",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1605,
+      "calls": 1,
+      "seconds": 64.214
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "6",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 668,
+      "calls": 1,
+      "seconds": 23.847
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "6",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 992,
+      "calls": 1,
+      "seconds": 4.077
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "7",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 49,
+      "calls": 1,
+      "seconds": 3.658
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "7",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1603,
+      "calls": 1,
+      "seconds": 3.933
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "7",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 666,
+      "calls": 1,
+      "seconds": 23.668
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "7",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 990,
+      "calls": 1,
+      "seconds": 3.826
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "8",
+      "arm": "baseline",
+      "accepted": true,
+      "tokens": 49,
+      "calls": 1,
+      "seconds": 3.657
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "8",
+      "arm": "combined",
+      "accepted": true,
+      "tokens": 1603,
+      "calls": 1,
+      "seconds": 63.675
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "8",
+      "arm": "personality",
+      "accepted": true,
+      "tokens": 666,
+      "calls": 1,
+      "seconds": 3.813
+    },
+    {
+      "model": "9b",
+      "group": "writing",
+      "case": "8",
+      "arm": "skills",
+      "accepted": true,
+      "tokens": 990,
+      "calls": 1,
+      "seconds": 3.796
+    }
+  ]
+}

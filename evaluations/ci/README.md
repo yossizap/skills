@@ -104,6 +104,22 @@ gh run download RUN_ID -D measurements
 python3 evaluations/ci/compare_results.py measurements all
 ```
 
+This custom harness calls a llama.cpp chat endpoint on `127.0.0.1:18475`, with temperature 0, thinking disabled and a 32,768-token server context. It injects the selected full `SKILL.md` and/or maintained role text directly as a system message. It tests forced exposure to guidance under this harness, not native Codex, OpenCode, OMP or Claude profile selection and skill discovery. Docker executes the project shell trials and implementation graders; other scored choices run without Docker.
+
+The committed [CPU engineering reference](performance.md) is a sanitized snapshot of the complete baseline, and the [personality review](personality-review.md) traces paired role-guidance wins and losses. The custom [harness](suite.py) and [handoff runner](handoffs.py) provide the prompts and independent grading; `compare_results.py` rejects incomplete or mismatched case sets. The reference combines [projects run 50326040639](https://github.com/yossizap/skills/actions/runs/50326040639) at `35c19bb`, [problems run 50326446625](https://github.com/yossizap/skills/actions/runs/50326446625) at `541ef36`, and the missing 9B CLI skills arm from [retry 50345949893](https://github.com/yossizap/skills/actions/runs/50345949893) at `94fd193c`. The retry merged that arm with its source shard. Because the source revisions differ, use this snapshot as a reference for these recorded cases, not a same-revision estimate across the projects and problems scopes.
+
+To replay the committed reference without inference, dispatch `gh workflow run engineering.yml --ref main -f report_only=true`, or run locally:
+
+```sh
+python3 evaluations/ci/performance.py --replay evaluations/ci/baseline.json --out report
+```
+
+To regenerate a report from complete local shards without inference, use `bash evaluations/ci/run_local.sh --report-only measurements all` with the same scope and source tree used for collection.
+
+For new measurements, dispatch `engineering.yml` with the intended scope, download its shard artifacts into `measurements`, and run `python3 evaluations/ci/performance.py measurements all --out report` (replace `all` with the dispatched scope). The script writes `report/report.md` and `report/current.json`; the workflow uploads these as `engineering-report`. Raw shards are retained for 14 days; the report artifact for 90 days. The current report compares every matching case and arm against the committed snapshot. It requires the same benchmark version, model identities and case set; keep unrelated runs in separate directories. Use `--baseline PATH` to compare against a compatible alternate snapshot. Promote a new committed baseline only after reviewing full paired outcomes, costs, failures, source identity and changed cases; a completed run does not promote itself.
+
+For local collection, use Python 3.9+ and run `bash evaluations/ci/run_local.sh measurements all` from the checkout root, replacing `all` with `projects` or `problems` if needed. The script selects an available `python3.9` through `python3.12` when default `python3` is too old; set `PYTHON=/path/to/python3` to choose another interpreter explicitly. It fetches checksum-pinned llama.cpp and GGUF files, builds the grading image when needed, runs both models and all four arms, and writes a report under `measurements/report`. Complete shards are skipped on a rerun; incomplete shards are retained as partial files before replacement. The output records source identity and refuses to mix results from a different revision or working tree. This path needs network access for the pinned assets and staged public sources, Docker for project shell and code grading, and enough CPU time for the full workload.
+
 If one engineering job times out, inspect its uploaded `results.jsonl` for
 missing arms. Retry one incomplete arm from the same source run:
 

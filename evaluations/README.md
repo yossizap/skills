@@ -6,6 +6,8 @@ Choose a question before comparing scores. A correct first skill choice does not
 
 [GitHub Actions](ci/README.md) runs offline checks on pushes and runs live CPU benchmarks on guidance changes and releases.
 
+The [CPU engineering reference](ci/performance.md) records the complete four-arm 4B/9B workload and its measured limits. The [personality review](ci/personality-review.md) analyzes paired role-guidance outcomes.
+
 | Question | Evidence | What can be reproduced |
 |---|---|---|
 | [Which skill would the model choose?](routing/README.md) | 207 distinct requests. Revised guidance scored 46/47 on the fresh challenge versus 43/47 without it. | Prompts, archived guidance, live runner, predictions, paired scoring and usage |

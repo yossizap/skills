@@ -19,6 +19,11 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python scripts/validate-skills.py
       - run: python -m unittest discover -s tests -v
+      - name: Verify committed performance report replay
+        run: |
+          python evaluations/ci/test_performance.py
+          python evaluations/ci/performance.py --replay evaluations/ci/baseline.json --out "$RUNNER_TEMP/engineering-report"
+          diff -u evaluations/ci/performance.md "$RUNNER_TEMP/engineering-report/report.md"
       - run: sh -n install.sh
       - name: Replay saved evaluations offline
         run: PYTHON=python sh evaluations/replay.sh
