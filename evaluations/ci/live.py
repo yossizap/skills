@@ -115,7 +115,7 @@ def reverse_options(q, key):
 def ask(engine, prompt):
     if engine == "cpu":
         body = dict(
-            messages=[dict(role="user", content=prompt)], temperature=0, max_tokens=8
+            messages=[dict(role="user", content=prompt)], temperature=0, max_tokens=8, chat_template_kwargs=dict(enable_thinking=False)
         )
         req = urllib.request.Request(
             "http://127.0.0.1:18475/v1/chat/completions",
@@ -216,6 +216,7 @@ def main():
                         raise RuntimeError("Empty inference response")
                     row = dict(
                         engine=args.engine,
+                        model=os.getenv("CPU_MODEL") if args.engine == "cpu" else None,
                         case=f"{name}-{i}",
                         arm=arm,
                         repeat=rep,
