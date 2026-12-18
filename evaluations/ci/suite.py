@@ -116,7 +116,11 @@ def routing():
 def navigation():
     index = []
     for folder in ("navigation", "handoff", "ci"):
-        for path in sorted((BASE / folder).glob("*.py")):
+        paths = ((BASE / folder).glob("*.py") if folder != "ci" else
+                 (BASE / folder / name for name in
+                  ("check.py", "handoffs.py", "history.py", "live.py",
+                   "repository.py", "score.py", "suite.py")))
+        for path in sorted(paths):
             if path.name == "suite.py":
                 continue
             for node in ast.parse(path.read_text()).body:

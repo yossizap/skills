@@ -1,6 +1,18 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: Apache-2.0
 set -euo pipefail
+run_batch() {
+  repo=$(pwd)
+  for task in $CPU_TASKS; do
+    shard="$CPU_OUTPUT_DIR/$CPU_MODEL-$task"
+    mkdir -p "$shard"
+    script=suite
+    case "$task" in queue|cli|library|ranges) script=handoffs ;; esac
+    echo "Running $CPU_MODEL-$task" >&2
+    (cd "$shard" && "${PYTHON:-python3}" "$repo/evaluations/ci/$script.py" "$task")
+  done
+}
+if [[ "${BASH_SOURCE[0]}" != "$0" ]]; then return 0; fi
 work=$(mktemp -d)
 trap 'if [[ -n ${pid:-} ]]; then kill "$pid" 2>/dev/null || :; fi; rm -rf "$work"' EXIT
 fetch() {
@@ -18,12 +30,24 @@ esac
 tar -xzf "$work/llama.tgz" -C "$work"
 server=$(find "$work" -name llama-server -type f -print -quit)
 export LD_LIBRARY_PATH="$(dirname "$server")"
+if python3 - <<'PY'
+import socket
+with socket.socket() as connection:
+    connection.settimeout(1)
+    raise SystemExit(connection.connect_ex(("127.0.0.1", 18475)) != 0)
+PY
+then
+  echo "Port 18475 is already in use; refusing another CPU server" >&2
+  exit 1
+fi
 "$server" -m "$work/model.gguf" -t 4 -ngl 0 -np 1 -c 32768 --host 127.0.0.1 --port 18475 >"$work/server.log" 2>&1 &
 pid=$!
 for _ in {1..180}; do
   if ! kill -0 "$pid"; then tail "$work/server.log"; exit 1; fi
   if curl -fs http://127.0.0.1:18475/health >/dev/null; then
-    if [[ ${1:-} = repository ]]; then
+    if [[ ${1:-} = batch ]]; then
+      run_batch
+    elif [[ ${1:-} = repository ]]; then
       python3 evaluations/ci/repository.py
     elif [[ ${1:-} = suite ]]; then
       python3 evaluations/ci/suite.py "$2"

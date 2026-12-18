@@ -6,12 +6,17 @@ on:
         type: choice
         options: [all, problems, projects]
         default: all
+      report_only:
+        description: Replay the committed baseline without running inference
+        type: boolean
+        default: false
   push:
     tags: ["v*"]
 permissions:
   contents: read
 jobs:
   compare:
+    if: ${{ !inputs.report_only }}
     strategy:
       max-parallel: 10
       fail-fast: false
@@ -45,15 +50,30 @@ jobs:
           retention-days: 14
   report:
     needs: compare
+    if: ${{ always() && (inputs.report_only || needs.compare.result == 'success') }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: ${{ !inputs.report_only }}
         with:
           path: measurements
-      - name: Verify paired coverage and summarize
+      - name: Summarize measured comparison
+        if: ${{ !inputs.report_only }}
         env:
           SCOPE: ${{ inputs.scope || 'all' }}
-        run: python3 evaluations/ci/compare_results.py measurements "$SCOPE" >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          python3 evaluations/ci/performance.py measurements "$SCOPE" --out report
+          cat report/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Replay committed baseline
+        if: ${{ inputs.report_only }}
+        run: |
+          python3 evaluations/ci/performance.py --replay evaluations/ci/baseline.json --out report
+          cat report/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: engineering-report
+          path: report/
+          retention-days: 90

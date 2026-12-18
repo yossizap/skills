@@ -4,7 +4,7 @@
 [![Hosts](https://img.shields.io/badge/hosts-Codex%20%7C%20OpenCode%20%7C%20OMP%20%7C%20Claude-blue)](docs/compatibility.md)
 [![Evaluations](https://img.shields.io/badge/evaluations-offline%20replay-blue)](evaluations/README.md)
 
-[Release notes](CHANGELOG.md) · [Benchmark results and methods](evaluations/README.md)
+[Release notes](CHANGELOG.md) · [Benchmark results and methods](evaluations/README.md) · [CPU engineering reference](evaluations/ci/performance.md)
 
 Engineering and research workflows for **Codex, OpenCode, Oh My Pi and Claude Code**. The collection covers C/C++, Python, Bash, FPGA, PCB design, DSP, CUDA, reverse engineering and document production, with both adapted upstream skills and original workflows.
 
