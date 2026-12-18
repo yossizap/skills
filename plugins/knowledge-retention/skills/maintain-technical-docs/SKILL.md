@@ -11,7 +11,11 @@ Edit for clarity without strengthening the claim. Keep the conditions, units and
 
 ## Write for the person using the code
 
+When turning a brief into a design, reconcile later decisions with earlier defaults. Remove superseded claims from active tables and examples. Keep authoring instructions out of product requirements and label estimates with the assumptions that control them.
+
 Lead with the action, result or limitation. Replace praise and vague promises with observable behavior. Cut assistant greetings, recaps, canned contrasts and claims about how simple or powerful something is. Preserve uncertainty, units, warnings and local terminology. Read once for correctness and once to delete words that add no information. Do not manufacture a personal voice, benefits or measurements.
+
+Describe the current contract directly. When a project milestone introduced behavior, make the responsible component the subject. For example, “The uploader retries transient failures twice.” Keep a phase name when it identifies a runtime state. Move conversation history, phase labels and review rounds out of maintained instructions unless they identify a real compatibility boundary. Prefer inline Mermaid for repository diagrams that readers should scan and edit as text. Use Draw.io for requested files or layouts needing manual control.
 
 Keep the scope of negative claims exact. “We did not test Bluetooth” leaves Wi-Fi unknown. Say “no other transport was tested” only when the evidence excludes every alternative.
 

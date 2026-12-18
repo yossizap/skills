@@ -11,6 +11,10 @@ Budget peak concurrent demand and reserve against capacity in the same units.
 
 State the decision, target, workload range, and limiting resource. Derive units from independently checked dimensions before choosing an implementation. Separate fixed cost, cost per item, peak concurrent state, and sustained rate. Account for buffers, copies, alignment, metadata, allocator overhead, and contention when they can affect the limit.
 
+For periodic work, multiply independent items per interval by time per item. Compare with interval length times genuinely independent workers. Round indivisible jobs per worker down when they must finish within the window. Budget cold backlog separately. While arrivals continue, only spare throughput drains it. Check the last customer served under the proposed batching order. Replay a slow job or retry at different positions in the schedule. A simulation with a single percentile duration tests one scenario and cannot establish a guarantee.
+
+For a consequential sizing decision, run the arithmetic when tools are available. Cross-check by solving for the maximum sustainable workload. Put recurring calculations next to the maintained workload inputs so a change in assumptions can be replayed.
+
 Use measured costs from the actual build and runtime where available. Identify each assumption and vary the uncertain inputs to show the crossover or capacity margin. A nominal datasheet limit, kernel time, or average load does not establish delivered throughput or tail latency. Tie estimates to the deployed architecture, clock or power mode, build options, and the actual default dispatch path.
 
 Compare the estimate with an observed baseline and a feasibility threshold. If the estimate misses a target, identify the dominant term and a bounded experiment that could change it. For a proposed GPU path, budget host preparation, transfer or unified memory movement, launch, device work, synchronization, and peak memory alongside CPU fallback. Keep estimates separate from measured qualification.

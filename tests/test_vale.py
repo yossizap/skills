@@ -146,3 +146,18 @@ class OfflineProseTests(unittest.TestCase):
                 all(r["line"] == 1 and r["path"] == path.name for r in alerts)
             )
             self.assertEqual(path.read_text(), text)
+
+    @unittest.skipUnless(VALE["binary"](), "requires staged native Vale")
+    def test_conversation_and_commit_scope(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "guide.md"
+            path.write_text("As we discussed, use the adapter.\n\nPhase 3 wrote these files.\n\n"
+                            "Phase 2 of the handshake verifies the clock.\n\n"
+                            "Apply design review round 2\n\n`As you requested`\n")
+            def lines(kind):
+                return [(x["line"], x["rule"]) for x in VALE["check"](
+                    [path], VALE["binary"](), kind
+                ) if x["rule"] in ("Engineering.Conversation", "Engineering.Commit")]
+            docs = [(1, "Engineering.Conversation"), (3, "Engineering.Conversation")]
+            self.assertEqual(lines("markdown"), docs)
+            self.assertEqual(lines("commit"), docs + [(7, "Engineering.Commit")])
