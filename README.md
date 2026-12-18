@@ -12,6 +12,7 @@ Engineering and research workflows for **Codex, OpenCode, Oh My Pi and Claude Co
 
 ## Find your task
 
+- [Qualify a release or run CPU benchmarks on GitHub](evaluations/ci/README.md).
 - [How profiles, routing and skills work together](docs/architecture.md).
 - [Browse every skill](CATALOG.md) or [choose between related workflows](docs/routing.md).
 - [Check first-skill selection](evaluations/routing/README.md) or [inspect the compact routing instructions](profiles/shared/routing.md).

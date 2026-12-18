@@ -1,7 +1,8 @@
 # Release notes
 
-## Unreleased
+## v0.3.0
 
+- Qualify the public installer and offline consumers on version tags. Run optional [CPU benchmarks](evaluations/ci/README.md) from GitHub Actions.
 - Add four PCB workflows for placement, mechanical fit, schematic readability and routing evidence.
 - Check design feasibility, verify changes through installed consumers and keep shared guidance separate from project instructions.
 - Expand offline Vale suggestions for commit subjects and maintained documentation.

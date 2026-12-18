@@ -32,6 +32,14 @@ def audit():
             path.read_bytes()
         ):
             issues.append(name)
+    for doc in [
+        ROOT / "README.md",
+        *(ROOT / "docs").glob("*.md"),
+        *(ROOT / "evaluations").glob("*/README.md"),
+    ]:
+        for link in re.findall(r"\]\(([^ )]+)\)", doc.read_text()):
+            if ":" not in link and not (doc.parent / link.split("#")[0]).exists():
+                issues.append(f"{doc.name} -> {link}")
     if issues:
         raise SystemExit("Review paths or sensitive material in " + ", ".join(issues))
 
@@ -72,7 +80,7 @@ def install(base, home):
         got = {r["name"] for r in rows if r["host"] == host and r["kind"] == "skill"}
         if got != expected:
             raise SystemExit(f"{host} inventory mismatch {got^expected}")
-        print(f"- {host} loaded {len(got)} skill directories")
+        print(f"- {host} installed {len(got)} skill directories")
     for row in rows:
         target = Path(row["destination"])
         if row["kind"] == "skill":

@@ -125,6 +125,9 @@ def ask(engine, prompt):
         with urllib.request.urlopen(req, timeout=150) as response:
             data = json.load(response)
         return data["choices"][0]["message"]["content"], data["usage"]
+    cred = {"codex": "CODEX_API_KEY", "copilot": "COPILOT_GITHUB_TOKEN"}[engine]
+    if not os.getenv(cred):
+        raise SystemExit(f"Missing provider credential {cred}")
     with tempfile.TemporaryDirectory() as work:
         if engine == "copilot":
             cmd = ["copilot", "-s", "--no-ask-user", "--deny-tool=*", "-p", prompt]
