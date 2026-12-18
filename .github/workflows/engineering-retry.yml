@@ -28,15 +28,18 @@ jobs:
       CPU_MODEL: ${{ inputs.model }}
       CPU_ARM: ${{ inputs.arm }}
       TASK: ${{ inputs.task }}
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Fetch original shard
+        env:
+          SOURCE_RUN: ${{ inputs.source_run }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
           mkdir -p original
-          gh run download '${{ inputs.source_run }}' --repo "$GITHUB_REPOSITORY" --name "$CPU_MODEL-$TASK" --dir original
+          gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name "$CPU_MODEL-$TASK" --dir original
       - name: Evaluate selected arm
         run: |
           mode=suite
