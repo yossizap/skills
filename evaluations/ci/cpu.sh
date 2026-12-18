@@ -25,6 +25,8 @@ for _ in {1..180}; do
   if curl -fs http://127.0.0.1:18475/health >/dev/null; then
     if [[ ${1:-} = repository ]]; then
       python3 evaluations/ci/repository.py
+    elif [[ ${1:-} = suite ]]; then
+      python3 evaluations/ci/suite.py "$2"
     elif [[ ${1:-} = handoff ]]; then
       python3 evaluations/ci/handoffs.py "$2"
     else
