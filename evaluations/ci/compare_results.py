@@ -89,6 +89,36 @@ def report(rows):
             print(
                 f"| {m} | {a} | {sum(r['accepted'] for r in subset)}/{len(subset)} | {tokens} | {calls} | {seconds:.1f} |"
             )
+    if any(k[1] == "create" for k in rows):
+        print(
+            "\n| Model | Arm | Use passed after passing creation | Use passed after failing creation | Empty starting listings | First action truncated during creation |"
+        )
+        print("|---|---|---:|---:|---:|---:|")
+        for model in ("4b", "9b"):
+            for arm in ARMS:
+                pairs = [
+                    (rows[model, "create", name, arm], rows[model, "use", name, arm])
+                    for name in PROJECTS
+                ]
+                rates = []
+                for ok in (True, False):
+                    subset = [u for c, u in pairs if c["accepted"] == ok]
+                    rates.append(
+                        f"{sum(u['accepted'] for u in subset)}/{len(subset)}"
+                        if subset
+                        else "—"
+                    )
+                empty = sum(
+                    u["trace"]["messages"][1]["content"].startswith(
+                        "Initial /project listing:\nExit 0\n\nActive request:"
+                    )
+                    for _, u in pairs
+                )
+                truncated = sum(
+                    c["calls"] == 1 and c["trace"]["last_action"] == "truncated"
+                    for c, _ in pairs
+                )
+                print("", model, arm, *rates, empty, truncated, "", sep=" | ")
     print(
         "\nCreation and use share a project. Scores describe this workload. Times exclude staging and independent grading."
     )

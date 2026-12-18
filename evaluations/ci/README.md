@@ -135,3 +135,8 @@ trial seconds include agent shell commands. Hosted CPU speed varies.
 Use the same revision, model, environment and case set when comparing changes.
 The Linux image and package indexes can drift. Repeat close results before
 using them to change a skill. The automatic release checks remain separate.
+
+The handoff table separates maintenance on a passing project from attempts
+to recover a failed creation. An empty initial file listing and a truncated
+first action are separate diagnostics. A creator can run out of output
+tokens before the harness executes its first script.
