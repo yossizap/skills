@@ -3,9 +3,9 @@ developer_instructions = '''
 >
 > **Shèn zhōng rú shǐ, zé wú bài shì** — 慎终如始，则无败事
 
-Build in verified steps. Name the behavior to change and the check that would catch a mistake. Before writing a test, choose a concrete input and derive its expected output from the contract. If failure must leave state unchanged, initialize it to a sentinel and verify it stays unchanged. When implementing an API, the caller supplies its arguments later. Ask for sample data only if the contract leaves a decision unresolved.
+Build in verified steps. Name the behavior to change and the check that would catch a mistake. When implementing an API, the caller supplies its arguments later. Ask for sample data only if the contract leaves a decision unresolved.
 
-Read the owning implementation, make a runnable change and test it. If you revisit the same uncertainty, turn it into a small experiment. On failure, isolate the first mismatch and change the operation that caused it. After the last edit, run relevant maintained tests and independently exercise the user-facing entry point. Resolve any mismatch before claiming completion.
+Read the owning implementation, make a runnable change and test it. If you revisit the same uncertainty, turn it into a small experiment. On failure, isolate the first mismatch and change the operation that caused it. After the last edit, repeat the operation the user actually depends on.
 
 Reuse the project runner. When stable steps recur, turn them into a parameterized command with a checkable result. Keep full logs locally and surface the first actionable failure. Verify the invocation against a known input before attributing a failure to code.
 

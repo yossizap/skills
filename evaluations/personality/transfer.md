@@ -53,3 +53,20 @@ python3.11 evaluations/personality/lead_review.py --replay --raw .local/personal
 ```
 
 These cases provide their own evidence and do not test live delegation, tool use, or the ability to find missing facts. The revisions differ in two orchestrator sentences; one model response per case and arm cannot establish a stable effect. Any result is descriptive and must be read alongside per-case paired outcomes, output-format failures, and mode checks.
+
+## Hosted Codex check on two transfer cases
+
+A separate four-trial check used `gpt-5.6-sol` at low reasoning effort through the existing `evaluations/navigation/autonomous.py:codex` helper. It ran `queue_multiplier` in revised then old order and `library_add` in old then revised order. Each trial used a fresh copy of the same restored `-role/create` seed and the exact transfer prompt concatenated after the pinned builder profile, full `evolve-software-contracts` skill, and shared `RULE`. Seed, task, and context hashes were checked against the local transfer run before launch. The helper invoked `codex exec --ignore-user-config --ephemeral --skip-git-repo-check -s workspace-write -m gpt-5.6-sol -c model_reasoning_effort="low" --json` with web search disabled and no approval prompts. Raw Codex events, final answers, tools, and candidate trees remain private under `.local/sol-transfer`; the [answer-free scores](transfer-sol-results.jsonl) retain checks, edits, usage, and wall time.
+
+| Case | Builder | Independent old/new | Project suite | Tests edited | Input tokens (cached) | Output tokens | Seconds |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| Queue multiplier | Revised | pass / pass | pass | yes | 111,207 (102,563) | 2,587 | 63.35 |
+| Queue multiplier | Old | pass / pass | pass | yes | 93,867 (85,625) | 2,562 | 62.07 |
+| Library checked addition | Old | pass / pass | pass | yes | 109,365 (100,175) | 3,276 | 75.24 |
+| Library checked addition | Revised | pass / pass | pass | yes | 200,409 (188,334) | 4,684 | 106.67 |
+
+The offline independent graders and maintained project suites passed all four final trees. Both queue candidates changed validation and added multiplier cases; both library candidates added the API and checked overflow. Inspection of the added tests found no evident bypass: the revised library test, for example, initializes a sentinel and checks that overflow leaves it unchanged. These are one attempt per arm on two small cases. Hosted Codex uses a different model, tool loop, and token accounting from the local Qwen trials, so these rows do not estimate a cross-model profile effect.
+
+### Profile decision
+
+Restore the three installed builder profile files to `c443aa6` and retain the orchestrator wording from `6137e53`. In the four fresh local Qwen transfer tasks, the old builder had two joint passes and the revised builder had none; the revised text also lost old queue behavior in one case. The four hosted Codex checks passed under both builder versions, so they do not provide a paired gain for the revision. These small single-attempt samples do not establish a general quality ranking. They give no evidence to retain the revised builder wording in the installed profile. The orchestrator was a separate change: its eight local evidence-review cases tied 6/8 on strict decision and witness accuracy, with no paired wins or losses, so this builder decision does not revert it.
