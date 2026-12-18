@@ -1,8 +1,8 @@
 # GitHub Actions checks
 
 The workflows run on standard Ubuntu 24.04 runners. Pushes and pull requests
-run deterministic checks. Tag pushes also qualify the installer. Only manual
-workflows run inference.
+run deterministic checks. Tag pushes also qualify the installer. Only manual provider
+workflows can use metered inference.
 
 | Workflow | Input | Evidence |
 |---|---|---|
@@ -82,3 +82,56 @@ The baseline and personality scored 9/10 each. Skills and combined scored
 10/10 each. These are repeated decisions on a small sample. They cannot
 establish a general performance gain. Run `python3 evaluations/ci/score.py`
 to check the saved answers and token totals without model access.
+
+## Qwen3.5 comparisons
+
+[CPU comparison](../../.github/workflows/compare.yml) runs on main pushes
+that change plugins, profiles, the decision runner or that workflow. It covers
+15 A/B decisions in both orders for all four conditions and a fixed repository
+repair with a builder in both arms. Every push still runs deterministic checks.
+
+[CPU engineering trials](../../.github/workflows/engineering.yml) runs on
+version tags or dispatch. Both workflows use checksum-pinned Qwen3.5 4B and
+9B Q4_K_M on separate CPU runners. No provider secrets are required.
+A full engineering run uses 24 jobs for inference. Use the report job to
+compare the same cases across conditions. Download the artifacts within
+14 days to retain the raw records.
+
+```sh
+gh workflow run engineering.yml --ref main -f scope=all
+gh run list --workflow engineering.yml
+gh run download RUN_ID -D measurements
+python3 evaluations/ci/compare_results.py measurements all
+```
+
+Use the same scope for dispatch and reporting. Use `projects` for the four
+handoffs, `problems` for the other tasks. Use separate folders for unrelated
+runs. The report rejects missing arms, duplicate observations and mismatched
+case sets. A passing workflow indicates completed measurement. Model failures
+count against the corresponding condition.
+
+| Cases per model and arm | What the grader checks |
+|---|---|
+| 30 routing | Exact first skill or NONE on the first 30 challenge prompts. All arms see the same candidate names. Skills add descriptions. |
+| 10 navigation | Find a file and function in a Python signature index. This measures lookup within a supplied index. |
+| 8 architecture | Exact integer capacity and scheduling calculations. |
+| 8 debugging | Six source excerpts with six claims each plus two language controls. Every claim must match. |
+| 8 writing | Correct selected typos and preserve all other wording exactly. |
+| 12 implementation | Nine UHD-related exercises and three arithmetic controls. Python submissions run in an offline container against hidden vectors. |
+| 4 creation + 4 maintenance | Queue validation, CMake library, Python wheel and interval CLI. An independent checker tests behavior after each stage. |
+
+Each case rotates baseline, skill, personality and combined guidance.
+The runner supplies the designated full SKILL.md directly except in routing.
+It measures forced exposure. Each creator has five turns, each capped at
+1,536 generated tokens. A fresh consumer gets the same allowance and the
+resulting tree, including any project guidance. It inherits no conversation
+or scratch directory. It can repair a failed creation. Maintenance scores
+therefore include the effect of the starting tree. The grader checks behavior
+and leaves README quality, implementation style and test quality ungraded.
+
+Use the per-task wins and losses first. The totals weight routing heavily.
+Calls include retries, token totals include repeated context, and summed
+trial seconds include agent shell commands. Hosted CPU speed varies.
+Use the same revision, model, environment and case set when comparing changes.
+The Linux image and package indexes can drift. Repeat close results before
+using them to change a skill. The automatic release checks remain separate.

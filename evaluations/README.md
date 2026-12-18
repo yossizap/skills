@@ -4,7 +4,7 @@ Original evaluation code is [Apache-2.0](LICENSE-CODE). Original fixtures and do
 
 Choose a question before comparing scores. A correct first skill choice does not establish that the resulting implementation works.
 
-[GitHub Actions](ci/README.md) runs offline checks on pushes and provides manual CPU inference trials.
+[GitHub Actions](ci/README.md) runs offline checks on pushes and runs live CPU benchmarks on guidance changes and releases.
 
 | Question | Evidence | What can be reproduced |
 |---|---|---|
