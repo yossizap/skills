@@ -15,6 +15,8 @@ Identify the user's actual task, consumers, existing commands or APIs and owners
 
 ## Build for the deployed client
 
+For shared code search, wrap the existing query engine. Preserve its revision, filters, result limits and evidence locations. Compare a representative call against the CLI including tool descriptions and returned bytes. Keep index creation separate from ordinary reads.
+
 Reuse the project's SDK, language and version. Confirm the client's protocol revision, transport and supported capabilities. Use [design notes](reference/mcp_best_practices.md) for schemas, errors and pagination. Treat older SDK snippets as examples. The selected protocol and installed package decide compatibility.
 
 Use [Python notes](reference/python_mcp_server.md), [TypeScript v1 notes](reference/node_mcp_server.md) or [TypeScript v2 notes](reference/node_mcp_server_v2.md) only for the selected SDK. They are versioned source examples, not a requirement to adopt a different package. The [official Python SDK guide](https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md) describes the upstream interface. Check the selected installed package when examples differ.

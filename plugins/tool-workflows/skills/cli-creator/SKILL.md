@@ -13,6 +13,8 @@ Identify repeated jobs, authoritative API/SDK or existing script, intended comma
 
 Expose discover/list/search, stable-ID lookup and exact-object operations for the needed workflow. Keep reads and effectful operations explicit, errors machine-readable under --json, pagination bounded and exit statuses meaningful. Provide help and a diagnostic command that distinguishes offline fixtures, missing configuration and endpoint failures. Do not require every possible command family for a small tool.
 
+For indexed queries, include revision, scope and path:line or native object ID. Let callers limit results and request another page. Distinguish a complete empty result from an incomplete index or truncated page. Keep full source behind explicit retrieval.
+
 Preserve existing auth/config conventions and target-host selection. Avoid embedding credential values in outputs or installed artifacts. For asynchronous jobs, carry returned IDs and distinguish submission, completion and requested outcome. Consult [agent CLI patterns](references/agent-cli-patterns.md) for composition and output design; apply only the relevant parts.
 
 Package a normal console entry point/bin command using the owner's installation path. Test help, a relevant fixture or read and the installed command from outside the source tree. Add a companion task skill only when repeated use needs non-obvious guidance. User-authorized work proceeds under that scope; installing a CLI does not authorize unrelated service writes.

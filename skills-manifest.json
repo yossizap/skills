@@ -493,6 +493,12 @@
       "origin": "Custom personal workflow, generalized for reusable engineering tasks"
     },
     {
+      "name": "build-project-index",
+      "plugin": "engineering-methods",
+      "path": "plugins/engineering-methods/skills/build-project-index",
+      "origin": "Original offline project indexing workflow"
+    },
+    {
       "name": "navigate-project",
       "plugin": "engineering-methods",
       "path": "plugins/engineering-methods/skills/navigate-project",

@@ -8,13 +8,14 @@
 
 Engineering and research workflows for **Codex, OpenCode, Oh My Pi and Claude Code**. The collection covers C/C++, Python, Bash, FPGA, PCB design, DSP, CUDA, reverse engineering and document production, with both adapted upstream skills and original workflows.
 
-**148 skills in 31 topic bundles**, using the Trail of Bits marketplace layout. Skills are instructions and supporting resources; they do not automatically install compilers, applications, model providers or MCP servers.
+**149 skills in 31 topic bundles**, using the Trail of Bits marketplace layout. Skills are instructions and supporting resources; they do not automatically install compilers, applications, model providers or MCP servers.
 
 ## Find your task
 
 - [Qualify a release or run CPU benchmarks on GitHub](evaluations/ci/README.md).
 - [How profiles, routing and skills work together](docs/architecture.md).
 - [Browse every skill](CATALOG.md) or [choose between related workflows](docs/routing.md).
+- [Stage offline code search](docs/code-search-tools.md) or [build a project index](plugins/engineering-methods/skills/build-project-index/SKILL.md).
 - [Check first-skill selection](evaluations/routing/README.md) or [inspect the compact routing instructions](profiles/shared/routing.md).
 - [Install and resolve host conflicts](#installation-and-host-behavior).
 - [Select an agent personality](profiles/current/README.md) or [find the Codex profiles](profiles/codex/README.md).
@@ -50,7 +51,7 @@ The installer links complete skill directories into the host's discovery locatio
 | Oh My Pi | `~/.omp/agent/skills` | Native authored-skill location; profile-specific agent directories can use `PI_CODING_AGENT_DIR` |
 | Claude Code | `~/.claude/skills` | Respects `CLAUDE_CONFIG_DIR`; standalone skills or native marketplace |
 
-The host-specific spec-to-code-compliance workflow is installed only for Claude; the other 147 skills use directory discovery. Its upstream Workflow/Task requirements still need a compatible Claude environment.
+The host-specific spec-to-code-compliance workflow is installed only for Claude; the other 148 skills use directory discovery. Its upstream Workflow/Task requirements still need a compatible Claude environment.
 
 ### Hosting platform selection
 
@@ -136,7 +137,7 @@ Update the retained checkout with Git, then rerun the local installer to add new
 | [diagram-authoring](plugins/diagram-authoring/README.md) | Editable draw.io diagrams and draw.io-to-Visio conversion. | 2 |
 | [binary-execution](plugins/binary-execution/README.md) | Binary emulation, REA/Ghidra analysis, Wine execution, angr, DWARF and native debugging. | 6 |
 | [pcb-engineering](plugins/pcb-engineering/README.md) | PCB floorplanning, schematic readability, mechanical fit and routing verification. | 4 |
-| [engineering-methods](plugins/engineering-methods/README.md) | Project navigation, design, contracts, review, verification, language tooling and focused debugging. | 21 |
+| [engineering-methods](plugins/engineering-methods/README.md) | Project navigation, design, contracts, review, verification, language tooling and focused debugging. | 22 |
 | [knowledge-retention](plugins/knowledge-retention/README.md) | Skill creation and extraction, verified lessons and maintained technical documentation. | 5 |
 | [office-artifacts](plugins/office-artifacts/README.md) | Word documents, spreadsheets, presentations, OpenSlides and reusable artifact themes. | 5 |
 | [artifact-review](plugins/artifact-review/README.md) | PDFs, notebooks, browser automation and screenshots. | 4 |

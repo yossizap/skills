@@ -22,6 +22,7 @@ The [short host instructions](../profiles/shared/routing.md) cover frequent coll
 |---|---|---|
 | Organize repository entry points and task guidance | organize-agent-ready-repository | maintain-technical-docs for ongoing upkeep |
 | Find the maintained owner/build flow | navigate-project | Owning repository's guidance and existing scripts |
+| Repeated cross-file source or symbol queries over a large repository | build-project-index | Confirm revision, indexed language coverage and refresh before using relation results |
 | Same revision alternates between pass and fail | diagnose-flaky-tests | bisect-regression once a stable classifier exists |
 | Known good and bad revisions | bisect-regression | run-reproducible-benchmark for noisy metrics |
 | Slow clean or incremental builds | optimize-build-time | diagnose-cmake-linking for incorrect selection |

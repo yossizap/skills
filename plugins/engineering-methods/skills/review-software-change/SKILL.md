@@ -9,6 +9,8 @@ Test the strongest objection against the diff, a reachable caller and an observa
 
 # Review a software change
 
+For a changed interface, trace a representative affected caller and its test. Use a matching reference index to find candidates across packages. Check generated bindings, configuration and dynamic dispatch where relevant before concluding there are no consumers. Cite the source lines that establish impact.
+
 Inspect the requested diff and nearby ownership guidance first. When present,
 use `docs/review.md` or follow the relevant links in `docs/review/README.md`
 for the affected paths. Require a current trigger and consequence even if

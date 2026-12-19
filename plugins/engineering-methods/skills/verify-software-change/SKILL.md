@@ -30,6 +30,8 @@ browser interactions, assert both action and resulting state; use accessible
 roles and stable identities rather than incidental DOM order. Include the
 relevant delayed, failed, disconnected, or stale transition.
 
+For an accelerated lookup, compare returned identities and relationships with an independent native export or direct query. Include an absent key and a changed or deleted record. Check incremental refresh against a clean rebuild and verify how stale answers are surfaced.
+
 Keep proof surfaces separate:
 
 | Evidence | Establishes within the exercised scope |

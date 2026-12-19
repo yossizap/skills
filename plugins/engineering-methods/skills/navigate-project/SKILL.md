@@ -33,8 +33,14 @@ client or server.
 
 Locate the executable contract, producer, consumer, focused tests, and current
 documentation for one topic. Search paths first with `rg --files` or
-`git ls-files`, then use `rg -n` within those owners. Use a maintained symbol
-index when available for exact definitions. Broaden only to resolve a named gap.
+`git ls-files`, then use `rg -n` within those owners. For a known path, read the relevant lines directly. For cross-file questions,
+use an existing project query first. Search names across repositories with
+Zoekt, then use a matching SCIP index or language server for definitions
+and references. Request a few path:line hits per hop and open the decisive
+source. A text match alone cannot establish a call. Check revision, local
+edits and target configuration before relying on coverage. Fall back to
+direct search for missing, stale or unsupported edges. Reserve
+`build-project-index` for creating or refreshing a reusable index.
 
 Treat registries, schemas, and contract tests as evidence of declared behavior;
 inspect implementation and actual runs for behavior and result claims. A plan,

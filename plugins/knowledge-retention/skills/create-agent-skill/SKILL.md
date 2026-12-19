@@ -17,6 +17,8 @@ Start from realistic requests the skill should handle. Check the maintained coll
 
 Define the expected result, non-obvious decisions, dependencies, evidence limits, and a stopping point. Keep optional advice distinct from hard requirements. A skill may guide work but does not expand the user's permissions or require a new approval ceremony for work already authorized.
 
+If the same lookup recurs, put deterministic traversal in a tested project command. Teach when to use it, how to verify a hit and what a missing edge means. Avoid copying a changing symbol map into the skill.
+
 ## Draft for discovery and execution
 
 Use a short lowercase hyphenated name. The `SKILL.md` frontmatter needs `name` and a description that names the task and its likely trigger. Make it distinguishable from adjacent skills without listing every possible keyword. Put common decisions in `SKILL.md`. Move substantial conditional detail into `references/` and link it at the point of use. Add scripts only for repeatable deterministic operations and assets only for material copied into outputs. Do not create empty scaffolding.

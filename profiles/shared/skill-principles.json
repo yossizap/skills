@@ -738,6 +738,7 @@
     "modern-cpp": "task-modern-cpp",
     "modern-python": "task-modern-python",
     "mutation-testing": "task-mutation-testing",
+    "build-project-index": "tools",
     "navigate-project": "order",
     "nsight-port-cpu-to-gpu": "nsight-port-cpu-to-gpu",
     "onetbb-quickstart": "task-onetbb-quickstart",

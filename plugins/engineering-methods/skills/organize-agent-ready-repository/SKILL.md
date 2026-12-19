@@ -21,6 +21,8 @@ Give the operation one documented command. Accept changing inputs as flags or a 
 
 Return a short result, exit status and paths to full logs. Keep raw evidence out of the prompt until a failure needs it. Test a known success, a deliberate failure and a repeat run from a clean checkout. Document the working directory, expected effects and recovery alongside the command. Point the root guide there once.
 
+When people repeatedly trace the same relationships, give them a query by stable ID. Document one example, the authoritative input, where traversal stops and how to refresh it. Keep generated indexes outside the source tree. Use `build-project-index` if maintaining the lookup will cost less than repeating the investigation.
+
 ## Start from tasks
 
 Pick a few tasks a newcomer needs to complete. Trace each from the root README to the relevant source, build command, example and test. Put those links before lengthy setup instructions. Use `navigate-project` to explore an unfamiliar tree and `maintain-technical-docs` for routine updates.

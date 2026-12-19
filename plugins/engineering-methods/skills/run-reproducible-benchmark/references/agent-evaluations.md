@@ -31,6 +31,12 @@ was used, whether its required steps and evidence limits were followed, and
 whether the task passed the independent check. Record unnecessary edits as a
 separate cost or failure, even when the requested change passes.
 
+## Navigation and index costs
+
+Cross skill exposure with query access (neither, skill only, index only, both). Keep ordinary source access equal. Record whether the agent queried the index and checked the cited lines. Include a direct lookup and a multi-hop question with a plausible wrong path. Test stale revisions and alternate configurations separately.
+
+Measure files opened and bytes returned where observable. Label estimates and unknowns. Report cold build time, index size and incremental update cost separately from query time. Compare uncached input, cached input, output, calls and latency at equal correctness. If an index takes B seconds to build and saves S seconds per correct task, B/S tasks recover the initial time only when S is positive. Account for refreshes over the same period.
+
 ## Interpretation
 
 Compare B−A for shared catalog, C−A for local skills, and D−B or D−C for the complementary axis. Also inspect the interaction, because an improvement in D need not equal the sum of individual effects. For a layout-only test, hold skill exposure fixed and compare two trees with the pair schedule. Repeat at other exposure levels only if the interaction matters. State failures and negative results. Do not attribute a difference to skills when task inputs, context length, available tools, checker behavior, or runtime resources also changed.
