@@ -94,3 +94,36 @@ Give reviewers only numbered sheets and matching source trees. Keep the adjacent
 Score each criterion 0 for wrong or absent, 1 for partial, 2 for complete with verified support. Record the supporting quote and check, contradictions and reviewer identity. Leave uncertain items null. An alternative implementation earns credit when it preserves the same observable behavior. A locally hosted model can draft these fields. Have a human check disputed items and any decisive unsupported claim before accepting a total. A high total cannot excuse recommending an unverified deployment.
 
 Run `python3.11 review.py "$work/review"` after grading. Keep independent copies for different reviewers. Inspect regressions as well as recoveries. For example, a revision may find the correct boot override but drop the layer selection that makes the patch reproducible.
+
+## Bounded Luna index pilot
+
+`luna_index_pilot.py` runs two repository-navigation questions through four arms: task alone, `navigate-project`, an explicit offline query hint, and both. Give it a private JSON manifest with two cases, each containing `id`, `root`, pinned `revision`, `order` (all four arms), `question`, `index_hint`, `index_patterns`, and predeclared `facts`; set `skill` to the measured `navigate-project/SKILL.md`. Keep project paths, questions, answer keys, raw Codex events, and answers outside Git. The runner checks the Git revision, uses a fresh ephemeral Codex session and read-only sandbox per cell, disables web search and subagents, and refuses to overwrite an existing cell. It requests at most four shell calls and a 100-word answer; these are prompt limits, so inspect the recorded actual calls and answer length.
+
+```sh
+python3.11 evaluations/navigation/luna_index_pilot.py --manifest .local/luna-index-pilot/manifest.json --case CASE_ID --out .local/luna-index-pilot/output --dry-run
+python3.11 evaluations/navigation/luna_index_pilot.py --manifest .local/luna-index-pilot/manifest.json --case CASE_ID --out .local/luna-index-pilot/output
+```
+
+A minimal private manifest has this shape; replace the placeholder checkout and revision, and add a second case with a rotated `order`:
+
+```json
+{
+  "skill": "/path/to/navigate-project/SKILL.md",
+  "cases": [{
+    "id": "case_1",
+    "root": "/path/to/checkout",
+    "revision": "<40-character Git commit>",
+    "order": ["baseline", "skills", "index", "both"],
+    "question": "A short source-navigation question with a fixed answer key",
+    "index_hint": "The exact offline query command and freshness check",
+    "index_patterns": ["query-tool"],
+    "facts": ["predeclared-answer-fragment"]
+  }]
+}
+```
+
+Run only the scheduled eight cells, with no selective retries. An `--arms` subset supports a staged tool build while preserving the declared order. All arms can read the same source and tools; the index arms differ in explicit discovery guidance, so tool use and observed output bytes must be inspected before attributing an outcome to an index. Check whether the source was dirty, whether the index covered the pinned revision, and whether cited relations survive direct source inspection. Use the private answers for exact field-and-evidence scoring; publish only generic case labels and aggregate costs when project identities must remain private.
+
+The [answer-free eight-cell pilot](luna-index-results.jsonl) used `gpt-5.6-luna` at low effort on two pinned, read-only checkouts. Each case asked for a multi-hop relation with exact evidence; one used an existing native graph query and one used a verified Zoekt text index. The private manifest and answers are retained outside Git. Exact fact-and-evidence review passed 6/8 cells: baseline 2/2, skills 0/2, index hint 2/2, and skills plus index hint 2/2. One skills answer omitted a required net name; the other omitted the decisive implementation citation despite correct numeric facts. These are single attempts on two tasks, so the result is descriptive.
+
+The measured `navigate-project` text had SHA-256 `b9f8a9cdd7b96e47973c34953bf63d327b185c9eacf49ef62e2c705bf9a5a9ab`. Actual index use occurred in one graph-query cell and both Zoekt-hint cells; the other correct cells found source through direct search. The source checkout for the graph case changed in unrelated files during testing, although the queried graph and CLI stayed unchanged and its freshness check passed. Source state at each graph call was not captured, limiting a causal reading. The RTL checkout was clean at each call. The four-command and 100-word requests were soft: all four RTL cells used five to seven shell calls, and one answer exceeded 100 words. Tool output ranged from 17 KB to 843 KB per cell. A query hint reduced observed bytes in the graph case and the indexed RTL case, but the small, uneven sample cannot establish a reliable cost effect.
