@@ -103,6 +103,8 @@ Run `python3.11 review.py "$work/review"` after grading. Keep independent copies
 
 The [nine-cell local hard-navigation pilot](hard-local-results.md) compares typed `rg`, Zoekt, and optional local verification on three original tasks. Its [public replay](hard-local-results.jsonl) contains answers, costs, and observed citation locations without private source paths.
 
+The [three-cell descriptive action diagnostic](descriptive-local-results.md) repeated only the optional-check arms with named, no-argument checker actions. None of the three calls selected the checker.
+
 `luna_index_pilot.py` runs two repository-navigation questions through four arms: task alone, `navigate-project`, an explicit offline query hint, and both. Give it a private JSON manifest with two cases, each containing `id`, `root`, pinned `revision`, `order` (all four arms), `question`, `index_hint`, `index_patterns`, and predeclared `facts`; set `skill` to the measured `navigate-project/SKILL.md`. Keep project paths, questions, answer keys, raw Codex events, and answers outside Git. The runner checks the Git revision, uses a fresh ephemeral Codex session and read-only sandbox per cell, disables web search and subagents, and refuses to overwrite an existing cell. It requests at most four shell calls and a 100-word answer; these are prompt limits, so inspect the recorded actual calls and answer length.
 
 ```sh

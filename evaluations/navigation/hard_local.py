@@ -110,11 +110,17 @@ def run_cell(
     revision,
     scripts=None,
     benchmark_revision=None,
+    verify_action="verify",
+    guide_override=None,
+    role_sha_override=None,
+    skill_sha_override=None,
 ):
     from hard_tools import verify
 
     row = case(case_id)
     messages = messages_for(case_id, arm)
+    if guide_override is not None:
+        messages[0]["content"] = guide_override
     prompt_sha = sha(json.dumps(messages, sort_keys=True, ensure_ascii=False))
     started = time.monotonic()
     usage = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
@@ -126,7 +132,35 @@ def run_cell(
     read_history = {}
     model_calls = 0
     for turn in range(10):
-        decision, tokens, thinking, stop = generate(messages, schema_for(arm, turn))
+        schema = schema_for(arm, turn)
+        if arm == "verify" and verify_action != "verify" and turn != 9:
+            schema = {
+                "anyOf": [
+                    {
+                        **VERIFY_TOOL_SCHEMA,
+                        "properties": {
+                            **{
+                                key: value
+                                for key, value in VERIFY_TOOL_SCHEMA[
+                                    "properties"
+                                ].items()
+                                if key != "name"
+                            },
+                            "action": {
+                                "enum": [
+                                    "files",
+                                    "search",
+                                    "read",
+                                    "calculate",
+                                    verify_action,
+                                ]
+                            },
+                        },
+                    },
+                    FINAL_SCHEMA,
+                ]
+            }
+        decision, tokens, thinking, stop = generate(messages, schema)
         model_calls += 1
         thinking_seen &= thinking
         for key in usage:
@@ -143,6 +177,7 @@ def run_cell(
             "read",
             "calculate",
             "verify",
+            verify_action,
             "final",
         ):
             status = "invalid_decision"
@@ -163,8 +198,9 @@ def run_cell(
         if turn == 9:
             status = "decision_limit"
             break
-        if kind == "verify":
-            if arm != "verify" or decision.get("name") != case_id:
+        is_verify = kind == verify_action and arm == "verify"
+        if is_verify:
+            if verify_action == "verify" and decision.get("name") != case_id:
                 result = f"Unavailable check. This case accepts only verify(name={case_id!r}) in the verify arm."
                 success = False
             else:
@@ -213,10 +249,10 @@ def run_cell(
                 "index_attempted": kind == "search" and arm in ("zoekt", "verify"),
                 "index_invoked": bool(index_used),
                 "index_success": index_used,
-                "verify_invoked": kind == "verify",
-                "verify_success": kind == "verify" and success,
+                "verify_invoked": is_verify,
+                "verify_success": is_verify and success,
                 "verify_output_sha256": (
-                    sha(result) if kind == "verify" and success else None
+                    sha(result) if is_verify and success else None
                 ),
                 "hit_count": len(re.findall(r"(?m)^[^\n:]+:[0-9]+:", result)),
                 "output_bytes": len(result.encode()),
@@ -233,7 +269,7 @@ def run_cell(
     observed, reads = observed_locations(actions)
     verify_ids = set()
     for action in actions:
-        if action["action"] == "verify" and action.get("verify_success"):
+        if action.get("verify_success"):
             verify_ids.update(re.findall(r"(?m)^([BRC][0-9]+):", action["output"]))
     record = {
         "case": case_id,
@@ -254,11 +290,17 @@ def run_cell(
         "scripts_sha256": scripts or {},
         "source": str(source),
         "prompt_sha256": prompt_sha,
-        "guide_sha256": sha(guide_for(case_id, arm)),
-        "role_sha256": hashlib.sha256(
+        "guide_sha256": sha(
+            messages[0]["content"]
+            if guide_override is not None
+            else guide_for(case_id, arm)
+        ),
+        "role_sha256": role_sha_override
+        or hashlib.sha256(
             (ROOT / "profiles/codex/agents" / (row["role"] + ".toml")).read_bytes()
         ).hexdigest(),
-        "skill_sha256": hashlib.sha256(
+        "skill_sha256": skill_sha_override
+        or hashlib.sha256(
             (ROOT / "skills" / row["skill"] / "SKILL.md").read_bytes()
         ).hexdigest(),
     }
