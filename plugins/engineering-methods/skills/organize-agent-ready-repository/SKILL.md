@@ -13,6 +13,8 @@ For a new project, cross-build or external consumer, use [portable builds](refer
 
 Begin with the requested deliverable and current checkout. Borrow the procedure from an example only when the same problem exists here. Derive paths, commands and environments from this project. Check the documented starting path as a new consumer would.
 
+When setup selects external skills or tool groups, run the documented installer in preview mode from the stated revision. Compare the selected groups and destination with the repository's stated choice. If that choice is unresolved, leave it explicit; installing every group is not a substitute. For offline setup, check that the documented command accepts staged dependencies and works without network access.
+
 ## Make recurring work executable
 
 When people or agents keep reconstructing a command, copying output between steps or answering the same predictable prompts, look for an existing task runner first. Extend it when the inputs and expected outcome are stable. Keep one-off exploration in the session.
