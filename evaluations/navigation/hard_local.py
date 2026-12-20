@@ -4,6 +4,7 @@
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -313,7 +314,7 @@ def public_record(row):
     }
 
 
-def replay(path):
+def replay(path, require_complete=False):
     rows = (
         [json.loads(line) for line in path.read_text().splitlines()]
         if path.is_file()
@@ -334,6 +335,8 @@ def replay(path):
         )
         if matched != row["citation_matches"]:
             raise ValueError(f"Citation replay mismatch: {key}")
+    if require_complete and seen != expected:
+        raise ValueError(f"Incomplete matrix: missing {sorted(expected - seen)}")
     print(
         json.dumps(
             {"cells": len(seen), "expected": len(expected), "rows": rows}, indent=2
@@ -362,9 +365,14 @@ def main():
         action="store_true",
         help="check saved public cells without inference",
     )
+    parser.add_argument(
+        "--require-complete",
+        action="store_true",
+        help="require all nine case and arm pairs during replay or export",
+    )
     args = parser.parse_args()
     if args.replay:
-        replay(args.out)
+        replay(args.out, args.require_complete)
         return
     if args.export:
         rows = [
@@ -374,7 +382,7 @@ def main():
         args.export.write_text(
             "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
         )
-        replay(args.export)
+        replay(args.export, args.require_complete)
         return
     if not args.manifest or not args.zoekt:
         parser.error("--manifest and --zoekt are required for inference")
@@ -398,17 +406,28 @@ def main():
             capture_output=True,
             text=True,
             check=True,
-            timeout=20,
+            timeout=120,
         ).stdout.strip()
         dirty = subprocess.run(
             ["git", "-C", str(source), "status", "--porcelain"],
             capture_output=True,
             text=True,
             check=True,
-            timeout=20,
+            timeout=120,
         ).stdout
         if head != entry.get("snapshot_commit") or dirty:
             raise ValueError(f"Snapshot changed in {case_id}")
+        store = Path(
+            os.environ.get("CODE_SEARCH_STORE", ROOT / ".local/code-search-tools")
+        )
+        expected_index = store / "indexes/zoekt" / entry["index_name"]
+        metadata = json.loads((index / ".source.json").read_text())
+        if (
+            index != expected_index.resolve()
+            or Path(metadata["repo"]).resolve() != source
+            or metadata["commit"] != head
+        ):
+            raise ValueError(f"Index does not cover the selected snapshot in {case_id}")
         status = subprocess.run(
             [
                 "python3",
@@ -418,7 +437,7 @@ def main():
             ],
             capture_output=True,
             text=True,
-            timeout=40,
+            timeout=180,
         )
         if status.returncode:
             raise RuntimeError(f"Index freshness check failed in {case_id}")
@@ -444,7 +463,7 @@ def main():
         capture_output=True,
         text=True,
         check=True,
-        timeout=20,
+        timeout=120,
     ).stdout.strip()
     for case_id in selected:
         arms = ORDER[case_id]

@@ -21,7 +21,9 @@ The repository build entry point, active release, MACHINE, layers and matching l
 
 Identify the owning build environment, MACHINE, distro, layer revisions and image target from the repository's entry point. Co-located release trees and a successful native build do not identify the deployed provider.
 
-In that initialized environment, inspect active layers, recipe providers and matching appends with bitbake-layers. Inspect the selected recipe's effective variables with bitbake -e when overrides, SRCREV, file search paths or package splitting affect the result. Check the applied source or generated configuration when the change depends on patch order.
+For a source-only checkout, start at `build/conf/local.conf` and `bblayers.conf` or their project equivalents. Follow the selected machine and its includes to the provider, recipe revision and output filename. For a device tree, resolve the exact DTB to its source, then follow includes, overlays and boot-time overrides. A matching module family or connector name can lead to the wrong board. If selection is unresolved, state which input is missing before recommending a patch.
+
+In an initialized environment, inspect active layers, recipe providers and matching appends with bitbake-layers. Inspect the selected recipe's effective variables with bitbake -e when overrides, SRCREV, file search paths or package splitting affect the result. Check the applied source or generated configuration when the change depends on patch order.
 
 Build the smallest affected task or package. For a deployment claim, trace the installed file into its package and the image manifest or root filesystem. Follow the owning board procedure when runtime behavior is in scope. Keep the selected recipe, machine and evidence paths with the finding so another engineer can distinguish parallel builds.
 
