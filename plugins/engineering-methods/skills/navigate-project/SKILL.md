@@ -18,13 +18,18 @@ search with bounded lines and bytes, for example:
 rg -n -F -M 200 -- 'symbol' path/to/owner | head -20
 ```
 
-Open only the decisive lines. For cross-file relations, ask the existing Zoekt
-index for a few path:line hits, then use SCIP or a language server for definitions
-and references. Check revision, local edits, indexed coverage, and target
-configuration. A text hit does not prove a call or domain relationship; verify
-each decisive claim in current source and cite its path and line. Fall back to
-scoped `rg` when an index is stale or misses a language. Use
-`build-project-index` when building or refreshing an index is itself needed.
+Open a promising hit before broadening the search. If the same files recur,
+change the question. Trace one selector, include or call into its owner.
+For runtime claims, follow the active configuration into the implementation
+and check the branch that decides the result. Cite the lines that support
+that claim. A failed lookup leaves the path unresolved.
+
+Use an existing Zoekt index for repeated text searches across repositories.
+For symbol identity choose a configured language server or SCIP. CodeGraph
+can suggest callers when build metadata is missing. Check revision, local
+edits, coverage and target configuration. Fall back to scoped `rg` for stale
+or missing coverage. Use `build-project-index` when a reusable index is worth
+building or refreshing.
 
 Build a deeper map only when the owner or contract remains unclear. Then read the
 root overview, documentation index, and closest package README as needed; locate

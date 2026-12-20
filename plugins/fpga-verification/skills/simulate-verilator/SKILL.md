@@ -9,7 +9,9 @@ Run the testbench to an observable completion condition and make a mismatch fail
 
 # Verilator simulation and lint
 
-For cycle predictions, keep pre-edge transfers and settled post-edge observations in separate columns. Compute every register’s next value from the same old state, then commit together. Check the first edge where a stall starts or ends, including cycles with no transfer. For a read-only prediction, give the requested trace and label any untested assumptions.
+For a cycle prediction, look first for a runnable check that exercises the requested stimulus. If one is available, run it early and inspect its trace while locating the design. Distinguish testbench overrides from production parameters. Search for the interface or instance, open the wrapper and follow its selection into the implementation. A test width or depth may appear only at elaboration.
+
+Keep pre-edge transfers and settled post-edge observations in separate columns. Compute every register’s next value from the same old state, then commit together. Check the first edge where a stall starts or ends, including cycles with no transfer. For a read-only prediction, give the requested trace and label any untested assumptions.
 
 Resolve the executable/version, language, top, exact source list, includes/defines, parameters and vendor models. Use the maintained runner. Lint the actual elaborated configuration and triage width, implicit-net, latch, multiple-driver and loop warnings. Scope waivers to understood causes; a global `-Wno-fatal` does not establish a clean result.
 
