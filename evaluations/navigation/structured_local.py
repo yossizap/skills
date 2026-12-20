@@ -92,7 +92,30 @@ ORDER = {
     "thumbnail": ("current", "both", "index", "role"),
 }
 ADAPTED_ORDER = {"audio": ("rg", "zoekt"), "gate": ("zoekt", "rg")}
-SOURCE_SUFFIXES = (".c", ".h", ".v", ".vh", ".sv", ".cpp", ".py", ".csv")
+SOURCE_GLOBS = (
+    "*.c",
+    "*.h",
+    "*.v",
+    "*.vh",
+    "*.sv",
+    "*.cpp",
+    "*.py",
+    "*.csv",
+    "*.conf",
+    "*.bb",
+    "*.bbappend",
+    "*.inc",
+    "*.bbclass",
+    "*.cfg",
+    "*.patch",
+    "*.dts",
+    "*.dtsi",
+    "*.mk",
+    "*.xco",
+    "*defconfig",
+    "Kconfig*",
+    "Makefile*",
+)
 SOURCE_REVISIONS = {
     "uhd": "006d7f7646fb66f2ae635cb44ef6442a6ad4fba7",
     "ImageMagick": "a2d96f40e707ba54b57e7d98c3277d3ea6611ace",
@@ -151,8 +174,8 @@ def safe_scope(root, name):
 
 def source_files(root):
     cmd = ["rg", "--files"]
-    for suffix in SOURCE_SUFFIXES:
-        cmd.extend(["--glob", f"*{suffix}"])
+    for pattern in SOURCE_GLOBS:
+        cmd.extend(["--glob", pattern])
     proc = subprocess.run(
         cmd,
         cwd=root,
@@ -168,12 +191,16 @@ def source_files(root):
             yield p
 
 
+def source_match(path):
+    return any(fnmatch.fnmatchcase(path.name, pattern) for pattern in SOURCE_GLOBS)
+
+
 def search_rg(root, pattern, scope=None, mode="literal", terms=None):
     cmd = ["rg", "-n", "-i", "--no-heading", "--with-filename"]
     if mode != "regex":
         cmd.append("-F")
-    for suffix in SOURCE_SUFFIXES:
-        cmd.extend(["--glob", f"*{suffix}"])
+    for glob in SOURCE_GLOBS:
+        cmd.extend(["--glob", glob])
     if mode == "terms":
         for term in terms:
             cmd.extend(["-e", term])
@@ -247,7 +274,7 @@ def search_zoekt(
             original = p.read_text(errors="replace").split("\n")[int(number) - 1]
         except (ValueError, IndexError, OSError):
             continue
-        if p.suffix not in SOURCE_SUFFIXES:
+        if not source_match(p):
             continue
         if mode == "literal" and pattern.lower() not in original.lower():
             continue
