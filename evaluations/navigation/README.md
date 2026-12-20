@@ -6,6 +6,8 @@ Start with the [results](RESULTS.md). Python 3.11 and its standard library can r
 
 See [where guidance helped or hurt](implementation/LOCAL.md) for the separate selection, investigation, review and implementation checks.
 
+The [structured local navigation pilot](structured-local.md) and its [results](structured-local-results.md) compare typed rg and Zoekt searches on the pinned public cases.
+
 ```sh
 cd evaluations/navigation
 python3.11 score.py

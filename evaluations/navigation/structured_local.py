@@ -1,0 +1,681 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Bounded, read-only structured navigation trials on a local llama.cpp endpoint."""
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+import time
+import urllib.request
+from pathlib import Path
+
+from autonomous import FACTS, OWNERS, TASKS
+from extracts import SETS
+from run import case as full_case, instructions
+
+HERE = Path(__file__).resolve().parent
+SCHEMA = {
+    "type": "object",
+    "properties": {
+        "action": {"enum": ["files", "search", "read", "calculate", "final"]},
+        "pattern": {"type": "string"},
+        "path": {"type": "string"},
+        "start": {"type": "integer"},
+        "count": {"type": "integer"},
+        "a": {"type": "integer"},
+        "b": {"type": "integer"},
+        "op": {"enum": ["+", "-", "*", "//", "<<", ">>"]},
+        "answer": {"type": "string"},
+        "citations": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["action"],
+    "additionalProperties": False,
+}
+GUIDE = """Use exactly one JSON action per turn. Tools: files(pattern substring),
+search(pattern literal,path optional), read(path,start,count), calculate(a,op,b), final(answer,citations).
+Paths are relative to this source tree. Search returns at most 30 line-numbered hits;
+read returns at most 100 complete lines. Cite actual path:line evidence in final.
+Return the task's requested answer format in final.answer. Do not invent unseen source evidence.
+You have at most eight decisions including final. Source is read-only and offline."""
+ARMS = ("role", "current", "index", "both")
+ORDER = {
+    "ingress": ("role", "index", "both", "current"),
+    "thumbnail": ("current", "both", "index", "role"),
+}
+ADAPTED_ORDER = {"audio": ("rg", "zoekt"), "gate": ("zoekt", "rg")}
+SOURCE_SUFFIXES = (".c", ".h", ".v", ".vh", ".sv", ".cpp", ".py", ".csv")
+SOURCE_REVISIONS = {
+    "uhd": "006d7f7646fb66f2ae635cb44ef6442a6ad4fba7",
+    "ImageMagick": "a2d96f40e707ba54b57e7d98c3277d3ea6611ace",
+    "audio": "d48e798",
+}
+
+
+def bounded_lines(lines, budget=4096):
+    """Return only complete source lines, with an explicit omitted-lines marker."""
+    shown = []
+    used = 0
+    for i, line in enumerate(lines):
+        size = len((line + "\n").encode())
+        if used + size > budget:
+            shown.append(f"[output budget: {len(lines) - i} complete lines omitted]")
+            break
+        shown.append(line)
+        used += size
+    return "\n".join(shown)
+
+
+def safe_file(root, name):
+    if not isinstance(name, str) or not name or name.startswith("/") or "\\" in name:
+        raise ValueError("Invalid relative path")
+    parts = Path(name).parts
+    if any(p in (".", "..") for p in parts):
+        raise ValueError("Invalid relative path")
+    path = root.joinpath(*parts).resolve(strict=True)
+    if (
+        root not in path.parents
+        or not path.is_file()
+        or path.stat().st_size > 2_000_000
+    ):
+        raise ValueError("Unavailable text file")
+    return path
+
+
+def safe_scope(root, name):
+    if not isinstance(name, str) or not name or name.startswith("/") or "\\" in name:
+        raise ValueError("Invalid search scope")
+    if any(p == ".." for p in Path(name).parts):
+        raise ValueError("Invalid search scope")
+    path = (root / name).resolve(strict=True)
+    if path != root and root not in path.parents:
+        raise ValueError("Search scope leaves source tree")
+    if not (path.is_file() or path.is_dir()):
+        raise ValueError("Unavailable search scope")
+    return path.relative_to(root).as_posix()
+
+
+def source_files(root):
+    cmd = ["rg", "--files"]
+    for suffix in SOURCE_SUFFIXES:
+        cmd.extend(["--glob", f"*{suffix}"])
+    proc = subprocess.run(
+        cmd,
+        cwd=root,
+        capture_output=True,
+        text=True,
+        errors="replace",
+        timeout=30,
+        check=True,
+    )
+    for name in proc.stdout.splitlines():
+        p = root / name
+        if p.is_file() and not p.is_symlink():
+            yield p
+
+
+def search_rg(root, pattern, scope=None):
+    cmd = ["rg", "-n", "-i", "-F", "--no-heading", "--with-filename"]
+    for suffix in SOURCE_SUFFIXES:
+        cmd.extend(["--glob", f"*{suffix}"])
+    cmd.extend(["--", pattern, scope or "."])
+    proc = subprocess.Popen(
+        cmd,
+        cwd=root,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        errors="replace",
+    )
+    hits = []
+    try:
+        for line in proc.stdout:
+            match = re.match(r"^(?:\./)?(.+?):([0-9]+):(.*)$", line)
+            if match:
+                name, number, content = match.groups()
+                hits.append((name, int(number), content.rstrip("\n")))
+            if len(hits) >= 30:
+                proc.terminate()
+                break
+        proc.wait(timeout=30)
+        if proc.returncode not in (0, 1, -15):
+            raise RuntimeError(f"rg exited {proc.returncode}")
+    finally:
+        if proc.poll() is None:
+            proc.kill()
+            proc.wait()
+        proc.stdout.close()
+        proc.stderr.close()
+    return hits
+
+
+def search_zoekt(root, binary, index_dir, pattern, scope=None):
+    proc = subprocess.run(
+        [str(binary), "-index_dir", str(index_dir), "--", "(?i)" + re.escape(pattern)],
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=True,
+    )
+    hits = []
+    for line in proc.stdout.splitlines():
+        match = re.match(r"^(.+?):([0-9]+):\s?(.*)$", line)
+        if not match:
+            continue
+        name, number, _ = match.groups()
+        name = name.removeprefix(str(root) + "/")
+        if (
+            scope
+            and scope != "."
+            and name != scope
+            and not name.startswith(scope + "/")
+        ):
+            continue
+        if int(number) < 1:
+            continue
+        try:
+            p = safe_file(root, name)
+            original = p.read_text(errors="replace").split("\n")[int(number) - 1]
+        except (ValueError, IndexError, OSError):
+            continue
+        if p.suffix in SOURCE_SUFFIXES and pattern.lower() in original.lower():
+            hits.append((name, int(number), original))
+        if len(hits) >= 30:
+            break
+    return hits
+
+
+def tool(root, decision, index=None):
+    kind = decision["action"]
+    if kind == "files":
+        needle = decision.get("pattern", "").lower()
+        if not needle or len(needle) > 100:
+            raise ValueError("Provide a short filename pattern")
+        names = sorted(
+            p.relative_to(root).as_posix()
+            for p in source_files(root)
+            if needle in p.name.lower()
+        )[:60]
+        return bounded_lines(names) or "No files", False
+    if kind == "search":
+        pattern = decision.get("pattern", "")
+        if not pattern or len(pattern) > 100 or "\n" in pattern:
+            raise ValueError("Provide a short literal search pattern")
+        scope = decision.get("path") or None
+        if scope:
+            scope = safe_scope(root, scope)
+        hits = (
+            search_rg(root, pattern, scope)
+            if index is None
+            else search_zoekt(root, *index, pattern, scope)
+        )
+        return (
+            bounded_lines([f"{p}:{n}: {line}" for p, n, line in hits]) or "No matches",
+            index is not None,
+        )
+    if kind == "read":
+        path = safe_file(root, decision.get("path", ""))
+        lines = path.read_text(errors="replace").split("\n")
+        start = decision.get("start", 1)
+        count = decision.get("count", 60)
+        if (
+            type(start) is not int
+            or type(count) is not int
+            or start < 1
+            or not 1 <= count <= 100
+        ):
+            raise ValueError("Invalid line window")
+        end = min(len(lines), start + count - 1)
+        return (
+            bounded_lines(
+                [
+                    f"{path.relative_to(root)}:{n}: {lines[n - 1]}"
+                    for n in range(start, end + 1)
+                ]
+            )
+            or "No lines",
+            False,
+        )
+    if kind == "calculate":
+        a, b, op = (decision.get(k) for k in ("a", "b", "op"))
+        if type(a) is not int or type(b) is not int or abs(a) > 10**9 or abs(b) > 10**9:
+            raise ValueError("Invalid integers")
+        if op in ("<<", ">>") and not 0 <= b <= 32:
+            raise ValueError("Invalid shift")
+        if op == "//" and b == 0:
+            raise ValueError("Division by zero")
+        if op not in ("+", "-", "*", "//", "<<", ">>"):
+            raise ValueError("Invalid operator")
+        value = {
+            "+": lambda: a + b,
+            "-": lambda: a - b,
+            "*": lambda: a * b,
+            "//": lambda: a // b,
+            "<<": lambda: a << b,
+            ">>": lambda: a >> b,
+        }[op]()
+        return str(value), False
+    raise ValueError("Unknown tool")
+
+
+def generate(messages):
+    body = {
+        "messages": messages,
+        "temperature": 0,
+        "max_tokens": 4096,
+        "chat_template_kwargs": {"enable_thinking": True},
+        "reasoning_budget_tokens": 512,
+        "reasoning_budget_message": "\nGive the requested JSON action now.\n",
+        "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+                "name": "navigation_action",
+                "strict": True,
+                "schema": SCHEMA,
+            },
+        },
+    }
+    req = urllib.request.Request(
+        "http://127.0.0.1:18475/v1/chat/completions",
+        data=json.dumps(body).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=900) as response:
+        data = json.load(response)
+    choice = data["choices"][0]
+    content = choice["message"].get("content") or ""
+    try:
+        decision = json.loads(content)
+    except ValueError:
+        decision = {"action": "invalid", "answer": content}
+    return (
+        decision,
+        data["usage"],
+        bool(choice["message"].get("reasoning_content")),
+        choice["finish_reason"],
+    )
+
+
+def score(case, final, observed, reads):
+    if case in ADAPTED_ORDER:
+        answer = final.get("answer", "")
+        got = answer if re.fullmatch(r"[01]{6}", answer) else ""
+        expected = SETS[case][3]
+        matches = [len(got) == 6 and got[i] == expected[i] for i in range(6)]
+        owner = "runs.csv" if case == "audio" else "axi_packet_gate.v"
+    else:
+        try:
+            got = json.loads(final.get("answer", ""))
+        except (TypeError, ValueError):
+            got = None
+        facts = FACTS[case]
+        matches = [
+            type(got) is list
+            and len(got) == len(facts)
+            and type(got[i]) is int
+            and got[i] == value
+            for i, value in enumerate(facts)
+        ]
+        owner = OWNERS[case]
+    citations = final.get("citations", [])
+    citation_ok = False
+    if isinstance(citations, list):
+        citation_ok = any(isinstance(c, str) and c in observed for c in citations)
+    return {
+        "fact_matches": matches,
+        "facts": sum(matches),
+        "owner_read": any(owner in p for p in reads),
+        "citation_observed": citation_ok,
+    }
+
+
+def run_cell(case, arm, root, index, output):
+    if case in ADAPTED_ORDER:
+        row = full_case(case)
+        role, skill = row["role"], row["skill"]
+        subject = (
+            "audio pipeline runs and parity"
+            if case == "audio"
+            else "packet gate address behavior"
+        )
+        context, claims = SETS[case][1:3]
+        task = (
+            f"For the {subject}, inspect the source and decide these six claims in order. "
+            f"Context: {context} Claims: "
+            + "; ".join(f"{i+1}. {c}" for i, c in enumerate(claims))
+        )
+        task += " Return six binary digits (1 true, 0 false) in final.answer, with observed source citations."
+    else:
+        role, skill, task = TASKS[case]
+    guidance = instructions(
+        {"role": role, "skill": skill},
+        "current" if arm in ("current", "both", "rg", "zoekt") else "role",
+    )
+    messages = [
+        {"role": "system", "content": guidance + "\n" + GUIDE},
+        {"role": "user", "content": task},
+    ]
+    started = time.monotonic()
+    usage = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
+    actions = []
+    observed = set()
+    reads = set()
+    final = {}
+    mode_seen = False
+    status = "limit"
+    model_calls = 0
+    for turn in range(8):
+        decision, tokens, thinking, stop = generate(messages)
+        model_calls += 1
+        mode_seen |= thinking
+        for key in usage:
+            usage[key] += tokens.get(key, 0)
+        if stop != "stop":
+            status = "truncated"
+            break
+        if not thinking:
+            status = "mode_unverified"
+            break
+        if not isinstance(decision, dict) or decision.get("action") not in (
+            "files",
+            "search",
+            "read",
+            "calculate",
+            "final",
+        ):
+            status = "invalid_decision"
+            actions.append({"action": "invalid", "decision": decision})
+            break
+        if decision["action"] == "final":
+            final = decision
+            status = "complete"
+            actions.append({"action": "final", "decision": decision})
+            break
+        if turn == 7:
+            status = "decision_limit"
+            break
+        try:
+            result, index_used = tool(
+                root, decision, index if arm in ("index", "both", "zoekt") else None
+            )
+            if decision["action"] == "read":
+                citations = re.findall(r"(?m)^([^\n:]+:[0-9]+):", result)
+                observed.update(citations)
+                reads.update(citations)
+            elif decision["action"] == "search":
+                observed.update(re.findall(r"(?m)^([^\n:]+:[0-9]+):", result))
+        except (subprocess.SubprocessError, RuntimeError) as exc:
+            result, index_used = f"Infrastructure error: {exc}", False
+            status = "infrastructure_error"
+        except (ValueError, OSError) as exc:
+            result, index_used = f"Tool error: {exc}", False
+        actions.append(
+            {
+                "action": decision["action"],
+                "decision": decision,
+                "output": result,
+                "index_invoked": decision["action"] == "search"
+                and arm in ("index", "both", "zoekt"),
+                "index_success": index_used,
+                "hit_count": len(re.findall(r"(?m)^[^\n:]+:[0-9]+:", result)),
+                "output_bytes": len(result.encode()),
+            }
+        )
+        messages.extend(
+            [
+                {"role": "assistant", "content": json.dumps(decision)},
+                {"role": "user", "content": result},
+            ]
+        )
+        if status == "infrastructure_error":
+            break
+    record = {
+        "case": case,
+        "arm": arm,
+        "status": status,
+        "mode_seen": mode_seen,
+        "seconds": time.monotonic() - started,
+        "usage": usage,
+        "actions": actions,
+        "model_calls": model_calls,
+        "score": score(case, final, observed, reads),
+        "final": final,
+        "source": str(root),
+        "source_revision": SOURCE_REVISIONS[root.name],
+        "skill_sha256": hashlib.sha256(
+            (HERE.parents[1] / "skills" / skill / "SKILL.md").read_bytes()
+        ).hexdigest(),
+        "role_sha256": hashlib.sha256(
+            (HERE.parents[1] / "profiles/codex/agents" / (role + ".toml")).read_bytes()
+        ).hexdigest(),
+    }
+    output.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n")
+    return record
+
+
+def observed_locations(actions):
+    observed, reads = set(), set()
+    for action in actions:
+        cites = re.findall(r"(?m)^([^\n:]+:[0-9]+):", action.get("output", ""))
+        if action["action"] in ("search", "read"):
+            observed.update(cites)
+        if action["action"] == "read":
+            reads.update(cites)
+    return observed, reads
+
+
+def export_public(folder, destination):
+    """Export answer and line locations without raw tool output or private paths."""
+    rows = []
+    for case, arms in (ORDER | ADAPTED_ORDER).items():
+        for arm in arms:
+            path = folder / f"{case}-{arm}.json"
+            if not path.exists():
+                continue
+            row = json.loads(path.read_text())
+            observed, reads = observed_locations(row["actions"])
+            if score(case, row["final"], observed, reads) != row["score"]:
+                raise ValueError(f"Stored score differs from replay: {case}/{arm}")
+            if any(
+                secret in json.dumps(row["final"]) for secret in ("/mnt/", "/home/")
+            ):
+                raise ValueError(f"Private path in final: {case}/{arm}")
+            rows.append(
+                {
+                    "case": case,
+                    "arm": arm,
+                    "status": row["status"],
+                    "source_revision": row["source_revision"],
+                    "role_sha256": row["role_sha256"],
+                    "skill_sha256": row["skill_sha256"],
+                    "model": "Qwen3.5-9B-Q4_K_M",
+                    "mode_seen": row["mode_seen"],
+                    "seconds": row["seconds"],
+                    "usage": row["usage"],
+                    "model_calls": row.get(
+                        "model_calls",
+                        len(row["actions"]) + (row["status"] != "complete"),
+                    ),
+                    "actions": [
+                        {
+                            k: action.get(k)
+                            for k in (
+                                "action",
+                                "index_invoked",
+                                "index_success",
+                                "hit_count",
+                                "output_bytes",
+                            )
+                        }
+                        for action in row["actions"]
+                    ],
+                    "observed_locations": sorted(observed),
+                    "read_locations": sorted(reads),
+                    "final": row["final"],
+                    "score": row["score"],
+                }
+            )
+    destination.write_text(
+        "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
+    )
+
+
+def replay(folder):
+    """Recompute score from private cells or exported line-location records."""
+    expected = {
+        (case, arm) for case, arms in (ORDER | ADAPTED_ORDER).items() for arm in arms
+    }
+    seen = set()
+    rows = []
+    if folder.is_file():
+        records = [json.loads(line) for line in folder.read_text().splitlines()]
+    else:
+        records = [
+            json.loads(path.read_text())
+            for case, arm in sorted(expected)
+            if (path := folder / f"{case}-{arm}.json").exists()
+        ]
+    for row in records:
+        key = row["case"], row["arm"]
+        if key not in expected or key in seen:
+            raise ValueError(f"Unexpected or duplicate cell: {key}")
+        seen.add(key)
+        if "observed_locations" in row:
+            observed, reads = set(row["observed_locations"]), set(row["read_locations"])
+        else:
+            observed, reads = observed_locations(row["actions"])
+        computed = score(row["case"], row["final"], observed, reads)
+        if computed != row["score"]:
+            raise ValueError(f"Stored score differs from replay: {key}")
+        rows.append(
+            {
+                "case": row["case"],
+                "arm": row["arm"],
+                "status": row["status"],
+                "facts": computed["facts"],
+                "total": len(computed["fact_matches"]),
+                "owner_read": computed["owner_read"],
+                "citation_observed": computed["citation_observed"],
+                "tool_calls": sum(a["action"] != "final" for a in row["actions"]),
+                "model_calls": row.get(
+                    "model_calls", len(row["actions"]) + (row["status"] != "complete")
+                ),
+                "successful_index_queries": sum(
+                    bool(a.get("index_success")) for a in row["actions"]
+                ),
+                "seconds": row["seconds"],
+                "usage": row["usage"],
+            }
+        )
+    print(
+        json.dumps(
+            {
+                "complete_cells": len(seen),
+                "expected_cells": len(expected),
+                "rows": rows,
+            },
+            indent=2,
+        )
+    )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--source", type=Path, help="staged public source tree with uhd and ImageMagick"
+    )
+    parser.add_argument(
+        "--index",
+        type=Path,
+        help="directory containing uhd and ImageMagick Zoekt shards",
+    )
+    parser.add_argument("--zoekt", type=Path)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument(
+        "--replay", action="store_true", help="recompute scores without inference"
+    )
+    parser.add_argument(
+        "--export", type=Path, help="write compact public-ID JSONL from private cells"
+    )
+    args = parser.parse_args()
+    if args.replay:
+        replay(args.out)
+        return
+    if args.export:
+        export_public(args.out, args.export)
+        return
+    if not all((args.source, args.index, args.zoekt)):
+        parser.error("--source, --index and --zoekt are required for inference")
+    guidance_files = []
+    for case in ("ingress", "thumbnail", "audio", "gate"):
+        row = (
+            full_case(case)
+            if case in ADAPTED_ORDER
+            else {"role": TASKS[case][0], "skill": TASKS[case][1]}
+        )
+        guidance_files.extend(
+            (
+                HERE.parents[1] / "profiles/codex/agents" / (row["role"] + ".toml"),
+                HERE.parents[1] / "skills" / row["skill"] / "SKILL.md",
+            )
+        )
+    guidance_hashes = {
+        p: hashlib.sha256(p.read_bytes()).hexdigest() for p in guidance_files
+    }
+    args.out.mkdir(parents=True, exist_ok=True)
+    for case in ("ingress", "thumbnail", "audio", "gate"):
+        tree = (
+            "uhd"
+            if case in ("ingress", "gate")
+            else "ImageMagick" if case == "thumbnail" else "audio"
+        )
+        root = (args.source / tree).resolve(strict=True)
+        index_name = {
+            "uhd": "uhd_public",
+            "ImageMagick": "imagemagick_public",
+            "audio": "audio",
+        }[tree]
+        index = (
+            args.zoekt.resolve(strict=True),
+            (args.index / index_name).resolve(strict=True),
+        )
+        for arm in ORDER[case] if case in ORDER else ADAPTED_ORDER[case]:
+            if any(
+                hashlib.sha256(p.read_bytes()).hexdigest() != digest
+                for p, digest in guidance_hashes.items()
+            ):
+                raise RuntimeError("Role or skill guidance changed during the schedule")
+            output = args.out / f"{case}-{arm}.json"
+            if output.exists():
+                prior = json.loads(output.read_text())
+                row = (
+                    full_case(case)
+                    if case in ADAPTED_ORDER
+                    else {"role": TASKS[case][0], "skill": TASKS[case][1]}
+                )
+                role_path = (
+                    HERE.parents[1] / "profiles/codex/agents" / (row["role"] + ".toml")
+                )
+                skill_path = HERE.parents[1] / "skills" / row["skill"] / "SKILL.md"
+                if (
+                    prior.get("case"),
+                    prior.get("arm"),
+                    prior.get("source_revision"),
+                    prior.get("role_sha256"),
+                    prior.get("skill_sha256"),
+                ) != (
+                    case,
+                    arm,
+                    SOURCE_REVISIONS[tree],
+                    guidance_hashes[role_path],
+                    guidance_hashes[skill_path],
+                ):
+                    raise RuntimeError(f"Incompatible saved cell: {output}")
+                continue
+            record = run_cell(case, arm, root, index, output)
+            print(case, arm, record["status"], record["score"], flush=True)
+            if record["status"] in ("mode_unverified", "infrastructure_error"):
+                raise RuntimeError(f"Stopped after {case}/{arm}: {record['status']}")
+
+
+if __name__ == "__main__":
+    main()
