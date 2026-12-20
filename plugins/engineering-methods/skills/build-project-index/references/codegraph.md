@@ -26,4 +26,6 @@ cg="$bundle/node_modules/@colbymchenry/codegraph-linux-x64/bin/codegraph"
 "$cg" callers "$symbol"
 ```
 
+Read the edge label and the source line. In a two-file Python or TypeScript project, `callers count_frames` can return both the file that imports the symbol and the function that calls it. Count the call at `return count_frames()` separately from the import. Even a resolved source call can be unreachable in the selected build.
+
 Use an absolute bundle path. Initialization creates a local `.codegraph/` directory. Confirm the indexed file count and compare a caller with current source at the reported line. For an incremental check, rename a known function and its callers in the disposable copy. Run `"$cg" sync`, check the new callers and verify that the old definition disappeared. A missing hit can also mean an unsupported language or an excluded path. For compiler-resolved references, use a matching SCIP index or language server.

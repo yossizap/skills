@@ -15,7 +15,18 @@ Use this workflow when repeated searches, cross-file references, or multiple lan
 
 Name the Git root, target commit or worktree, branch, languages, generated-source status, and question before indexing. Read applicable repository guidance. Keep indexes outside source, under an ignored local cache; do not vendor or publish them by default. Record indexer versions, build configuration, repository commit, dirty status, indexed paths, and command. A Git-only Zoekt index may omit uncommitted edits. If source, build flags, dependencies, or generated files change, treat affected symbol evidence as stale. Refresh the affected index and check it against the current revision before citing it. An incremental flag saves work; it does not prove the result is fresh. Validate refresh with a changed-file hit and a deleted-file miss, then inspect the source at each returned path.
 
-## Build the two layers
+## Choose the smallest useful index
+
+| Question | First choice | Check before relying on it |
+| --- | --- | --- |
+| Where is this string or path across repositories? | Existing Zoekt index, or scoped `rg` for local edits | Revision, file filters, ignored and generated inputs |
+| Which symbol does this reference resolve to? | Configured language server or matching SCIP index | Compile flags, target and environment |
+| What might call this function without a configured build? | [CodeGraph](references/codegraph.md) for a supported language, or Ctags for definitions | Read the caller and check ambiguous names or indirect dispatch |
+| What actually ran, built or connected? | Repository query, build metadata, simulator or test | Match the configuration and observe the deciding event |
+
+Use one path until a specific question remains unanswered. Skip index construction when a direct lookup settles the issue. For repeated work, keep the source revision, refresh command and one known query with the repository's existing build instructions. Store generated data outside tracked files.
+
+## Build the selected index
 
 Use Zoekt for bounded literal/path discovery across the selected Git repositories. Use its local index/refresh command only after checking the installed binary and flags. Limit results by repository, path, language, and count; record truncation. Read the matched source rather than inferring behavior from a hit. For a concrete symbol relation, generate SCIP with the language's maintained indexer: `scip-clang` for C/C++/CUDA with a matching compilation database and generated headers available, `scip-python` in the intended Python environment, or `scip-typescript` against the intended package and `tsconfig`. Check indexer diagnostics and document coverage. See [language setup and query limits](references/indexers-and-evidence.md).
 

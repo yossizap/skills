@@ -2,6 +2,20 @@
 
 These open-source CLIs are staged only for local, offline source navigation. No Sourcegraph server, account, upload, or enterprise component is required. The checked-in setup uses a private `.local/code-search-tools` directory. Set `CODE_SEARCH_STORE` to another private directory before `install` when the repository filesystem lacks space; the setup script links it from `.local`. The scripts do not modify system packages or the user's global npm/Go installation. [CodeGraph](../plugins/engineering-methods/skills/build-project-index/references/codegraph.md) is a separate optional graph workflow.
 
+## Where each tool belongs
+
+Start with the [decision table](../plugins/engineering-methods/skills/build-project-index/SKILL.md#choose-the-smallest-useful-index). The agent can use whichever tool already covers the question. No server registration, universal indexing step or background watcher is required.
+
+| Location | Contents |
+| --- | --- |
+| Repository README or developer guide | Existing build target, native query, useful checks and any exceptional setup |
+| `.local/code-search-tools/bin` and `node/node_modules/.bin` | Shared staged CLI tools |
+| `.local/code-search-tools/indexes/zoekt/<name>` | Generated text shards and freshness metadata managed by the wrapper |
+| `.local/code-search-tools/indexes/<project>/<target>/` | Suggested private directory for compilation database, SCIP output and revision notes |
+| Disposable checkout | Optional CodeGraph database, separate from the maintained source |
+
+Keep machine-specific paths out of agent instructions. When a project already exposes a reliable command, document its arguments and expected output once. Use the same command for the next check. For example, a simulator can separate a FIFO read at the clock edge from a flag observed after the edge. A text search alone cannot establish that timing.
+
 ## Components and sources
 
 | Component | Pinned source | License | Purpose |
@@ -51,20 +65,34 @@ The local smoke check indexed a clean Git checkout with 5,766 files into one 159
 .local/code-search-tools/bin/scip stats --from /path/to/index.scip
 ```
 
-`scip-clang` requires a compilation database for real C/C++ index quality. Its v0.4.3 Linux binary also requires GLIBC 2.38 or newer. If the host libc is older, use an already available offline container image with GLIBC 2.38+ and a C++ compiler matching the compilation database. The setup script verifies the binary's hash and reports the host limitation without installing a new libc. For an image identified by `$IMAGE` and a CMake project whose compiler paths remain valid inside that image:
+`scip-clang` requires a compilation database for real C/C++ index quality. Its v0.4.3 Linux binary also requires GLIBC 2.38 or newer. If the host libc is older, use an already available offline container image with GLIBC 2.38+ and a C++ compiler matching the compilation database. The setup script verifies the binary's hash and reports the host limitation without installing a new libc. The supplied [Dockerfile](../scripts/scip-clang.Dockerfile) stages Clang, GCC, CMake and Ninja for native Linux x86_64. Build once on a connected machine with the optional CLIs already staged. The base image digest is pinned. Debian packages follow the configured repositories, so transfer the built image for identical offline reuse.
 
 ```sh
-repo=$(pwd -P)
-store=$(readlink -f .local/code-search-tools)
-cmake -S "$repo" -B "$store/indexes/cpp-build" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
-docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges \
-  -v "$repo:$repo:ro" -v "$store:$store:rw" -w "$repo" \
-  --entrypoint "$store/bin/scip-clang" "$IMAGE" \
-  --compdb-path "$store/indexes/cpp-build/compile_commands.json" \
-  --index-output-path "$store/indexes/cpp.scip" --jobs 1
-"$store/bin/scip" print --json "$store/indexes/cpp.scip"
+docker build -t skills-scip:0.4.3 - < scripts/scip-clang.Dockerfile
+bash scripts/check-scip-container.sh
 ```
 
-Local smoke checks produced a six-document Python index (4,676 occurrences), a six-document TypeScript index (449 occurrences), and a three-document C++ index from two translation units. All could be inspected with `scip print --json`. The Python run reported a package-discovery fallback but emitted its index. `scip lint` reported local-symbol consistency diagnostics on the generated indexes, so they are inspectable rather than lint-clean artifacts. These are host smoke checks, not a clean-room offline install proof. No generated indexes, dependency caches, or downloaded binaries are tracked.
+The [offline check](../scripts/check-scip-container.sh) mounts the CLI directory and fixture read-only, builds and executes a C++ program with a standard header, and requires both its definition and cross-file reference in the index. For a trusted CMake project use the same container for configuration and indexing so that compiler and include paths agree. Replace the source path, output directory and build flags for your target.
+
+```sh
+store=$(realpath .local/code-search-tools)
+project=$(realpath /path/to/project)
+out="$store/indexes/example/native"
+mkdir -p "$out"
+docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges \
+  --user "$(id -u):$(id -g)" -e HOME=/tmp \
+  -v "$store/bin:/tools:ro" -v "$project:/src:ro" -v "$out:/out" \
+  skills-scip:0.4.3 sh -ec '
+    cmake -S /src -B /out/build -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+    cmake --build /out/build
+    scip-clang --compdb-path /out/build/compile_commands.json --index-output-path /out/index.scip --jobs 1
+  '
+```
+
+The example assumes all dependencies are local. Cross builds require their own toolchain, generated headers and sysroot. A host index cannot establish which code a Yocto image included.
+
+The container check passed with Clang 19.1.7 and scip-clang 0.4.3, with zero errored translation units. Separate two-file probes found cross-file references with scip-python and scip-typescript. CodeGraph 1.6.7 found the function caller in Python, TypeScript and C++, and also returned an import edge in the first two. Those probes check tool operation only. For an unversioned Python fixture, supply valid package metadata or an indexed Git revision. Here an unborn Git HEAD and absent package metadata caused scip-python to fail during symbol construction.
+
+Earlier local smoke checks produced a six-document Python index (4,676 occurrences), a six-document TypeScript index (449 occurrences), and a three-document C++ index from two translation units. All could be inspected with `scip print --json`. The Python run reported a package-discovery fallback but emitted its index. `scip lint` reported local-symbol consistency diagnostics on the generated indexes, so they are inspectable rather than lint-clean artifacts. These are host smoke checks, not a clean-room offline install proof. No generated indexes, dependency caches, or downloaded binaries are tracked.
 
 The staged SCIP CLI and the Python and TypeScript indexer entry points each returned their pinned version inside an existing `--network none` container with the staged tree mounted read-only and a compatible Node executable supplied. This verifies offline reuse of those entry points on that container runtime; it does not verify rebuilding or indexing every project in that container.
