@@ -65,7 +65,8 @@ def summarize(rows):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("files", type=Path, nargs="*")
-    for f in p.parse_args().files or sorted(HERE.glob("*.jsonl")):
+    extracts = ("gpt-5.6-sol", "gpt-6.2-sol", "qwen-format", "qwen")
+    for f in p.parse_args().files or [HERE / (name + ".jsonl") for name in extracts]:
         rows = list(map(json.loads, f.read_text().splitlines()))
         for arm, data in summarize(rows).items():
             print(f.stem, arm, data)

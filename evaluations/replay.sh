@@ -17,6 +17,13 @@ python=${PYTHON:-python3}
 "$python" evaluations/cues/compare.py
 "$python" evaluations/navigation/score.py
 "$python" evaluations/navigation/compare.py
+for report in structured-local-results structured-local-followup structured-local-evidence; do
+    "$python" evaluations/navigation/structured_local.py --out "evaluations/navigation/$report.jsonl" --replay >/dev/null
+done
+"$python" evaluations/navigation/hard_local.py --out evaluations/navigation/hard-local-results.jsonl --replay --require-complete >/dev/null
+for report in hard-routed descriptive-local-results; do
+    "$python" evaluations/navigation/hard_local.py --out "evaluations/navigation/$report.jsonl" --replay >/dev/null
+done
 "$python" evaluations/navigation/grade_code.py
 "$python" evaluations/navigation/grade_code.py --followup
 "$python" evaluations/navigation/grade_code.py --local
