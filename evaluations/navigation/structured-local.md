@@ -48,3 +48,10 @@ line locations but omits raw tool output, reasoning, and private source paths.
 It never contacts the model. These twelve
 single attempts are descriptive evidence, not a causal estimate of skill or
 index effects.
+
+For the separate [audio/gate follow-up](structured-local-followup.md), pass
+`--followup` to the inference command and choose a new output directory. The
+follow-up adds explicit literal, regex, and OR-term search modes, a typed final
+fact array, zero-hit recovery hints, and bounded read pagination. Its scored
+guide used task-overlapping examples; the current default uses neutral
+examples. Keep the two result sets separate.

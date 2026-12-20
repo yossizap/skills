@@ -31,12 +31,56 @@ SCHEMA = {
     "required": ["action"],
     "additionalProperties": False,
 }
+FOLLOWUP_TOOL_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "action": {"enum": ["files", "search", "read", "calculate"]},
+        "mode": {"enum": ["literal", "regex", "terms"]},
+        "pattern": {"type": "string"},
+        "terms": {"type": "array", "items": {"type": "string"}},
+        "path": {"type": "string"},
+        "start": {"type": "integer"},
+        "count": {"type": "integer"},
+        "a": {"type": "integer"},
+        "b": {"type": "integer"},
+        "op": {"enum": ["+", "-", "*", "//", "<<", ">>"]},
+    },
+    "required": ["action"],
+    "additionalProperties": False,
+}
+FOLLOWUP_FINAL_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "action": {"enum": ["final"]},
+        "facts": {
+            "type": "array",
+            "items": {"enum": [0, 1]},
+            "minItems": 6,
+            "maxItems": 6,
+        },
+        "explanation": {"type": "string"},
+        "citations": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["action", "facts", "explanation", "citations"],
+    "additionalProperties": False,
+}
+FOLLOWUP_SCHEMA = {"anyOf": [FOLLOWUP_TOOL_SCHEMA, FOLLOWUP_FINAL_SCHEMA]}
 GUIDE = """Use exactly one JSON action per turn. Tools: files(pattern substring),
 search(pattern literal,path optional), read(path,start,count), calculate(a,op,b), final(answer,citations).
 Paths are relative to this source tree. Search returns at most 30 line-numbered hits;
 read returns at most 100 complete lines. Cite actual path:line evidence in final.
 Return the task's requested answer format in final.answer. Do not invent unseen source evidence.
 You have at most eight decisions including final. Source is read-only and offline."""
+FOLLOWUP_GUIDE = """Use one JSON action per turn. Read-only tools:
+files(pattern="*") lists available source files; a filename substring also works.
+search(mode="literal",pattern="alpha",path="."), search(mode="regex",pattern="alpha|beta"),
+or search(mode="terms",terms=["alpha","beta"]) for OR over literal terms.
+read(path,start,count) returns complete numbered source lines; calculate(a,op,b) uses integer arithmetic.
+Search returns at most 30 line-numbered hits, read at most 100 lines, each within a 4 KB output budget.
+If a search has no matches, inspect the hint and try one literal or list files; do not infer an empty tree.
+Finish with final(facts=[six 0/1 integers in claim order],explanation="...",citations=["path:line",...]).
+Cite only observed source lines and separate unsupported claims. You have at most eight decisions
+including final. The eighth decision is forced to final. Source is read-only and offline."""
 ARMS = ("role", "current", "index", "both")
 ORDER = {
     "ingress": ("role", "index", "both", "current"),
@@ -113,11 +157,18 @@ def source_files(root):
             yield p
 
 
-def search_rg(root, pattern, scope=None):
-    cmd = ["rg", "-n", "-i", "-F", "--no-heading", "--with-filename"]
+def search_rg(root, pattern, scope=None, mode="literal", terms=None):
+    cmd = ["rg", "-n", "-i", "--no-heading", "--with-filename"]
+    if mode != "regex":
+        cmd.append("-F")
     for suffix in SOURCE_SUFFIXES:
         cmd.extend(["--glob", f"*{suffix}"])
-    cmd.extend(["--", pattern, scope or "."])
+    if mode == "terms":
+        for term in terms:
+            cmd.extend(["-e", term])
+        cmd.extend(["--", scope or "."])
+    else:
+        cmd.extend(["--", pattern, scope or "."])
     proc = subprocess.Popen(
         cmd,
         cwd=root,
@@ -148,9 +199,17 @@ def search_rg(root, pattern, scope=None):
     return hits
 
 
-def search_zoekt(root, binary, index_dir, pattern, scope=None):
+def search_zoekt(
+    root, binary, index_dir, pattern, scope=None, mode="literal", terms=None
+):
+    if mode == "regex":
+        query = pattern
+    elif mode == "terms":
+        query = "(?:" + "|".join(re.escape(term) for term in terms) + ")"
+    else:
+        query = re.escape(pattern)
     proc = subprocess.run(
-        [str(binary), "-index_dir", str(index_dir), "--", "(?i)" + re.escape(pattern)],
+        [str(binary), "-index_dir", str(index_dir), "--", "(?i)" + query],
         capture_output=True,
         text=True,
         timeout=30,
@@ -177,14 +236,23 @@ def search_zoekt(root, binary, index_dir, pattern, scope=None):
             original = p.read_text(errors="replace").split("\n")[int(number) - 1]
         except (ValueError, IndexError, OSError):
             continue
-        if p.suffix in SOURCE_SUFFIXES and pattern.lower() in original.lower():
-            hits.append((name, int(number), original))
+        if p.suffix not in SOURCE_SUFFIXES:
+            continue
+        if mode == "literal" and pattern.lower() not in original.lower():
+            continue
+        if mode == "terms" and not any(
+            term.lower() in original.lower() for term in terms
+        ):
+            continue
+        if mode == "regex" and not re.search(pattern, original, re.IGNORECASE):
+            continue
+        hits.append((name, int(number), original))
         if len(hits) >= 30:
             break
     return hits
 
 
-def tool(root, decision, index=None):
+def tool(root, decision, index=None, *, followup=False, misses=0, repeat_next=None):
     kind = decision["action"]
     if kind == "files":
         needle = decision.get("pattern", "").lower()
@@ -193,46 +261,99 @@ def tool(root, decision, index=None):
         names = sorted(
             p.relative_to(root).as_posix()
             for p in source_files(root)
-            if needle in p.name.lower()
+            if (followup and needle == "*") or needle in p.name.lower()
         )[:60]
         return bounded_lines(names) or "No files", False
     if kind == "search":
+        mode = decision.get("mode") if followup else "literal"
+        if mode not in ("literal", "regex", "terms"):
+            raise ValueError("Choose search mode: literal, regex, or terms (OR)")
         pattern = decision.get("pattern", "")
-        if not pattern or len(pattern) > 100 or "\n" in pattern:
-            raise ValueError("Provide a short literal search pattern")
+        terms = decision.get("terms") if mode == "terms" else None
+        if mode == "terms":
+            if (
+                not isinstance(terms, list)
+                or not 1 <= len(terms) <= 6
+                or any(
+                    not isinstance(term, str)
+                    or not term
+                    or len(term) > 100
+                    or "\n" in term
+                    for term in terms
+                )
+            ):
+                raise ValueError("terms needs one to six short literal strings")
+        elif (
+            not isinstance(pattern, str)
+            or not pattern
+            or len(pattern) > 100
+            or "\n" in pattern
+        ):
+            raise ValueError("Provide a short search pattern")
+        if mode == "regex":
+            try:
+                re.compile(pattern)
+            except re.error as exc:
+                raise ValueError(f"Invalid regex: {exc}") from exc
         scope = decision.get("path") or None
         if scope:
             scope = safe_scope(root, scope)
         hits = (
-            search_rg(root, pattern, scope)
+            search_rg(root, pattern, scope, mode, terms)
             if index is None
-            else search_zoekt(root, *index, pattern, scope)
+            else search_zoekt(root, *index, pattern, scope, mode, terms)
         )
+        if followup and not hits:
+            label = "terms" if mode == "terms" else f"{mode} pattern {pattern!r}"
+            hint = f"No matches for {label}. Try files(pattern='*') or one specific literal."
+            if mode == "literal" and any(char in pattern for char in "|*+?()[]{}"):
+                hint += " Regex operators are ordinary characters in literal mode; use mode='regex' or mode='terms'."
+            if misses >= 1:
+                hint += " Repeated miss: list filenames, then read a likely owner or search a single source symbol."
+            return hint, index is not None
         return (
             bounded_lines([f"{p}:{n}: {line}" for p, n, line in hits]) or "No matches",
             index is not None,
         )
     if kind == "read":
+        if followup and repeat_next is not None:
+            return (
+                f"Repeated unchanged read. Use start={repeat_next} to inspect later source lines.",
+                False,
+            )
         path = safe_file(root, decision.get("path", ""))
         lines = path.read_text(errors="replace").split("\n")
+        if followup and lines and lines[-1] == "":
+            lines.pop()
         start = decision.get("start", 1)
-        count = decision.get("count", 60)
+        requested = decision.get("count", 60)
+        count = (
+            min(requested, 100) if followup and type(requested) is int else requested
+        )
         if (
             type(start) is not int
             or type(count) is not int
             or start < 1
             or not 1 <= count <= 100
         ):
-            raise ValueError("Invalid line window")
-        end = min(len(lines), start + count - 1)
-        return (
-            bounded_lines(
-                [
-                    f"{path.relative_to(root)}:{n}: {lines[n - 1]}"
-                    for n in range(start, end + 1)
-                ]
+            raise ValueError(
+                "Invalid line window; use start >= 1 and count from 1 to 100"
             )
-            or "No lines",
+        end = min(len(lines), start + count - 1)
+        window = [
+            f"{path.relative_to(root)}:{n}: {lines[n - 1]}"
+            for n in range(start, end + 1)
+        ]
+        result = bounded_lines(window, budget=3900 if followup else 4096) or "No lines"
+        if followup:
+            shown = [int(n) for n in re.findall(r"(?m)^[^\n:]+:([0-9]+):", result)]
+            if window and not shown and "[output budget:" in result:
+                result = f"[Source line {start} exceeds the 4 KB output budget and was omitted.]"
+            next_line = shown[-1] + 1 if shown else start + 1
+            if next_line <= len(lines):
+                result += f"\n[Read capped at 100 complete lines and about 4 KB; continue with start={next_line}, count=100.]"
+        return (
+            result,
             False,
         )
     if kind == "calculate":
@@ -257,7 +378,7 @@ def tool(root, decision, index=None):
     raise ValueError("Unknown tool")
 
 
-def generate(messages):
+def generate(messages, schema=SCHEMA):
     body = {
         "messages": messages,
         "temperature": 0,
@@ -270,7 +391,7 @@ def generate(messages):
             "json_schema": {
                 "name": "navigation_action",
                 "strict": True,
-                "schema": SCHEMA,
+                "schema": schema,
             },
         },
     }
@@ -328,7 +449,27 @@ def score(case, final, observed, reads):
     }
 
 
-def run_cell(case, arm, root, index, output):
+def score_followup(case, final, observed, reads):
+    facts = final.get("facts")
+    key = SETS[case][3]
+    valid = (
+        isinstance(facts, list)
+        and len(facts) == 6
+        and all(type(value) is int and value in (0, 1) for value in facts)
+    )
+    matches = [valid and facts[i] == int(key[i]) for i in range(6)]
+    owner = "runs.csv" if case == "audio" else "axi_packet_gate.v"
+    citations = final.get("citations", [])
+    return {
+        "fact_matches": matches,
+        "facts": sum(matches),
+        "owner_read": any(owner in path for path in reads),
+        "citation_observed": isinstance(citations, list)
+        and any(isinstance(cite, str) and cite in observed for cite in citations),
+    }
+
+
+def run_cell(case, arm, root, index, output, *, followup=False):
     if case in ADAPTED_ORDER:
         row = full_case(case)
         role, skill = row["role"], row["skill"]
@@ -343,7 +484,10 @@ def run_cell(case, arm, root, index, output):
             f"Context: {context} Claims: "
             + "; ".join(f"{i+1}. {c}" for i, c in enumerate(claims))
         )
-        task += " Return six binary digits (1 true, 0 false) in final.answer, with observed source citations."
+        if followup:
+            task += " Return six binary facts (1 true, 0 false) in final.facts, with an explanation and observed source citations."
+        else:
+            task += " Return six binary digits (1 true, 0 false) in final.answer, with observed source citations."
     else:
         role, skill, task = TASKS[case]
     guidance = instructions(
@@ -351,7 +495,10 @@ def run_cell(case, arm, root, index, output):
         "current" if arm in ("current", "both", "rg", "zoekt") else "role",
     )
     messages = [
-        {"role": "system", "content": guidance + "\n" + GUIDE},
+        {
+            "role": "system",
+            "content": guidance + "\n" + (FOLLOWUP_GUIDE if followup else GUIDE),
+        },
         {"role": "user", "content": task},
     ]
     started = time.monotonic()
@@ -363,8 +510,15 @@ def run_cell(case, arm, root, index, output):
     mode_seen = False
     status = "limit"
     model_calls = 0
+    misses = 0
+    read_history = {}
     for turn in range(8):
-        decision, tokens, thinking, stop = generate(messages)
+        schema = (
+            FOLLOWUP_FINAL_SCHEMA
+            if followup and turn == 7
+            else FOLLOWUP_SCHEMA if followup else SCHEMA
+        )
+        decision, tokens, thinking, stop = generate(messages, schema)
         model_calls += 1
         mode_seen |= thinking
         for key in usage:
@@ -386,6 +540,19 @@ def run_cell(case, arm, root, index, output):
             actions.append({"action": "invalid", "decision": decision})
             break
         if decision["action"] == "final":
+            if followup and (
+                not isinstance(decision.get("facts"), list)
+                or len(decision["facts"]) != 6
+                or any(
+                    type(value) is not int or value not in (0, 1)
+                    for value in decision["facts"]
+                )
+                or not isinstance(decision.get("explanation"), str)
+                or not isinstance(decision.get("citations"), list)
+            ):
+                status = "invalid_final"
+                actions.append({"action": "invalid_final", "decision": decision})
+                break
             final = decision
             status = "complete"
             actions.append({"action": "final", "decision": decision})
@@ -394,13 +561,27 @@ def run_cell(case, arm, root, index, output):
             status = "decision_limit"
             break
         try:
-            result, index_used = tool(
-                root, decision, index if arm in ("index", "both", "zoekt") else None
+            read_key = (
+                json.dumps(decision, sort_keys=True)
+                if followup and decision["action"] == "read"
+                else None
             )
+            result, index_used = tool(
+                root,
+                decision,
+                index if arm in ("index", "both", "zoekt") else None,
+                followup=followup,
+                misses=misses,
+                repeat_next=read_history.get(read_key),
+            )
+            if decision["action"] == "search":
+                misses = misses + 1 if result.startswith("No matches") else 0
             if decision["action"] == "read":
                 citations = re.findall(r"(?m)^([^\n:]+:[0-9]+):", result)
                 observed.update(citations)
                 reads.update(citations)
+                if read_key is not None and citations:
+                    read_history[read_key] = int(citations[-1].rsplit(":", 1)[1]) + 1
             elif decision["action"] == "search":
                 observed.update(re.findall(r"(?m)^([^\n:]+:[0-9]+):", result))
         except (subprocess.SubprocessError, RuntimeError) as exc:
@@ -437,8 +618,13 @@ def run_cell(case, arm, root, index, output):
         "usage": usage,
         "actions": actions,
         "model_calls": model_calls,
-        "score": score(case, final, observed, reads),
+        "score": (
+            score_followup(case, final, observed, reads)
+            if followup
+            else score(case, final, observed, reads)
+        ),
         "final": final,
+        "format_version": 2 if followup else 1,
         "source": str(root),
         "source_revision": SOURCE_REVISIONS[root.name],
         "skill_sha256": hashlib.sha256(
@@ -473,7 +659,8 @@ def export_public(folder, destination):
                 continue
             row = json.loads(path.read_text())
             observed, reads = observed_locations(row["actions"])
-            if score(case, row["final"], observed, reads) != row["score"]:
+            grading = score_followup if row.get("format_version") == 2 else score
+            if grading(case, row["final"], observed, reads) != row["score"]:
                 raise ValueError(f"Stored score differs from replay: {case}/{arm}")
             if any(
                 secret in json.dumps(row["final"]) for secret in ("/mnt/", "/home/")
@@ -488,6 +675,7 @@ def export_public(folder, destination):
                     "role_sha256": row["role_sha256"],
                     "skill_sha256": row["skill_sha256"],
                     "model": "Qwen3.5-9B-Q4_K_M",
+                    "format_version": row.get("format_version", 1),
                     "mode_seen": row["mode_seen"],
                     "seconds": row["seconds"],
                     "usage": row["usage"],
@@ -534,6 +722,8 @@ def replay(folder):
             for case, arm in sorted(expected)
             if (path := folder / f"{case}-{arm}.json").exists()
         ]
+    if records and all(row.get("format_version") == 2 for row in records):
+        expected = {(case, arm) for case, arms in ADAPTED_ORDER.items() for arm in arms}
     for row in records:
         key = row["case"], row["arm"]
         if key not in expected or key in seen:
@@ -543,7 +733,8 @@ def replay(folder):
             observed, reads = set(row["observed_locations"]), set(row["read_locations"])
         else:
             observed, reads = observed_locations(row["actions"])
-        computed = score(row["case"], row["final"], observed, reads)
+        grading = score_followup if row.get("format_version") == 2 else score
+        computed = grading(row["case"], row["final"], observed, reads)
         if computed != row["score"]:
             raise ValueError(f"Stored score differs from replay: {key}")
         rows.append(
@@ -596,6 +787,11 @@ def main():
     parser.add_argument(
         "--export", type=Path, help="write compact public-ID JSONL from private cells"
     )
+    parser.add_argument(
+        "--followup",
+        action="store_true",
+        help="run only the structured audio/gate follow-up",
+    )
     args = parser.parse_args()
     if args.replay:
         replay(args.out)
@@ -606,7 +802,12 @@ def main():
     if not all((args.source, args.index, args.zoekt)):
         parser.error("--source, --index and --zoekt are required for inference")
     guidance_files = []
-    for case in ("ingress", "thumbnail", "audio", "gate"):
+    cases = (
+        ("audio", "gate")
+        if args.followup
+        else ("ingress", "thumbnail", "audio", "gate")
+    )
+    for case in cases:
         row = (
             full_case(case)
             if case in ADAPTED_ORDER
@@ -622,7 +823,7 @@ def main():
         p: hashlib.sha256(p.read_bytes()).hexdigest() for p in guidance_files
     }
     args.out.mkdir(parents=True, exist_ok=True)
-    for case in ("ingress", "thumbnail", "audio", "gate"):
+    for case in cases:
         tree = (
             "uhd"
             if case in ("ingress", "gate")
@@ -662,16 +863,18 @@ def main():
                     prior.get("source_revision"),
                     prior.get("role_sha256"),
                     prior.get("skill_sha256"),
+                    prior.get("format_version", 1),
                 ) != (
                     case,
                     arm,
                     SOURCE_REVISIONS[tree],
                     guidance_hashes[role_path],
                     guidance_hashes[skill_path],
+                    2 if args.followup else 1,
                 ):
                     raise RuntimeError(f"Incompatible saved cell: {output}")
                 continue
-            record = run_cell(case, arm, root, index, output)
+            record = run_cell(case, arm, root, index, output, followup=args.followup)
             print(case, arm, record["status"], record["score"], flush=True)
             if record["status"] in ("mode_unverified", "infrastructure_error"):
                 raise RuntimeError(f"Stopped after {case}/{arm}: {record['status']}")

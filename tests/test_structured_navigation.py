@@ -11,8 +11,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evaluations/navigation"))
 
 from structured_local import (
+    FOLLOWUP_GUIDE,
     bounded_lines,
     export_public,
+    score_followup,
     replay,
     safe_file,
     score,
@@ -72,6 +74,108 @@ class StructuredTools(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             tool(self.root, {"action": "calculate", "a": 1, "op": "<<", "b": 100})
+
+    def test_followup_search_modes_and_recovery(self):
+        (self.root / "example.csv").write_text("private,100\ncompact,200\n")
+        literal = {
+            "action": "search",
+            "mode": "literal",
+            "pattern": "private|compact",
+            "path": ".",
+        }
+        first, _ = tool(self.root, literal, followup=True)
+        self.assertIn("Regex operators are ordinary", first)
+        self.assertNotIn("Files exist", first)
+        repeated, _ = tool(self.root, literal, followup=True, misses=1)
+        self.assertIn("Repeated miss", repeated)
+        self.assertIn(
+            "example.csv",
+            tool(self.root, {"action": "files", "pattern": "*"}, followup=True)[0],
+        )
+        regex = {
+            "action": "search",
+            "mode": "regex",
+            "pattern": "private|compact",
+            "path": ".",
+        }
+        terms = {
+            "action": "search",
+            "mode": "terms",
+            "terms": ["private", "compact"],
+            "path": ".",
+        }
+        for decision in (regex, terms):
+            output, _ = tool(self.root, decision, followup=True)
+            self.assertIn("example.csv:1: private,100", output)
+            self.assertIn("example.csv:2: compact,200", output)
+        with self.assertRaises(ValueError):
+            tool(
+                self.root,
+                {"action": "search", "mode": "regex", "pattern": "("},
+                followup=True,
+            )
+
+    def test_followup_read_cap_and_repeat_hint(self):
+        (self.root / "long.c").write_text("".join(f"line {n}\n" for n in range(1, 241)))
+        decision = {"action": "read", "path": "long.c", "start": 1, "count": 200}
+        result, _ = tool(self.root, decision, followup=True)
+        self.assertIn("long.c:100: line 100", result)
+        self.assertNotIn("long.c:101:", result)
+        self.assertIn("continue with start=101, count=100", result)
+        repeated, _ = tool(self.root, decision, followup=True, repeat_next=101)
+        self.assertIn("Repeated unchanged read", repeated)
+        self.assertIn("start=101", repeated)
+        self.assertNotIn("line 1", repeated)
+        (self.root / "wide.c").write_text(
+            "".join(f"{n} {'x'*180}\n" for n in range(1, 101))
+        )
+        wide, _ = tool(
+            self.root,
+            {"action": "read", "path": "wide.c", "start": 1, "count": 100},
+            followup=True,
+        )
+        shown = [
+            int(line.split(":", 2)[1])
+            for line in wide.splitlines()
+            if line.startswith("wide.c:")
+        ]
+        self.assertLess(len(shown), 100)
+        self.assertIn(f"continue with start={shown[-1]+1}, count=100", wide)
+        short, _ = tool(
+            self.root,
+            {"action": "read", "path": "owner.c", "start": 1, "count": 200},
+            followup=True,
+        )
+        self.assertIn("owner.c:2: other", short)
+        self.assertNotIn("continue with start=", short)
+        (self.root / "oversized.c").write_text("x" * 5000 + "\nnext\n")
+        oversized, _ = tool(
+            self.root,
+            {"action": "read", "path": "oversized.c", "start": 1, "count": 100},
+            followup=True,
+        )
+        self.assertIn(
+            "Source line 1 exceeds the 4 KB output budget and was omitted", oversized
+        )
+        self.assertIn("continue with start=2, count=100", oversized)
+
+    def test_followup_guide_examples_are_neutral(self):
+        self.assertNotIn("private", FOLLOWUP_GUIDE)
+        self.assertNotIn("compact", FOLLOWUP_GUIDE)
+        self.assertIn("alpha|beta", FOLLOWUP_GUIDE)
+
+    def test_followup_typed_score(self):
+        final = {
+            "action": "final",
+            "facts": [0, 1, 0, 1, 1, 0],
+            "explanation": "evidence",
+            "citations": ["runs.csv:1"],
+        }
+        result = score_followup("audio", final, {"runs.csv:1"}, {"runs.csv:1"})
+        self.assertEqual(result["facts"], 6)
+        self.assertTrue(result["citation_observed"])
+        final["facts"] = [0, 1, 0]
+        self.assertEqual(score_followup("audio", final, set(), set())["facts"], 0)
 
     def test_root_and_directory_search_scopes_both_backends(self):
         query = {"action": "search", "pattern": "Needle", "path": "."}
