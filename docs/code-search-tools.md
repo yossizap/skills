@@ -2,6 +2,12 @@
 
 These open-source CLIs are staged only for local, offline source navigation. No Sourcegraph server, account, upload, or enterprise component is required. The checked-in setup uses a private `.local/code-search-tools` directory. Set `CODE_SEARCH_STORE` to another private directory before `install` when the repository filesystem lacks space; the setup script links it from `.local`. The scripts do not modify system packages or the user's global npm/Go installation. [CodeGraph](../plugins/engineering-methods/skills/build-project-index/references/codegraph.md) is a separate optional graph workflow.
 
+## Install commands for the current user
+
+From the retained skills checkout run `sh install.sh --checkout "$PWD" --code-search install`. It uses the staging script below, installs CodeGraph 1.6.7 in an isolated conda-forge prefix when Conda is available and falls back to its checksum-verified [Linux x64 release](https://github.com/colbymchenry/codegraph/releases/tag/v1.6.7). Set `CONDA_EXE` and `CODEGRAPH_CHANNEL` for internal mirrors. The CodeGraph launcher disables telemetry. The Python and TypeScript SCIP indexers use their locked npm packages. The packages called `scip` on PyPI and conda-forge serve other purposes.
+
+Put `~/.local/bin` on PATH. Installation preserves existing commands there. The native `scip-clang` link is created only when the binary runs on the host. See the container instructions below for older hosts. For disconnected installation, retain the checkout, its private store and Node runtime, then run `sh install.sh --checkout "$PWD" --code-search offline`. Keep Conda prefixes at their original absolute paths. Stage search tools separately from repository indexes.
+
 ## Where each tool belongs
 
 Start with the [decision table](../plugins/engineering-methods/skills/build-project-index/SKILL.md#choose-the-smallest-useful-index). The agent can use whichever tool already covers the question. No server registration, universal indexing step or background watcher is required.

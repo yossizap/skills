@@ -156,6 +156,17 @@ class InstallationTests(unittest.TestCase):
         self.assertTrue(target.is_symlink())
         self.assertTrue(str(target.resolve()).startswith(str(checkout)))
 
+    def test_workstation_installs_and_refreshes_four_hosts(self):
+        env = dict(self.env, HOME=str(self.home))
+        for _ in range(2):
+            subprocess.run(['sh', str(ROOT / 'install.sh'), '--checkout', str(ROOT),
+                            '--workstation'], env=env, check=True, capture_output=True)
+        for host, guide in [('.codex', 'AGENTS.md'), ('.config/opencode', 'AGENTS.md'),
+                            ('.omp/agent', 'AGENTS.md'), ('.claude', 'CLAUDE.md')]:
+            folder = self.home / host
+            self.assertTrue((folder / 'skills/build-project-index/SKILL.md').is_file())
+            self.assertEqual((folder / guide).read_text().count('<!-- engineering-skills:routing -->'), 1)
+
     def test_bootstrap_offline_checkout(self):
         result = subprocess.run(['sh', str(ROOT / 'install.sh'), '--checkout', str(ROOT), '--host', 'omp', '--home', str(self.home), '--skill', 'modern-cpp'], env=self.env, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)

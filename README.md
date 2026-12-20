@@ -10,6 +10,17 @@ Engineering and research workflows for **Codex, OpenCode, Oh My Pi and Claude Co
 
 **149 skills in 31 topic bundles**, using the Trail of Bits marketplace layout. Skills are instructions and supporting resources; they do not automatically install compilers, applications, model providers or MCP servers.
 
+## Workstation setup
+
+From a retained checkout, use these independent commands to configure all four hosts or install optional search tools.
+
+```sh
+sh install.sh --checkout "$PWD" --workstation
+sh install.sh --checkout "$PWD" --code-search install
+```
+
+The first installs skills, profiles and managed routing. The second stages [local search tools](docs/code-search-tools.md) on Linux x86_64. Use `--code-search offline` to reuse staged files without downloads. Neither command starts a server or indexes your repositories.
+
 ## Find your task
 
 - [Qualify a release or run CPU benchmarks on GitHub](evaluations/ci/README.md).

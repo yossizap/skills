@@ -33,4 +33,13 @@ if [ -z "$checkout" ]; then
     checkout=$install_dir
 fi
 [ -f "$checkout/scripts/install.py" ] || { echo 'Checkout lacks scripts/install.py' >&2; exit 1; }
+case "${1:-}" in
+    --workstation)
+        [ "$#" -eq 1 ] || { echo '--workstation takes no other install options' >&2; exit 2; }
+        python3 "$checkout/scripts/install.py" --host all --profiles
+        exec python3 "$checkout/scripts/install-routing.py" --host all ;;
+    --code-search)
+        shift
+        exec bash "$checkout/scripts/install-code-search.sh" "$@" ;;
+esac
 exec python3 "$checkout/scripts/install.py" "$@"
