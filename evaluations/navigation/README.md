@@ -8,6 +8,7 @@ See [where guidance helped or hurt](implementation/LOCAL.md) for the separate se
 
 The [structured local navigation pilot](structured-local.md) and its [results](structured-local-results.md) compare typed rg and Zoekt searches on the pinned public cases.
 The [four-call follow-up](structured-local-followup.md) tests explicit search modes and typed fact answers on the audio and gate cases.
+The [measured evidence pilot](structured-local-evidence.md) injects pinned audio and gate observations before those same questions.
 
 ```sh
 cd evaluations/navigation

@@ -55,3 +55,10 @@ follow-up adds explicit literal, regex, and OR-term search modes, a typed final
 fact array, zero-hit recovery hints, and bounded read pagination. Its scored
 guide used task-overlapping examples; the current default uses neutral
 examples. Keep the two result sets separate.
+
+For [measured evidence trials](structured-local-evidence.md), add `--evidence`
+to `--followup` and use another new output directory. The runner calls the
+fixture-pinned `measure_claims.py` helper once per case, injects its unchanged
+ID-tagged trace before the question, and records trace, guide, and prompt
+hashes. The public export and replay commands are the same as above with that
+new directory and a distinct JSONL target.

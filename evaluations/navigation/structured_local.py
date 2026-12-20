@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Bounded, read-only structured navigation trials on a local llama.cpp endpoint."""
 import argparse
+import fnmatch
 import hashlib
 import json
 import re
@@ -81,6 +82,10 @@ If a search has no matches, inspect the hint and try one literal or list files; 
 Finish with final(facts=[six 0/1 integers in claim order],explanation="...",citations=["path:line",...]).
 Cite only observed source lines and separate unsupported claims. You have at most eight decisions
 including final. The eighth decision is forced to final. Source is read-only and offline."""
+EVIDENCE_GUIDE = FOLLOWUP_GUIDE.replace(
+    "Cite only observed source lines and separate unsupported claims.",
+    "Cite injected evidence IDs or observed source lines and separate unsupported claims.",
+)
 ARMS = ("role", "current", "index", "both")
 ORDER = {
     "ingress": ("role", "index", "both", "current"),
@@ -115,7 +120,10 @@ def safe_file(root, name):
     parts = Path(name).parts
     if any(p in (".", "..") for p in parts):
         raise ValueError("Invalid relative path")
-    path = root.joinpath(*parts).resolve(strict=True)
+    try:
+        path = root.joinpath(*parts).resolve(strict=True)
+    except (FileNotFoundError, NotADirectoryError) as exc:
+        raise ValueError("Unavailable text file in source tree") from exc
     if (
         root not in path.parents
         or not path.is_file()
@@ -130,7 +138,10 @@ def safe_scope(root, name):
         raise ValueError("Invalid search scope")
     if any(p == ".." for p in Path(name).parts):
         raise ValueError("Invalid search scope")
-    path = (root / name).resolve(strict=True)
+    try:
+        path = (root / name).resolve(strict=True)
+    except (FileNotFoundError, NotADirectoryError) as exc:
+        raise ValueError("Unavailable search scope in source tree") from exc
     if path != root and root not in path.parents:
         raise ValueError("Search scope leaves source tree")
     if not (path.is_file() or path.is_dir()):
@@ -261,7 +272,12 @@ def tool(root, decision, index=None, *, followup=False, misses=0, repeat_next=No
         names = sorted(
             p.relative_to(root).as_posix()
             for p in source_files(root)
-            if (followup and needle == "*") or needle in p.name.lower()
+            if (
+                followup
+                and any(ch in needle for ch in "*?[]")
+                and fnmatch.fnmatchcase(p.name.lower(), needle)
+            )
+            or needle in p.name.lower()
         )[:60]
         return bounded_lines(names) or "No files", False
     if kind == "search":
@@ -469,7 +485,31 @@ def score_followup(case, final, observed, reads):
     }
 
 
-def run_cell(case, arm, root, index, output, *, followup=False):
+def evidence_ids(text):
+    return set(re.findall(r"(?m)^([AE][0-9]+):", text))
+
+
+def score_evidence(case, final, observed, reads, ids):
+    result = score_followup(case, final, observed, reads)
+    citations = final.get("citations", [])
+    result["evidence_id_cited"] = isinstance(citations, list) and any(
+        isinstance(cite, str) and cite in ids for cite in citations
+    )
+    return result
+
+
+def grade_record(row, observed, reads):
+    version = row.get("format_version", 1)
+    if version == 3:
+        return score_evidence(
+            row["case"], row["final"], observed, reads, set(row["evidence_ids"])
+        )
+    if version == 2:
+        return score_followup(row["case"], row["final"], observed, reads)
+    return score(row["case"], row["final"], observed, reads)
+
+
+def run_cell(case, arm, root, index, output, *, followup=False, evidence=None):
     if case in ADAPTED_ORDER:
         row = full_case(case)
         role, skill = row["role"], row["skill"]
@@ -494,13 +534,33 @@ def run_cell(case, arm, root, index, output, *, followup=False):
         {"role": role, "skill": skill},
         "current" if arm in ("current", "both", "rg", "zoekt") else "role",
     )
+    guide = (
+        EVIDENCE_GUIDE
+        if evidence is not None
+        else FOLLOWUP_GUIDE if followup else GUIDE
+    )
     messages = [
         {
             "role": "system",
-            "content": guidance + "\n" + (FOLLOWUP_GUIDE if followup else GUIDE),
+            "content": guidance + "\n" + guide,
         },
-        {"role": "user", "content": task},
+        {
+            "role": "user",
+            "content": (
+                (
+                    "Independent measured observations (values and edges, not answer bits):\n"
+                    + evidence
+                    + "\nReconcile each final fact with a concrete observation and cite its evidence ID.\nQuestion:\n"
+                    + task
+                )
+                if evidence is not None
+                else task
+            ),
+        },
     ]
+    prompt_hash = hashlib.sha256(
+        json.dumps(messages, sort_keys=True, ensure_ascii=False).encode()
+    ).hexdigest()
     started = time.monotonic()
     usage = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
     actions = []
@@ -619,12 +679,24 @@ def run_cell(case, arm, root, index, output, *, followup=False):
         "actions": actions,
         "model_calls": model_calls,
         "score": (
-            score_followup(case, final, observed, reads)
-            if followup
-            else score(case, final, observed, reads)
+            score_evidence(case, final, observed, reads, evidence_ids(evidence))
+            if evidence is not None
+            else (
+                score_followup(case, final, observed, reads)
+                if followup
+                else score(case, final, observed, reads)
+            )
         ),
         "final": final,
-        "format_version": 2 if followup else 1,
+        "format_version": 3 if evidence is not None else 2 if followup else 1,
+        "prompt_sha256": prompt_hash,
+        "guide_sha256": hashlib.sha256(guide.encode()).hexdigest(),
+        "evidence_sha256": (
+            hashlib.sha256(evidence.encode()).hexdigest()
+            if evidence is not None
+            else None
+        ),
+        "evidence_ids": sorted(evidence_ids(evidence)) if evidence is not None else [],
         "source": str(root),
         "source_revision": SOURCE_REVISIONS[root.name],
         "skill_sha256": hashlib.sha256(
@@ -659,49 +731,59 @@ def export_public(folder, destination):
                 continue
             row = json.loads(path.read_text())
             observed, reads = observed_locations(row["actions"])
-            grading = score_followup if row.get("format_version") == 2 else score
-            if grading(case, row["final"], observed, reads) != row["score"]:
+            if grade_record(row, observed, reads) != row["score"]:
                 raise ValueError(f"Stored score differs from replay: {case}/{arm}")
             if any(
                 secret in json.dumps(row["final"]) for secret in ("/mnt/", "/home/")
             ):
                 raise ValueError(f"Private path in final: {case}/{arm}")
-            rows.append(
-                {
-                    "case": case,
-                    "arm": arm,
-                    "status": row["status"],
-                    "source_revision": row["source_revision"],
-                    "role_sha256": row["role_sha256"],
-                    "skill_sha256": row["skill_sha256"],
-                    "model": "Qwen3.5-9B-Q4_K_M",
-                    "format_version": row.get("format_version", 1),
-                    "mode_seen": row["mode_seen"],
-                    "seconds": row["seconds"],
-                    "usage": row["usage"],
-                    "model_calls": row.get(
-                        "model_calls",
-                        len(row["actions"]) + (row["status"] != "complete"),
-                    ),
-                    "actions": [
-                        {
-                            k: action.get(k)
-                            for k in (
-                                "action",
-                                "index_invoked",
-                                "index_success",
-                                "hit_count",
-                                "output_bytes",
-                            )
-                        }
-                        for action in row["actions"]
-                    ],
-                    "observed_locations": sorted(observed),
-                    "read_locations": sorted(reads),
-                    "final": row["final"],
-                    "score": row["score"],
-                }
-            )
+            exported = {
+                "case": case,
+                "arm": arm,
+                "status": row["status"],
+                "source_revision": row["source_revision"],
+                "role_sha256": row["role_sha256"],
+                "skill_sha256": row["skill_sha256"],
+                "model": "Qwen3.5-9B-Q4_K_M",
+                "format_version": row.get("format_version", 1),
+                "mode_seen": row["mode_seen"],
+                "seconds": row["seconds"],
+                "usage": row["usage"],
+                "model_calls": row.get(
+                    "model_calls",
+                    len(row["actions"]) + (row["status"] != "complete"),
+                ),
+                "actions": [
+                    {
+                        k: action.get(k)
+                        for k in (
+                            "action",
+                            "index_invoked",
+                            "index_success",
+                            "hit_count",
+                            "output_bytes",
+                        )
+                    }
+                    for action in row["actions"]
+                ],
+                "observed_locations": sorted(observed),
+                "read_locations": sorted(reads),
+                "final": row["final"],
+                "score": row["score"],
+            }
+            if row.get("format_version") == 3:
+                exported.update(
+                    {
+                        k: row[k]
+                        for k in (
+                            "prompt_sha256",
+                            "guide_sha256",
+                            "evidence_sha256",
+                            "evidence_ids",
+                        )
+                    }
+                )
+            rows.append(exported)
     destination.write_text(
         "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
     )
@@ -722,7 +804,7 @@ def replay(folder):
             for case, arm in sorted(expected)
             if (path := folder / f"{case}-{arm}.json").exists()
         ]
-    if records and all(row.get("format_version") == 2 for row in records):
+    if records and all(row.get("format_version") in (2, 3) for row in records):
         expected = {(case, arm) for case, arms in ADAPTED_ORDER.items() for arm in arms}
     for row in records:
         key = row["case"], row["arm"]
@@ -733,8 +815,7 @@ def replay(folder):
             observed, reads = set(row["observed_locations"]), set(row["read_locations"])
         else:
             observed, reads = observed_locations(row["actions"])
-        grading = score_followup if row.get("format_version") == 2 else score
-        computed = grading(row["case"], row["final"], observed, reads)
+        computed = grade_record(row, observed, reads)
         if computed != row["score"]:
             raise ValueError(f"Stored score differs from replay: {key}")
         rows.append(
@@ -746,6 +827,7 @@ def replay(folder):
                 "total": len(computed["fact_matches"]),
                 "owner_read": computed["owner_read"],
                 "citation_observed": computed["citation_observed"],
+                "evidence_id_cited": computed.get("evidence_id_cited"),
                 "tool_calls": sum(a["action"] != "final" for a in row["actions"]),
                 "model_calls": row.get(
                     "model_calls", len(row["actions"]) + (row["status"] != "complete")
@@ -792,6 +874,11 @@ def main():
         action="store_true",
         help="run only the structured audio/gate follow-up",
     )
+    parser.add_argument(
+        "--evidence",
+        action="store_true",
+        help="inject independently measured traces in follow-up cells",
+    )
     args = parser.parse_args()
     if args.replay:
         replay(args.out)
@@ -799,6 +886,8 @@ def main():
     if args.export:
         export_public(args.out, args.export)
         return
+    if args.evidence and not args.followup:
+        parser.error("--evidence requires --followup")
     if not all((args.source, args.index, args.zoekt)):
         parser.error("--source, --index and --zoekt are required for inference")
     guidance_files = []
@@ -807,6 +896,15 @@ def main():
         if args.followup
         else ("ingress", "thumbnail", "audio", "gate")
     )
+    measured = {}
+    if args.evidence:
+        from measure_claims import measure
+
+        for case in cases:
+            value = measure(case, args.source)
+            if not isinstance(value, str) or not evidence_ids(value):
+                raise RuntimeError(f"No measured evidence IDs for {case}")
+            measured[case] = value
     for case in cases:
         row = (
             full_case(case)
@@ -870,11 +968,28 @@ def main():
                     SOURCE_REVISIONS[tree],
                     guidance_hashes[role_path],
                     guidance_hashes[skill_path],
-                    2 if args.followup else 1,
+                    3 if args.evidence else 2 if args.followup else 1,
                 ):
                     raise RuntimeError(f"Incompatible saved cell: {output}")
+                if args.evidence and (
+                    prior.get("evidence_sha256")
+                    != hashlib.sha256(measured[case].encode()).hexdigest()
+                    or prior.get("guide_sha256")
+                    != hashlib.sha256(EVIDENCE_GUIDE.encode()).hexdigest()
+                ):
+                    raise RuntimeError(
+                        f"Incompatible saved evidence or guide: {output}"
+                    )
                 continue
-            record = run_cell(case, arm, root, index, output, followup=args.followup)
+            record = run_cell(
+                case,
+                arm,
+                root,
+                index,
+                output,
+                followup=args.followup,
+                evidence=measured.get(case),
+            )
             print(case, arm, record["status"], record["score"], flush=True)
             if record["status"] in ("mode_unverified", "infrastructure_error"):
                 raise RuntimeError(f"Stopped after {case}/{arm}: {record['status']}")

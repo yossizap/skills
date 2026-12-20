@@ -6,14 +6,19 @@ import json
 import contextlib
 import io
 import sys
+import hashlib
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evaluations/navigation"))
 
 from structured_local import (
+    EVIDENCE_GUIDE,
     FOLLOWUP_GUIDE,
     bounded_lines,
+    evidence_ids,
     export_public,
+    score_evidence,
     score_followup,
     replay,
     safe_file,
@@ -22,6 +27,7 @@ from structured_local import (
     search_zoekt,
     tool,
 )
+import structured_local
 
 
 class StructuredTools(unittest.TestCase):
@@ -33,6 +39,7 @@ class StructuredTools(unittest.TestCase):
         (self.root / "control.c").write_text("form\ffeed\ntrue second line\n")
         (self.root / "module").mkdir()
         (self.root / "module/inside.c").write_text("Needle inside\n")
+        (self.root / "module/axi_packet_gate.v").write_text("gate\n")
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -91,6 +98,10 @@ class StructuredTools(unittest.TestCase):
         self.assertIn(
             "example.csv",
             tool(self.root, {"action": "files", "pattern": "*"}, followup=True)[0],
+        )
+        self.assertIn(
+            "module/axi_packet_gate.v",
+            tool(self.root, {"action": "files", "pattern": "*AXI*"}, followup=True)[0],
         )
         regex = {
             "action": "search",
@@ -177,6 +188,54 @@ class StructuredTools(unittest.TestCase):
         final["facts"] = [0, 1, 0]
         self.assertEqual(score_followup("audio", final, set(), set())["facts"], 0)
 
+    def test_evidence_ids_and_injection_replay(self):
+        evidence = "A1: measured value 100\nA2: measured edge 200\n"
+        self.assertEqual(evidence_ids(evidence), {"A1", "A2"})
+        self.assertIn("Cite injected evidence IDs", EVIDENCE_GUIDE)
+        self.assertNotIn("Cite only observed source lines", EVIDENCE_GUIDE)
+        final = {
+            "action": "final",
+            "facts": [0, 1, 0, 1, 1, 0],
+            "explanation": "A1 gives 100; A2 gives 200",
+            "citations": ["A1", "A2"],
+        }
+        checked = score_evidence("audio", final, set(), set(), evidence_ids(evidence))
+        self.assertTrue(checked["evidence_id_cited"])
+        source = self.root / "audio"
+        source.mkdir()
+        output = self.root / "audio-rg.json"
+        calls = []
+
+        def fake_generate(messages, schema):
+            calls.append(messages)
+            return (
+                final,
+                {"prompt_tokens": 5, "completion_tokens": 5, "total_tokens": 10},
+                True,
+                "stop",
+            )
+
+        with mock.patch.object(structured_local, "generate", fake_generate):
+            row = structured_local.run_cell(
+                "audio", "rg", source, None, output, followup=True, evidence=evidence
+            )
+        user_prompt = calls[0][1]["content"]
+        self.assertLess(user_prompt.index("A1:"), user_prompt.index("Question:"))
+        self.assertEqual(row["format_version"], 3)
+        self.assertEqual(
+            row["evidence_sha256"], hashlib.sha256(evidence.encode()).hexdigest()
+        )
+        self.assertEqual(
+            row["guide_sha256"], hashlib.sha256(EVIDENCE_GUIDE.encode()).hexdigest()
+        )
+        export = self.root / "evidence.jsonl"
+        export_public(self.root, export)
+        with contextlib.redirect_stdout(io.StringIO()) as replayed:
+            replay(export)
+        self.assertEqual(
+            json.loads(replayed.getvalue())["rows"][0]["evidence_id_cited"], True
+        )
+
     def test_root_and_directory_search_scopes_both_backends(self):
         query = {"action": "search", "pattern": "Needle", "path": "."}
         output, _ = tool(self.root, query)
@@ -206,6 +265,9 @@ class StructuredTools(unittest.TestCase):
         (self.root / "link.c").symlink_to("/etc/passwd")
         with self.assertRaises(ValueError):
             safe_file(self.root, "link.c")
+        with self.assertRaises(ValueError) as missing:
+            tool(self.root, {"action": "read", "path": "missing.c"})
+        self.assertNotIn(str(self.root), str(missing.exception))
 
     def test_budget_keeps_only_whole_lines(self):
         self.assertEqual(
