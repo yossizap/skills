@@ -311,7 +311,7 @@ def run_cell(
 def public_record(row):
     if any(secret in json.dumps(row["final"]) for secret in ("/mnt/", "/home/")):
         raise ValueError("Private path in final answer")
-    return {
+    public = {
         k: row[k]
         for k in (
             "case",
@@ -334,26 +334,26 @@ def public_record(row):
             "role_sha256",
             "skill_sha256",
         )
-    } | {
-        "actions": [
-            {
-                k: a.get(k)
-                for k in (
-                    "action",
-                    "success",
-                    "index_invoked",
-                    "index_attempted",
-                    "index_success",
-                    "verify_invoked",
-                    "verify_success",
-                    "verify_output_sha256",
-                    "hit_count",
-                    "output_bytes",
-                )
-            }
-            for a in row["actions"]
-        ]
     }
+    public["actions"] = [
+        {
+            k: a.get(k)
+            for k in (
+                "action",
+                "success",
+                "index_invoked",
+                "index_attempted",
+                "index_success",
+                "verify_invoked",
+                "verify_success",
+                "verify_output_sha256",
+                "hit_count",
+                "output_bytes",
+            )
+        }
+        for a in row["actions"]
+    ]
+    return public
 
 
 def replay(path, require_complete=False):

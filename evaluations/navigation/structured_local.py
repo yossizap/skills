@@ -259,7 +259,9 @@ def search_zoekt(
         if not match:
             continue
         name, number, _ = match.groups()
-        name = name.removeprefix(str(root) + "/")
+        prefix = str(root) + "/"
+        if name.startswith(prefix):
+            name = name[len(prefix) :]
         if (
             scope
             and scope != "."
@@ -751,7 +753,7 @@ def observed_locations(actions):
 def export_public(folder, destination):
     """Export answer and line locations without raw tool output or private paths."""
     rows = []
-    for case, arms in (ORDER | ADAPTED_ORDER).items():
+    for case, arms in {**ORDER, **ADAPTED_ORDER}.items():
         for arm in arms:
             path = folder / f"{case}-{arm}.json"
             if not path.exists():
@@ -819,7 +821,7 @@ def export_public(folder, destination):
 def replay(folder):
     """Recompute score from private cells or exported line-location records."""
     expected = {
-        (case, arm) for case, arms in (ORDER | ADAPTED_ORDER).items() for arm in arms
+        (case, arm) for case, arms in {**ORDER, **ADAPTED_ORDER}.items() for arm in arms
     }
     seen = set()
     rows = []
