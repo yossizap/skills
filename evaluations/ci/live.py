@@ -112,6 +112,21 @@ def reverse_options(q, key):
     return f"{stem} A: {second} B: {first}", {"A": "B", "B": "A"}[key]
 
 
+def engineering_cases():
+    result = {}
+    path = Path(__file__).with_name("engineering.tsv")
+    for line in path.read_text().splitlines():
+        skill, *fields = line.split("\t")
+        if len(fields) != 6 or skill in result or not (ROOT / "skills" / skill / "SKILL.md").is_file():
+            raise ValueError(f"Invalid engineering fixture: {skill}")
+        items = list(zip(fields[::2], fields[1::2]))
+        for question, key in items:
+            if key not in ("A", "B") or reverse_options(*reverse_options(question, key)) != (question, key):
+                raise ValueError(skill)
+        result[skill] = ("builder", skill, items)
+    return result
+
+
 def ask(engine, prompt):
     if engine == "cpu":
         body = dict(
@@ -164,7 +179,7 @@ def ask(engine, prompt):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--engine", choices=["cpu", "codex", "copilot"], default="cpu")
-    p.add_argument("--suite", choices=["all", *CASES], default="all")
+    p.add_argument("--suite", choices=["all", "engineering", *CASES], default="all")
     p.add_argument(
         "--scope", choices=["smoke", "standard", "extended"], default="smoke"
     )
@@ -181,8 +196,8 @@ def main():
     n = {"smoke": 1, "standard": 2, "extended": 3}[args.scope]
     cases = [
         (name, i, role, skill, q, key)
-        for name, (role, skill, items) in CASES.items()
-        if args.suite in ("all", name)
+        for name, (role, skill, items) in (engineering_cases() if args.suite == "engineering" else CASES).items()
+        if args.suite in ("all", "engineering", name)
         for i, (q, key) in enumerate(items[:n])
     ]
     count = len(cases) * len(arms) * args.repetitions

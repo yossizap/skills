@@ -1,5 +1,9 @@
 # Release notes
 
+## Unreleased
+
+- Add runnable API teaching and acceptance procedure skills. Include offline evidence, recovery, visualization and discovery exercises.
+
 ## v0.3.0
 
 - Qualify the public installer and offline consumers on version tags. Run optional [CPU benchmarks](evaluations/ci/README.md) from GitHub Actions.

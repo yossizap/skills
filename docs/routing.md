@@ -40,6 +40,8 @@ The [short host instructions](../profiles/shared/routing.md) cover frequent coll
 | Review a GitLab MR | review-software-change | glab for the MR revision, discussions, CI evidence and inline drafts |
 | Derive review guidance from past MRs or PRs | derive-review-guidelines | Use the corresponding forge CLI or offline exports only when building or refreshing guidance. |
 | Change review | review-software-change | Relevant contract/caller evidence; a targeted static scan when requested or justified |
+| Factory acceptance procedures, qualification matrices and reports | maintain-acceptance-tests | verify-software-change for regression selection; operate-hardware-lab for equipment |
+| Runnable SDK examples and walkthroughs | author-api-examples | jupyter-notebook for one notebook; maintain-technical-docs for reference prose |
 | Regression verification | verify-software-change | Property tests, mutation testing, fuzzing or formal checks when they address a real gap |
 | Domain-wide invariants | property-based-testing | A meaningful generator/oracle, not just random inputs |
 | Coverage-guided fuzzing | harness-writing, then the selected fuzzer | coverage-analysis, fuzzing-dictionary or fuzzing-obstacles for the observed bottleneck |

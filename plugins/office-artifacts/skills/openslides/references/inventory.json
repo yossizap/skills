@@ -4,16 +4,16 @@
     "source": "https://openslides.dev/studio/llms.txt",
     "retrieved": "2026-12-10",
     "publisher_sha256": "fe56e57136341f1fa71dd762fd34628e1fe0c15d25376424b56a2b82e4c0ad4c",
-    "sha256": "6f50bad34126fecbc2c89b6b17724819161646056443c47f1de68e44fec7a854",
-    "adaptation": "Unstaged relative links resolved to publisher URLs."
+    "sha256": "e6d4a09ae3af307ecefba96537edb66e9b1763aefd7796c4e1557c0462c678b5",
+    "adaptation": "Unstaged relative links resolved to publisher URLs. Trimmed the component index and revised motion descriptions."
   },
   {
     "file": "llms/dialect.md",
     "source": "https://openslides.dev/studio/llms/dialect.md",
     "retrieved": "2026-12-10",
     "publisher_sha256": "d1ac3868d67dac3f8f382e088ce39dd1a897ae35b7172d35ce67b4e1da47f6b7",
-    "sha256": "d1ac3868d67dac3f8f382e088ce39dd1a897ae35b7172d35ce67b4e1da47f6b7",
-    "adaptation": "Unstaged relative links resolved to publisher URLs."
+    "sha256": "04e25783fe2360d4038fd1330c41be19de834c151daeee0e214b4cc24874d6bd",
+    "adaptation": "Unstaged relative links resolved to publisher URLs. Renamed the custom component in the example."
   },
   {
     "file": "llms/ops.md",

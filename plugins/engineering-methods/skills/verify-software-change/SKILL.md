@@ -65,3 +65,7 @@ mismatch is explained. Compare the tested runtime, served build, layout and mode
 with the user's path. State separately whether code was changed, built, hosted,
 and exercised on that hosted instance. A single prepared browser path supports
 only that path; screenshots and alternate controls do not prove the gesture.
+
+## Published examples and artifacts
+
+Run the published command outside the checkout against the installed build. Reopen output with an independent reader. Pin fixture origin, redistribution rights, version, digest and how expected values were obtained. Test invalid input, interrupted publication, prior output and rerun. For large files state byte budget and offsets at head, interior and tail. Sampling cannot prove completeness. Report missing required cases even when every collected test passed.

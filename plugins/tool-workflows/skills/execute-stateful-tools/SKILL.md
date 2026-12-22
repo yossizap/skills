@@ -44,3 +44,7 @@ leaves 2 unmet even if `allow_partial` permitted execution. Service receipts can
 verify consistency; they do not certify interpretation or human approval.
 
 If the task also requires choosing an interface, consult the [shared interface guide](../mcp-builder/reference/interface-choice.md). Skip this decision when the interface is already fixed.
+
+## Partial completion drill
+
+Drop the reply after group A commits and before B starts. Reconnect and query the durable operation ID. Compare current and reopened group states. Never replay A merely because the transport failed. Resume B only with verified scope, current revision and supported resume semantics. A historical report may be read-only. If state cannot be reconciled, report unknown and stop mutations.

@@ -1,4 +1,4 @@
-"""Offline MCP stdio probe checks; the live SDK fixture is exercised separately."""
+"""Offline MCP stdio probe checks; SDK restart check runs when installed."""
 import asyncio
 import importlib.util
 import pathlib
@@ -89,6 +89,19 @@ class ProbeTests(unittest.TestCase):
             probe.validate_echo_calls([{**valid, "content": [{"type": "text", "text": "wrong"}]}, invalid])
         with self.assertRaisesRegex(ValueError, "validation error"):
             probe.validate_echo_calls([valid, {**invalid, "timed_out": True}])
+
+
+    def test_stdio_restart_after_commit(self):
+        import importlib.util
+        import subprocess
+        import sys
+        if importlib.util.find_spec("mcp") is None:
+            self.skipTest("optional MCP SDK not installed")
+        fixture = pathlib.Path(__file__).resolve().parents[1] / "skills/mcp-builder/examples/recovery.py"
+        result = subprocess.run([sys.executable, str(fixture)], capture_output=True, text=True, timeout=50)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Reply unavailable: McpError", result.stdout)
+        self.assertIn("Recovered A, completed B once", result.stdout)
 
 
 if __name__ == "__main__":

@@ -30,3 +30,9 @@ For long jobs, remote clients, shared hardware or offline distribution, use [ope
 Run discovery, a real bounded call, an invalid input and a meaningful failure case. The [evaluation guide](reference/evaluation.md) covers the [stdio probe](scripts/probe_stdio.py), [echo fixture](examples/echo_server.py), conformance checks and matched comparisons. Report separately what the protocol, host and domain checks established. Adding a server does not connect an external account or authorize unrelated actions.
 
 For wire compatibility or host acceptance, use the [protocol and test recipes](reference/protocol.md).
+
+## Cross-interface contracts
+
+For products with several public interfaces, map each workflow to supported SDK calls, CLI commands and tool schemas. Mark intentional gaps. Drive a common input and an invalid one through installed adapters and compare effective scope, domain result and persisted artifacts. A matching tool list proves discovery only.
+
+Run `python3 examples/recovery.py` from this skill with MCP Python SDK 1.23.3 and assertions enabled. The [stdio drill](examples/recovery.py) kills a disposable child after committing A, restarts against temporary SQLite state, rejects stale B and exercises duplicate suppression. The database row is the entire effect. It does not make an external device action atomic.

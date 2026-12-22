@@ -39,3 +39,7 @@ Verify the smallest observable contract and its failure behavior, then the
 owning integration gate. Use the repository's test policy to determine scope.
 Explain the new behavior, compatibility decision, checks run, and any unavailable
 evidence. A compile or schema pass does not establish live execution.
+
+## Publication boundary
+
+Trace a stable operation ID across public interfaces, persisted schema and readers. Define what remains readable after interruption. Where atomic replacement is promised, validate staged data on the destination filesystem before replacement. For multiple files publish a versioned manifest last and test readers against a failed intermediate write.

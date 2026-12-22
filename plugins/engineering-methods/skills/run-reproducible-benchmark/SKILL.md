@@ -50,3 +50,7 @@ when the operational gain is unsupported.
 Report all outcomes, including invalid/noisy and failed samples, correctness,
 coverage, distributions, and remaining limits. Evidence-bundle integrity and
 descriptive statistics are separate from application qualification or promotion.
+
+## Publish a replayable comparison
+
+Save the planned case matrix, revision, model identity, inference settings, raw replies and grader version. Keep one record per model, condition, case and repetition. Regrade offline into JSON and Markdown from the same paired records. Show counts by model, skill and defined difficulty, including gains, losses, invalid replies, blocked runs and missing cells. Include observed tokens, elapsed time and cost only with a known basis. Compare historical runs only when workload and scoring agree. For partial results report the matched denominator beside the plan. If exporting an interactive plot, keep the exact table and test the detached HTML offline.

@@ -108,3 +108,7 @@ No required environment variables.
 - `references/tutorial-patterns.md`: tutorial structure and teaching flow.
 - `references/notebook-structure.md`: notebook JSON shape and safe editing rules.
 - `references/quality-checklist.md`: final validation checklist.
+
+## Engineering lessons
+
+Choose a guided demo, a fault investigation or a retained-data comparison. Label synthetic inputs and opt in to expensive branches. Ask for a prediction before the public call. Compare an exact row with an independent expectation, then change one parameter and explain the difference. Reject a reversed ramp even if its extrema match. Check the last expected sample and count even when all paired rows agree. Execute fresh, interrupt after setup, repeat setup twice and clean up. Verify the original temporary directory and working directory are usable again.

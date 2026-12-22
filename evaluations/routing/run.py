@@ -56,6 +56,19 @@ def cases(challenge=False):
     return rows
 
 
+def engineering_cases():
+    names = {x["name"] for x in json.loads((ROOT / "skills-manifest.json").read_text())["skills"]}
+    rows = []
+    for line in (HERE / "engineering-changes.tsv").read_text().splitlines():
+        label, prompt = line.split("\t")
+        if label not in names | {"NONE"} or not prompt.strip():
+            raise ValueError(f"Invalid engineering route: {line}")
+        rows.append((f"eng{len(rows)+1:02}", "engineering-changes", label, prompt))
+    if len({row[3] for row in rows}) != len(rows):
+        raise ValueError("Duplicate engineering prompt")
+    return rows
+
+
 def repeated_ids(rows):
     primary = {r[3].casefold() for r in cases()}
     return {r[0] for r in rows if r[0].startswith("c") and r[3].casefold() in primary}

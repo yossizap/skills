@@ -59,3 +59,7 @@ in retained specifications and generated mirrors. Structural lint cannot prove
 factual accuracy or teaching quality. Inspect the rendered output when layout
 matters, using the available format-specific skill for DOCX, PDF, slides, or
 other specialized artifacts.
+
+## Generate the right table
+
+Generate API reference from public declarations, case catalogs from parameterized collection and results from run records. Join approved requirement IDs to cases starting from the requirements, retaining empty matches. A renamed test needs a reviewed mapping, not a new requirement. Regenerate in a clean directory and diff. Exercise a removed parameter, a skipped case and a stale output separately.

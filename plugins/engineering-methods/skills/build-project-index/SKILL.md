@@ -47,3 +47,9 @@ Use SCIP definitions/references to nominate a call, implementation, type, or imp
 ## Answer with bounded evidence
 
 Give the query and index revision, the smallest file:line path from entry point to owner, the verified relationship, and the missing edge or coverage limit. If an index is stale or a language is unindexed, say so and fall back to a scoped source search. Stop when current source and a discriminating consumer or domain check support the requested answer.
+
+## Guide retrieval freshness
+
+Test a guide rename, deletion and body replacement. Query old and new terms and compare against working-tree text and scoped authority. SQLite FTS5 external-content queries can return a current body for obsolete indexed tokens. Synchronize writes, rebuild after initial population and test both hits and misses before trusting ranking.
+
+Run `python3 scripts/guide_trial.py` with SQLite FTS5. The [controlled trial](scripts/guide_trial.py) compares direct token scanning with ranked retrieval before and after edits, deletion and rebuild. An archived guide repeats the query term. Check the current owner separately from rank. The join hides deleted rows, not stale matches on surviving IDs. This small fixture cannot establish speed or usefulness on unseen repositories.

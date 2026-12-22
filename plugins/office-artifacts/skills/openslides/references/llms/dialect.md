@@ -6,7 +6,7 @@ is ordinary React, in a shape the editor understands.
 ```tsx
 import { Slide, Text, Shape, Image, Group } from '@openslides/deck';
 import { BarChart, Kpi } from '@openslides/components';
-import { Orbit } from '../components/Orbit'; // the user's own component
+import { Spinner } from '../components/Spinner'; // the user's own component
 
 export default function Q2Revenue() {
   return (
@@ -22,7 +22,7 @@ export default function Q2Revenue() {
                 data={[{ q: 'Q1', v: 139.8 }, { q: 'Q2', v: 184.6 }]} x-key="q" y-key="v" />
       <Shape id="rule" shape="rect" x={128} y={340} w={1664} h={6} fill="text"
              effects={[{ preset: 'wipe-right', delay: 900 }]} />
-      <Orbit id="orbit" x={1500} y={80} w={320} h={320} speed={2} />
+      <Spinner id="spinner" x={1500} y={80} w={320} h={320} speed={2} />
     </Slide>
   );
 }

@@ -25,6 +25,8 @@ Use these skills for project navigation, change planning, review, verification o
 | [build-project-index](skills/build-project-index/SKILL.md) | Build and refresh local source and symbol indexes for repeated cross-file navigation, with freshness and relationship checks. |
 | [review-software-change](skills/review-software-change/SKILL.md) | Review a diff, commit, patch, or pull request for concrete defects, regressions, contract breaks, missing evidence, and unsupported claims. |
 | [verify-software-change](skills/verify-software-change/SKILL.md) | Select and run proportionate regression checks for a software change, diagnose test-environment errors, and state exactly what the resulting evidence establishes. |
+| [maintain-acceptance-tests](skills/maintain-acceptance-tests/SKILL.md) | Maintain acceptance procedures, qualification matrices and evidence reports. |
+| [author-api-examples](skills/author-api-examples/SKILL.md) | Teach public APIs with tested examples and recovery. |
 | [run-reproducible-benchmark](skills/run-reproducible-benchmark/SKILL.md) | Design, run, review, or optimize a reproducible software or embedded workload benchmark, including correctness, matched A/B comparisons, agent evaluations, end-to-end cost, tails, energy, and honest target claims. |
 | [modern-cpp](skills/modern-cpp/SKILL.md) | Choose C++ ownership, lifetime and interface idioms when designing or deliberately modernizing code within its supported standard and ABI. |
 | [modern-python](skills/modern-python/SKILL.md) | Configure Python packaging, linting, type checks and standalone-script dependencies while preserving the project runtime and existing tools. |

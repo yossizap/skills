@@ -517,6 +517,18 @@
       "origin": "Custom personal workflow, generalized for reusable engineering tasks"
     },
     {
+      "name": "maintain-acceptance-tests",
+      "plugin": "engineering-methods",
+      "path": "plugins/engineering-methods/skills/maintain-acceptance-tests",
+      "origin": "Original reusable engineering workflow"
+    },
+    {
+      "name": "author-api-examples",
+      "plugin": "engineering-methods",
+      "path": "plugins/engineering-methods/skills/author-api-examples",
+      "origin": "Original reusable engineering workflow"
+    },
+    {
       "name": "run-reproducible-benchmark",
       "plugin": "engineering-methods",
       "path": "plugins/engineering-methods/skills/run-reproducible-benchmark",

@@ -42,3 +42,7 @@ Report the physical action, actual artifact/device, checks and observations,
 unavailable evidence, and final state. Use matched useful-work experiments for
 performance/power claims rather than interpreting a single bench observation
 as qualification.
+
+## Bounded feedback between attempts
+
+Rehearse with a fake instrument. Set safe bounds, maximum attempts, deadline, settling time and observation window before starting. Match each reading to confirmed stimulus delivery and a fresh acquisition. Inject stale data and a lost delivery reply. Neither permits adjustment. Stop on uncertain state, follow the approved safe recovery procedure and record restoration readback. Preserve every attempt. A simulation does not qualify equipment.

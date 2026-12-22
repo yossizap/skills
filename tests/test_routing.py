@@ -90,3 +90,61 @@ class RoutingTests(unittest.TestCase):
             path.write_text("<!-- engineering-skills:routing -->\n")
             self.assertNotEqual(subprocess.run(cmd, capture_output=True).returncode, 0)
             self.assertFalse((Path(tmp) / ".omp/agent/AGENTS.md").exists())
+
+
+class EngineeringRoutingTests(unittest.TestCase):
+    def test_engineering_routes_cover_changed_skills(self):
+        rows = selection.engineering_cases()
+        assert len(rows) == 16
+        assert {r[2] for r in rows} == {
+            "author-api-examples",
+            "maintain-acceptance-tests",
+            "jupyter-notebook",
+            "build-project-index",
+            "evolve-software-contracts",
+            "organize-agent-ready-repository",
+            "verify-software-change",
+            "create-agent-skill",
+            "maintain-technical-docs",
+            "review-measurement-view",
+            "execute-stateful-tools",
+            "mcp-builder",
+            "operate-hardware-lab",
+            "create-viz",
+            "NONE",
+        }
+
+    def test_catalog_regrade_distinguishes_incomplete_and_invalid(self):
+        from unittest.mock import patch
+
+        spec = importlib.util.spec_from_file_location(
+            "catalog_pair", ROOT / "evaluations/routing/catalog_pair.py"
+        )
+        module = importlib.util.module_from_spec(spec)
+        with patch.dict(sys.modules, {"run": selection}):
+            spec.loader.exec_module(module)
+        grade = module.grade
+
+        rows = [
+            ("eng01", "engineering", "maintain-acceptance-tests", "FAT report"),
+            ("eng02", "engineering", "NONE", "Simple question"),
+        ]
+        saved = [
+            {
+                "arm": "before",
+                "ids": ["eng01"],
+                "state": "completed",
+                "reply": "1. NONE",
+            },
+            {"arm": "before", "ids": ["eng02"], "state": "failed"},
+            {
+                "arm": "after",
+                "ids": ["eng01"],
+                "state": "completed",
+                "reply": "invalid",
+            },
+        ]
+        assert [row[-2:] for row in grade(rows, saved)] == [
+            ["NONE", "INVALID"],
+            ["FAILED", "MISSING"],
+        ]

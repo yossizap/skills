@@ -21,3 +21,7 @@ For experiments, check independent replication, matched baselines, warm-up, cloc
 Review plot axes, logarithmic scales, uncertainty, sample/run counts and excluded populations. Distinguish measured, simulated, estimated and documentation-derived values. A supported observation may not support a causal or cross-platform claim.
 
 Use [analysis review checks](references/analysis-review.md) where a query, graph or benchmark conclusion is ambiguous. Fix or report material errors and qualify conclusions; do not require a long audit report for a simple calculation. Existing statistical-analysis and artifact-review workflows supply deeper methods when the task needs them.
+
+## Audit a comparison table
+
+Rejoin the planned matrix to raw records by model, condition, case and repeat. Reject duplicates and mismatched answer keys. Recompute gains and losses from the same complete pairs; check that their difference matches the change in passes. Keep missing and blocked observations separate from invalid answers. Verify denominators at every aggregation level and inspect at least one regression against the source. Report unknown usage as unavailable. A replay establishes scoring consistency; only fresh observations measure current behavior.

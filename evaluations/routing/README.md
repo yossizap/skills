@@ -30,3 +30,15 @@ python3 evaluations/routing/report.py evaluations/routing/results/challenge.tsv 
 ```
 
 The challenge uses three pairs of 16, six live calls. Each report command reads existing data offline. [Results and limitations](results/README.md) describe the recorded runs.
+
+## Regrade a catalog change
+
+Use the full standard and independent challenge fixture, excluding the recorded duplicate, plus `engineering-changes.tsv` for changed skills and near misses. Compare an explicit baseline commit with the current working tree; this tests the visible descriptions and shared routing under a common prompt, not host discovery or downstream work. Use a fresh output directory and an isolated OpenCode configuration without installed guidance or enabled tools for attribution-grade runs. Local endpoint mode injects only the captured catalog and prompt.
+
+```sh
+python3 evaluations/routing/catalog_pair.py /tmp/route-qwen --base HEAD --model qwen9 --endpoint http://127.0.0.1:18473/v1
+python3 evaluations/routing/catalog_pair.py /tmp/route-luna --base HEAD --model 'openai/gpt-6-luna#low'
+python3 evaluations/routing/catalog_pair.py /tmp/route-qwen --replay
+```
+
+The replay uses the saved plan and responses without a model. Inspect `scores.tsv`: `MISSING`, `INVALID`, `FAILED` and `BLOCKED` never count as correct answers. Live generation may vary despite matching prompts and order. The browser integration regression is opt-in with `SKILLS_TEST_BROWSER=1`; it requires Plotly, Node, Playwright and Chrome.

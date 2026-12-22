@@ -1,0 +1,14 @@
+{
+  "scope": ["R1", "build1", "device"],
+  "cases": [
+    ["A", "Record channel A for one second", 10],
+    ["B", "Record channel B for one second", 10],
+    ["C", "Record channel C for one second", 10]
+  ],
+  "attempts": [
+    ["t1", ["R1", "build1", "device"], "A", 10],
+    ["t2", ["R1", "build1", "device"], "B", null],
+    ["t3", ["R1", "build1", "device"], "B", 9],
+    ["t4", ["R1", "build2", "device"], "B", 10]
+  ]
+}

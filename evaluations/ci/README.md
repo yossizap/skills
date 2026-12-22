@@ -170,3 +170,18 @@ The handoff table separates maintenance on a passing project from attempts
 to recover a failed creation. An empty initial file listing and a truncated
 first action are separate diagnostics. A creator can run out of output
 tokens before the harness executes its first script.
+
+## Changed engineering skills
+
+The optional `engineering` suite adds three decisions for each of 14 skills without changing the archived five-suite smoke denominator. With a local llama.cpp server listening on loopback port 18475, use a fresh path:
+
+```sh
+python3 evaluations/ci/live.py --suite engineering --engine cpu --scope extended --condition pair --repetitions 2 --budget 168 --output engineering.jsonl
+python3 evaluations/ci/regrade_engineering.py engineering.jsonl
+```
+
+Each skill has a direct question, a failure case and a boundary case. The second repetition reverses the options. Replay rejects missing or duplicated decisions and disagreements with the maintained keys. Correct in both orders is a stricter metric than raw accuracy. These decisions measure recognition under forced exposure. Use the installed-package, restart, artifact and browser checks to test execution. This optional suite is separate from the frozen engineering-v1 matrix.
+
+### Compare saved models
+
+Run `python3 evaluations/ci/decision_report.py luna.jsonl qwen.jsonl --out comparison` with one named model per file. Add `--partial` to show incomplete coverage or `--plot` for a standalone Plotly HTML figure. The standard-library path writes deterministic `report.md` and `report.json` in a new directory, with input and fixture hashes in JSON. Levels 0, 1 and 2 are the fixture's direct, failure and boundary questions, not calibrated difficulty estimates. Retain historical output directories and compare the same matched cases under the same fixture and scoring rules. Missing usage is unavailable. For the frozen CPU workload use `performance.py` and its versioned baseline; do not merge its timings with this decision suite.

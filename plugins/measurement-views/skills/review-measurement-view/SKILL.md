@@ -40,3 +40,7 @@ A rendered plot cannot by itself validate acquisition accuracy.
 ## References
 
 Read [sources and offline references](references/sources.md) for the applicable architecture, standard or API.
+
+## Detached result check
+
+Follow one known sample through correction, residual sign, hover, keyboard-accessible row and detached export. Check trace axis ID against the corresponding title and units, not just the screenshot. Remove one interval and verify it stays missing. Simulate a failed save: retain selection and edits, expose the error and verify retry by reopening the saved artifact.

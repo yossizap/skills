@@ -57,3 +57,9 @@ Separate current contracts from dated experiments, incident records, and accepta
 Check the path with matched human and agent tasks. Ask each to locate the owner, current rule, example, and smallest meaningful verification from the same starting point. Confirm that commands and links work in the supported checkout and that a local skill can be discovered without loading unrelated material. Use observed confusion to revise the entry path, then stop when the representative tasks are navigable.
 
 For a worked example, see [Resolving conflicting deployment instructions](references/worked-example.md).
+
+## Consumer and contributor paths
+
+Link the root README to a task-first examples index with prerequisites, commands, observable output and cleanup. Keep source-only maintenance instructions separate. Trace one operation from adapter through orchestration to computation and storage. Forbid a computation module importing its CLI or renderer when it must run headless. Test that boundary and the installed import instead of prescribing a directory tree.
+
+For a Python package with a `core/` subtree, try `python3 boundary.py path/to/package` from this skill. The [example check](boundary.py) reports direct absolute and relative imports of the package's `cli` or `views` from `core`. Move rendering into the adapter and pass plain data out of computation. Adapt the rule to actual owners. Dynamic imports, re-exports and transitive paths need a graph check or runtime test.

@@ -22,3 +22,9 @@ Label units, normalization, time basis and data groups. Use comparable scales, m
 Render and inspect the actual output at its intended size for clipping, font substitution, legends, contrast and meaningful values. Deliver the requested artifact and enough provenance to reproduce it. Do not automatically create alternate charts or extra files beyond the task's needs.
 
 This skill owns chart authoring. Use statistical-analysis only when estimates/tests/uncertainty need substantive work, validate-data for a requested review of an existing numerical conclusion, and review-measurement-view for live instrument/readback/subscription behavior. Load multiple workflows only when the requested outcome crosses those boundaries.
+
+## Offline engineering figures
+
+Pair raw and corrected traces with residuals and a table of exact values. Keep missing intervals visible after reduction. For Plotly use explicit secondary axis assignments and titles. For one offline file embed the bundle. Directory export can reuse an old plotly.min.js: stage in a clean directory or verify the bundle digest. Open without network and check a known row against the exported data.
+
+From this skill, run `python3 examples/offline.py report` with Plotly 7.2.0 and a new output directory. Keep the CSV beside the self-contained chart. Run `node examples/check.cjs report/index.html` with Playwright available to Node and Chrome installed. The [generator](examples/offline.py) and [offline browser check](examples/check.cjs) exercise exact values, gaps, secondary units, keyboard navigation and CSV download. A download event alone is not proof of a valid file.

@@ -8,4 +8,6 @@ Answer simple questions and arithmetic directly, even when they mention a specia
 - Match plan-software-change, review-software-change, prepare-for-push or verify-software-change to the requested phase. Generated invariants → property-based-testing. Proof selection → validate-formal-property. Standards conformance → validate-standard. Skip unsolicited audits.
 - Past reviews → derive-review-guidelines. Record a lesson → ce-compound. Extract a skill from a completed session → skill-extractor. Author from requirements or documented steps → create-agent-skill. Choose CLI versus MCP → mcp-builder. Implement CLI → cli-creator.
 - Use one native office workflow or docx/pptx/xlsx/pdf equivalent. Use openslides only for its format. Maintain generated docs with maintain-technical-docs. Repository overviews → inline Mermaid. Draw.io files or manual diagram layout → drawio. Visio conversion → drawio-to-visio. Charts → create-viz. Instrument displays → review-measurement-view.
+- Factory acceptance procedures and evidence matrices → maintain-acceptance-tests.
+- Runnable SDK walkthroughs and example collections → author-api-examples.
 - Write short, specific commit subjects. Explain why only when needed. For rewording or squashing use prepare-for-push. For docs and docstrings use maintain-technical-docs. State behavior and constraints. Skip change narration and filler.

@@ -34,3 +34,7 @@ For example, “Create a reusable skill for reviewing generated API reference ch
 Validate frontmatter, links, and any scripts. For a collection change, run `python3 scripts/validate-skills.py` and focused checks from the repository root. Where the relevant host is available, verify discovery in Codex, OpenCode, Oh My Pi, and Claude Code using their effective skill registries after a dry-run or isolated install. Record which hosts were actually exercised. A valid folder alone does not prove host loading or behavior. Stop after the checks proportionate to the skill's impact and report the path, routing evidence, and remaining limits.
 
 For portable metadata and optional local `skills-ref` validation, see the [Agent Skills format](references/agent-skills-spec.md).
+
+## Product-distributed skills
+
+Separate installed consumer workflows from checkout-only contributor procedures. State compatible product versions. Discover volatile capabilities from the installed interface. Exercise an example outside the source tree, then remove a capability and change a boundary value. Verify the skill detects unsupported behavior even when all documentation links resolve.

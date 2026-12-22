@@ -1,0 +1,16 @@
+author-api-examples	Build an SDK examples directory that teaches first success, invalid-input recovery and a supported CLI alternative. Verify the examples from an installed package.
+maintain-acceptance-tests	Revise the factory acceptance procedure and regenerate a qualification report that retains failed attempts and separates builds and sign-off.
+jupyter-notebook	Create one interactive Jupyter lesson with a fresh kernel check and a cell that demonstrates recovery from bad input.
+build-project-index	Refresh a repository documentation and symbol index and verify that old tokens no longer match renamed or deleted guides.
+evolve-software-contracts	Change the observable publication contract of a multi-file export so readers never see a mixed generation.
+organize-agent-ready-repository	Reorganize an engineering library's maintained examples, contributor guidance and package boundaries without inventing new folders.
+verify-software-change	Select and run regression checks for a changed export, including an independent reader, an invalid input, and interrupted publication.
+create-agent-skill	Author a reusable consumer skill for an installed product and verify that its description routes to the right tasks.
+maintain-technical-docs	Update the generator for a technical reference table derived from collected test definitions without claiming that the tests passed.
+review-measurement-view	Audit an existing measurement dashboard's units, secondary axis bindings, exact rows and detached export.
+execute-stateful-tools	Carry out a multi-step operation through existing tools; a reply was lost after a possible partial commit, so reconcile state before continuing.
+mcp-builder	Extend the product's MCP server and add an installed stdio adapter test for supported and unsupported workflows.
+operate-hardware-lab	Plan a bounded physical bench trial with repeated stimulus, fresh readback, safe stop and verified restoration.
+create-viz	Build a new offline Plotly figure with measurement gaps, residuals and a downloadable table.
+NONE	How many samples are in two channels of ten samples each?
+NONE	What does the acronym FAT stand for in factory testing?
